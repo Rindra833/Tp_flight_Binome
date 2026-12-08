@@ -1,0 +1,60 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE utilisateurs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE,
+    mot_de_passe TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'utilisateur'
+        CHECK (role IN ('utilisateur', 'gestionnaire', 'administrateur')),
+    email_verifie_le TEXT,
+    jeton TEXT,
+    jeton_expire_le TEXT,
+    langue TEXT NOT NULL DEFAULT 'fr',
+    notifications INTEGER NOT NULL DEFAULT 1 CHECK (notifications IN (0, 1))
+);
+
+CREATE TABLE clients (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    utilisateur_id INTEGER UNIQUE REFERENCES utilisateurs(id),
+    nom TEXT NOT NULL,
+    prenom TEXT NOT NULL,
+    telephone TEXT,
+    supprime_le TEXT
+);
+
+CREATE TABLE categories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE livres (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    categorie_id INTEGER NOT NULL REFERENCES categories(id),
+    titre TEXT NOT NULL,
+    auteur TEXT NOT NULL,
+    stock INTEGER NOT NULL DEFAULT 1 CHECK (stock >= 0),
+    supprime_le TEXT
+);
+
+CREATE TABLE emprunts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_id INTEGER NOT NULL REFERENCES clients(id),
+    livre_id INTEGER NOT NULL REFERENCES livres(id),
+    date_emprunt TEXT NOT NULL DEFAULT (date('now')),
+    date_retour_prevue TEXT NOT NULL,
+    date_retour TEXT
+);
+
+CREATE TABLE penalites (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    emprunt_id INTEGER NOT NULL UNIQUE REFERENCES emprunts(id),
+    montant INTEGER NOT NULL CHECK (montant > 0),
+    payee_le TEXT
+);
+
+CREATE TABLE journal (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    utilisateur_id INTEGER REFERENCES utilisateurs(id),
+    action TEXT NOT NULL,
+    cree_le TEXT NOT NULL DEFAULT (datetime('now'))
+);

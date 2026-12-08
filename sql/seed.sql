@@ -1,0 +1,20 @@
+-- Comptes de démonstration, mot de passe : demo1234
+INSERT INTO utilisateurs (email, mot_de_passe, role) VALUES
+('admin@demo.mg', '$2y$10$6zXqzoMUGQi7zj4nLDVAeePlgBioL1DkQlgn0p98MvE2JlDb94z9i', 'administrateur'),
+('gestion@demo.mg', '$2y$10$6zXqzoMUGQi7zj4nLDVAeePlgBioL1DkQlgn0p98MvE2JlDb94z9i', 'gestionnaire'),
+('rabe@demo.mg', '$2y$10$6zXqzoMUGQi7zj4nLDVAeePlgBioL1DkQlgn0p98MvE2JlDb94z9i', 'utilisateur');
+
+INSERT INTO clients (utilisateur_id, nom, prenom, telephone) VALUES
+(3, 'Rabe', 'Jean', '0340000001'),
+(NULL, 'Rasoa', 'Marie', '0340000002');
+
+INSERT INTO categories (nom) VALUES ('Roman'), ('Informatique'), ('Histoire');
+
+INSERT INTO livres (categorie_id, titre, auteur, stock) VALUES
+(1, 'Les Misérables', 'Victor Hugo', 2),
+(2, 'Clean Code', 'Robert C. Martin', 1),
+(3, 'Sapiens', 'Yuval Noah Harari', 3);
+
+INSERT INTO emprunts (client_id, livre_id, date_emprunt, date_retour_prevue) VALUES
+(1, 2, date('now', '-20 days'), date('now', '-6 days'));
+UPDATE livres SET stock = stock - 1 WHERE id = 2;
