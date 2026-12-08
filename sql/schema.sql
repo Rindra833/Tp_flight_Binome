@@ -58,3 +58,8 @@ CREATE TABLE journal (
     action TEXT NOT NULL,
     cree_le TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE tentatives (
+    email TEXT NOT NULL,
+    cree_le INTEGER NOT NULL
+);

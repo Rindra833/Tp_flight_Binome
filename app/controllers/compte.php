@@ -1,0 +1,64 @@
+<?php
+Flight::route('GET /tableau-de-bord', function () {
+    exiger_gestion();
+    calculer_penalites();
+    $jours = in_array(get('jours'), ['7', '30', '365'], true) ? (int) get('jours') : 30;
+    $depuis = date('Y-m-d', strtotime("-$jours days"));
+    $un = fn(string $sql, array $p = []) => (int) q($sql, $p)->fetchColumn();
+    $indicateurs = [
+        'Livres empruntés actuellement' => [$un('SELECT COUNT(*) FROM emprunts WHERE date_retour IS NULL'), '/emprunts?etat=en_cours'],
+        'Retards' => [$un("SELECT COUNT(*) FROM emprunts WHERE date_retour IS NULL AND date_retour_prevue < date('now')"), '/emprunts?etat=retard'],
+        'Pénalités impayées (Ar)' => [$un('SELECT COALESCE(SUM(montant), 0) FROM penalites WHERE payee_le IS NULL'), '/emprunts?etat=impaye'],
+    ];
+    $graphique = q('SELECT c.nom, COUNT(*) AS total FROM emprunts e JOIN livres l ON l.id = e.livre_id
+        JOIN categories c ON c.id = l.categorie_id WHERE e.date_emprunt >= ? GROUP BY c.id ORDER BY total DESC', [$depuis])->fetchAll();
+    vue('tableau', 'Tableau de bord', compact('indicateurs', 'graphique', 'jours'));
+});
+
+Flight::route('GET|POST /profil', function () {
+    $u = exiger();
+    $client = q('SELECT * FROM clients WHERE utilisateur_id = ?', [$u['id']])->fetch() ?: null;
+    $erreurs = [];
+    if (Flight::request()->method === 'POST') {
+        $actuel = (string) ($_POST['actuel'] ?? '');
+        $email = strtolower(post('email'));
+        $nouveau = (string) ($_POST['nouveau'] ?? '');
+        $sensible = $email !== $u['email'] || $nouveau !== '';
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs[] = 'Adresse e-mail invalide.';
+        elseif (q('SELECT 1 FROM utilisateurs WHERE email = ? AND id <> ?', [$email, $u['id']])->fetch()) $erreurs[] = 'Cette adresse ne peut pas être utilisée.';
+        if ($sensible && !password_verify($actuel, $u['mot_de_passe'])) $erreurs[] = 'Mot de passe actuel incorrect.';
+        if ($nouveau !== '') $erreurs = array_merge($erreurs, erreurs_mot_de_passe($nouveau));
+        if ($client && (post('nom') === '' || post('prenom') === '')) $erreurs[] = 'Nom et prénom obligatoires.';
+        if (!$erreurs) {
+            q('UPDATE utilisateurs SET langue = ?, notifications = ? WHERE id = ?',
+                [post('langue') === 'en' ? 'en' : 'fr', isset($_POST['notifications']) ? 1 : 0, $u['id']]);
+            if ($client) q('UPDATE clients SET nom = ?, prenom = ?, telephone = ? WHERE id = ?', [post('nom'), post('prenom'), post('telephone'), $client['id']]);
+            if ($nouveau !== '') q('UPDATE utilisateurs SET mot_de_passe = ? WHERE id = ?', [password_hash($nouveau, PASSWORD_DEFAULT), $u['id']]);
+            if ($email !== $u['email']) {
+                q('UPDATE utilisateurs SET email = ?, email_verifie_le = NULL WHERE id = ?', [$email, $u['id']]);
+                envoyer_lien((int) $u['id'], $email, '/verifier');
+                $_SESSION = [];
+                aller('/connexion', 'Vérifiez la nouvelle adresse (storage/emails.log).');
+            }
+            aller('/profil', 'Profil enregistré.');
+        }
+    }
+    vue('profil', 'Mon profil', compact('u', 'client', 'erreurs'));
+});
+
+Flight::route('GET /utilisateurs', function () {
+    exiger('administrateur');
+    $utilisateurs = q('SELECT id, email, role FROM utilisateurs ORDER BY email')->fetchAll();
+    $journal = q('SELECT * FROM journal ORDER BY id DESC LIMIT 20')->fetchAll();
+    vue('utilisateurs', 'Utilisateurs', compact('utilisateurs', 'journal'));
+});
+
+Flight::route('POST /utilisateurs/@id:[0-9]+/role', function ($id) {
+    $u = exiger('administrateur');
+    if ((int) $id === (int) $u['id'] || !in_array(post('role'), ['utilisateur', 'gestionnaire', 'administrateur'], true)) {
+        aller('/utilisateurs', 'Changement refusé.', 'erreur');
+    }
+    q('UPDATE utilisateurs SET role = ? WHERE id = ?', [post('role'), $id]);
+    journal("rôle " . post('role') . " pour utilisateur #$id");
+    aller('/utilisateurs', 'Rôle modifié.');
+});

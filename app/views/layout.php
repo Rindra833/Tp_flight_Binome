@@ -1,12 +1,49 @@
+<?php
+$u = moi();
+$en = ($u['langue'] ?? 'fr') === 'en';
+$t = fn(string $fr, string $an) => $en ? $an : $fr;
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
+$retards = 0;
+if ($u && $u['notifications'] && $u['client_id']) {
+    $retards = (int) q("SELECT COUNT(*) FROM emprunts WHERE client_id = ? AND date_retour IS NULL AND date_retour_prevue < date('now')", [$u['client_id']])->fetchColumn();
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= htmlspecialchars($titre) ?> - Librairie</title>
+    <title><?= e($titre) ?> - Bibliothèque</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <nav><a href="/">Accueil</a></nav>
-    <main><?= $contenu ?></main>
+<nav>
+    <a href="/"><?= $t('Accueil', 'Home') ?></a>
+    <a href="/livres"><?= $t('Livres', 'Books') ?></a>
+    <a href="/classement"><?= $t('Classement', 'Ranking') ?></a>
+    <?php if ($u): ?><a href="/emprunts"><?= $t('Emprunts', 'Loans') ?></a><?php endif ?>
+    <?php if (est_gestion()): ?><a href="/clients">Clients</a><a href="/tableau-de-bord"><?= $t('Tableau de bord', 'Dashboard') ?></a><?php endif ?>
+    <?php if (($u['role'] ?? '') === 'administrateur'): ?><a href="/utilisateurs"><?= $t('Utilisateurs', 'Users') ?></a><?php endif ?>
+    <?php if ($u): ?>
+        <a href="/profil"><?= $t('Profil', 'Profile') ?></a>
+        <form method="post" action="/deconnexion"><?= champ_csrf() ?><button><?= $t('Déconnexion', 'Log out') ?></button></form>
+    <?php else: ?>
+        <a href="/connexion">Connexion</a><a href="/inscription">Inscription</a>
+    <?php endif ?>
+</nav>
+<main>
+    <p class="fil"><a href="/"><?= $t('Accueil', 'Home') ?></a><?php foreach ($fil as $nom => $url): ?> › <a href="<?= e($url) ?>"><?= e($nom) ?></a><?php endforeach ?> › <?= e($titre) ?></p>
+    <?php if ($flash): ?><p class="message <?= e($flash[0]) ?>"><?= $flash[0] === 'erreur' ? 'Erreur : ' : 'Succès : ' ?><?= e($flash[1]) ?></p><?php endif ?>
+    <?php if ($retards): ?><p class="message erreur">Attention : vous avez <?= $retards ?> livre(s) en retard.</p><?php endif ?>
+    <?= $contenu ?>
+</main>
+<script>
+// Chargement et blocage du double envoi
+document.querySelectorAll('form[method=post]').forEach(f => f.addEventListener('submit', () => {
+    const b = f.querySelector('button');
+    if (b) { b.disabled = true; b.textContent = 'Envoi…'; }
+}));
+</script>
 </body>
 </html>

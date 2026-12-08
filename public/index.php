@@ -1,6 +1,8 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../app/helpers.php';
 
+session_start();
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 $config = require __DIR__ . '/../app/config/config.php';
@@ -10,20 +12,33 @@ Flight::register('db', PDO::class, ['sqlite:' . $config['db_path']], function (P
     $db->exec('PRAGMA foreign_keys = ON');
 });
 
-Flight::route('GET /test-base', function () {
-    $total = Flight::db()->query('SELECT COUNT(*) FROM clients')->fetchColumn();
-    echo 'Clients en base : ' . (int) $total;
+// Expiration de la session après 30 minutes d'inactivité
+if (isset($_SESSION['vu']) && time() - $_SESSION['vu'] > 1800) {
+    $_SESSION = [];
+}
+$_SESSION['vu'] = time();
+
+// Protection CSRF de tous les formulaires
+Flight::before('start', function () {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && !hash_equals(csrf(), (string) ($_POST['csrf'] ?? ''))) {
+        http_response_code(403);
+        exit('Formulaire expiré. Revenez en arrière et rechargez la page.');
+    }
 });
 
-Flight::route('GET /', function () {
-    Flight::render('accueil', [], 'contenu');
-    Flight::render('layout', ['titre' => 'Accueil']);
-});
+foreach (['auth', 'clients', 'livres', 'emprunts', 'compte'] as $fichier) {
+    require __DIR__ . "/../app/controllers/$fichier.php";
+}
 
 Flight::map('notFound', function () {
-    Flight::response()->status(404);
-    Flight::render('404', [], 'contenu');
-    Flight::render('layout', ['titre' => 'Page introuvable']);
+    http_response_code(404);
+    vue('404', 'Page introuvable');
+    exit;
+});
+Flight::map('error', function (Throwable $e) {
+    error_log((string) $e);
+    http_response_code(500);
+    echo 'Une erreur est survenue. <a href="/">Retour à l\'accueil</a>';
 });
 
 Flight::start();

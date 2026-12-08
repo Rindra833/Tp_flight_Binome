@@ -1,0 +1,87 @@
+<?php
+Flight::route('GET /', function () {
+    vue('accueil', 'Accueil');
+});
+
+Flight::route('GET|POST /inscription', function () {
+    if (moi()) aller('/');
+    $erreurs = [];
+    if (Flight::request()->method === 'POST') {
+        $email = strtolower(post('email'));
+        if (post('nom') === '' || post('prenom') === '') $erreurs[] = 'Nom et prénom obligatoires.';
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs[] = 'Adresse e-mail invalide.';
+        $erreurs = array_merge($erreurs, erreurs_mot_de_passe((string) ($_POST['mot_de_passe'] ?? '')));
+        if (!$erreurs && q('SELECT 1 FROM utilisateurs WHERE email = ?', [$email])->fetch()) {
+            $erreurs[] = 'Inscription impossible avec ces informations.';
+        }
+        if (!$erreurs) {
+            q('INSERT INTO utilisateurs (email, mot_de_passe) VALUES (?, ?)', [$email, password_hash($_POST['mot_de_passe'], PASSWORD_DEFAULT)]);
+            $id = (int) Flight::db()->lastInsertId();
+            q('INSERT INTO clients (utilisateur_id, nom, prenom) VALUES (?, ?, ?)', [$id, post('nom'), post('prenom')]);
+            envoyer_lien($id, $email, '/verifier');
+            aller('/connexion', 'Compte créé. Ouvrez le lien de vérification (storage/emails.log).');
+        }
+    }
+    vue('auth/inscription', 'Inscription', compact('erreurs'));
+});
+
+Flight::route('GET /verifier', function () {
+    $u = par_jeton('/verifier', get('jeton')) ?? aller('/connexion', 'Lien invalide ou expiré.', 'erreur');
+    q("UPDATE utilisateurs SET email_verifie_le = datetime('now'), jeton = NULL WHERE id = ?", [$u['id']]);
+    aller('/connexion', 'Adresse vérifiée.');
+});
+
+Flight::route('GET|POST /connexion', function () {
+    if (moi()) aller('/');
+    $erreurs = [];
+    if (Flight::request()->method === 'POST') {
+        $email = strtolower(post('email'));
+        $recentes = q('SELECT COUNT(*) FROM tentatives WHERE email = ? AND cree_le > ?', [$email, time() - 900])->fetchColumn();
+        $u = q('SELECT * FROM utilisateurs WHERE email = ?', [$email])->fetch();
+        if ($recentes >= 5) {
+            $erreurs[] = 'Trop de tentatives. Réessayez dans 15 minutes.';
+        } elseif (!$u || !password_verify((string) ($_POST['mot_de_passe'] ?? ''), $u['mot_de_passe'])) {
+            q('INSERT INTO tentatives (email, cree_le) VALUES (?, ?)', [$email, time()]);
+            $erreurs[] = 'Identifiants incorrects.';
+        } elseif (!$u['email_verifie_le']) {
+            envoyer_lien((int) $u['id'], $email, '/verifier');
+            $erreurs[] = 'Adresse non vérifiée : un nouveau lien a été écrit dans storage/emails.log.';
+        } else {
+            q('DELETE FROM tentatives WHERE email = ?', [$email]);
+            session_regenerate_id(true);
+            $_SESSION['id'] = $u['id'];
+            aller('/', 'Connexion réussie.');
+        }
+    }
+    vue('auth/connexion', 'Connexion', compact('erreurs'));
+});
+
+Flight::route('POST /deconnexion', function () {
+    $_SESSION = [];
+    session_regenerate_id(true);
+    aller('/', 'Vous êtes déconnecté.');
+});
+
+Flight::route('GET|POST /oubli', function () {
+    if (Flight::request()->method === 'POST') {
+        $u = q('SELECT * FROM utilisateurs WHERE email = ?', [strtolower(post('email'))])->fetch();
+        if ($u) envoyer_lien((int) $u['id'], $u['email'], '/reinitialiser');
+        aller('/connexion', 'Si ce compte existe, un lien a été envoyé.');
+    }
+    vue('auth/oubli', 'Mot de passe oublié');
+});
+
+Flight::route('GET|POST /reinitialiser', function () {
+    $jeton = get('jeton');
+    $u = par_jeton('/reinitialiser', $jeton) ?? aller('/oubli', 'Lien invalide ou expiré.', 'erreur');
+    $erreurs = [];
+    if (Flight::request()->method === 'POST') {
+        $erreurs = erreurs_mot_de_passe((string) ($_POST['mot_de_passe'] ?? ''));
+        if (!$erreurs) {
+            q("UPDATE utilisateurs SET mot_de_passe = ?, jeton = NULL, email_verifie_le = COALESCE(email_verifie_le, datetime('now')) WHERE id = ?",
+                [password_hash($_POST['mot_de_passe'], PASSWORD_DEFAULT), $u['id']]);
+            aller('/connexion', 'Mot de passe modifié.');
+        }
+    }
+    vue('auth/reinitialiser', 'Nouveau mot de passe', compact('erreurs'));
+});
