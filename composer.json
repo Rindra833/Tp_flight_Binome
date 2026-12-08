@@ -1,0 +1,6 @@
+{
+    "require": {
+        "php": ">=8.0",
+        "flightphp/core": "^3.0"
+    }
+}
