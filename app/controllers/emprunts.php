@@ -90,7 +90,7 @@ function formulaire_nouvel_emprunt(array $erreurs = [], array $selection = [], i
     $clients = est_gestion()
         ? q('SELECT id, nom, prenom FROM clients WHERE supprime_le IS NULL ORDER BY nom, prenom')->fetchAll()
         : [];
-    vue('emprunts/nouveau', 'Nouvel emprunt', compact('livres', 'clients', 'erreurs', 'selection', 'clientSelection'));
+    vue('emprunts/nouveau', 'Nouvel emprunt', compact('livres', 'clients', 'erreurs', 'selection', 'clientSelection'), ['Emprunts' => '/emprunts']);
 }
 
 Flight::route('GET /emprunts/nouveau', function () {

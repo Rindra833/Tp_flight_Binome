@@ -62,7 +62,8 @@ function gerer_suppression(string $table, $id, string $action): void
     $nom = $table === 'clients' ? $ligne['prenom'] . ' ' . $ligne['nom'] : $ligne['titre'];
 
     if (Flight::request()->method !== 'POST') {
-        vue('confirmation', 'Confirmer', compact('nom', 'action'));
+        $libelle = $table === 'clients' ? 'Clients' : 'Livres';
+        vue('confirmation', 'Confirmer', compact('nom', 'action'), [$libelle => "/$table", $nom => "/$table/$id"]);
         return;
     }
     if ($action === 'supprimer') {
