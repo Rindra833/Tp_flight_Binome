@@ -53,7 +53,7 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Category` et `Product` ajoutées au schéma | [ ] | … | … |
+| Tables `Category` et `Product` ajoutées au schéma | [x] | 2026-12-08 | ETU004200 |
 | Liste des produits avec leur catégorie | [ ] | … | … |
 | Détail d'un produit | [ ] | … | … |
 | Création et modification d'un produit (prix, stock, catégorie) | [ ] | … | … |
