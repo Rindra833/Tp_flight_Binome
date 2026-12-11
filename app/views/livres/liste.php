@@ -11,6 +11,7 @@
 <select name="categorie"><option value="">Toutes les catégories</option>
 <?php foreach ($categories as $c): ?><option value="<?= (int) $c['id'] ?>" <?= get('categorie') == $c['id'] ? 'selected' : '' ?>><?= e($c['nom']) ?></option><?php endforeach ?></select>
 <input type="checkbox" name="disponible" value="1" <?= get('disponible') ? 'checked' : '' ?>> Disponibles
+<input type="checkbox" name="stock_bas" value="1" <?= get('stock_bas') ? 'checked' : '' ?>> Stock bas (≤ <?= SEUIL_STOCK_BAS ?>)
 <button>Filtrer</button></form>
 <?php if (!$r['lignes']): ?><p>Aucun livre ne correspond. Modifiez la recherche ou le filtre de catégorie.
 <?php if (est_gestion() && !$corbeille): ?> <a href="/livres/nouveau">Ajoutez un livre</a>.<?php endif ?>

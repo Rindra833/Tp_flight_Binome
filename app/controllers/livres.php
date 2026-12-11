@@ -7,6 +7,7 @@ Flight::route('GET /livres', function () {
     $p = ['%' . get('recherche') . '%'];
     if (get('categorie') !== '') { $from .= ' AND c.id = ?'; $p[] = (int) get('categorie'); }
     if (get('disponible') === '1') $from .= ' AND l.stock > 0';
+    if (get('stock_bas') === '1') { $from .= ' AND l.stock <= ?'; $p[] = SEUIL_STOCK_BAS; }
     $r = paginer('SELECT l.*, c.nom AS categorie', $from, $p,
         ['titre' => 'l.titre', 'auteur' => 'l.auteur', 'categorie' => 'c.nom', 'stock' => 'l.stock'], 'titre');
     $categories = q('SELECT * FROM categories ORDER BY nom')->fetchAll();

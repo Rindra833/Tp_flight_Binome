@@ -12,14 +12,19 @@ Flight::route('GET /tableau-de-bord', function () {
         'Prêts en cours' => [$un("SELECT COUNT(*) FROM emprunts_groupes WHERE statut = 'en_cours'"), '/emprunts?etat=en_cours'],
         'Prêts en retard' => [$un("SELECT COUNT(*) FROM emprunts_groupes g WHERE EXISTS
             (SELECT 1 FROM emprunts e WHERE e.groupe_id = g.id AND e.date_retour IS NULL AND e.date_retour_prevue < date('now'))"), '/emprunts?etat=retard'],
+        'Livres au stock bas (≤ ' . SEUIL_STOCK_BAS . ')' => [$un('SELECT COUNT(*) FROM livres WHERE supprime_le IS NULL AND stock <= ?', [SEUIL_STOCK_BAS]), '/livres?stock_bas=1'],
         'Pénalités encaissées (Ar)' => [$un('SELECT COALESCE(SUM(montant), 0) FROM penalites WHERE payee_le IS NOT NULL'), '/emprunts?etat=payee'],
     ];
+    $alertes = [];
+    if ($indicateurs['Prêts en retard'][0] > 0) $alertes[] = ['icone' => '⏰', 'texte' => $indicateurs['Prêts en retard'][0] . ' prêt(s) en retard', 'url' => '/emprunts?etat=retard'];
+    $stockBas = $indicateurs['Livres au stock bas (≤ ' . SEUIL_STOCK_BAS . ')'][0];
+    if ($stockBas > 0) $alertes[] = ['icone' => '⚠️', 'texte' => $stockBas . ' livre(s) avec ' . SEUIL_STOCK_BAS . ' exemplaires disponibles ou moins', 'url' => '/livres?stock_bas=1'];
     $formatPeriode = $jours === 365 ? '%Y-%m' : '%Y-%m-%d';
     $uniteGraphique = $jours === 365 ? 'mois' : 'jour';
     $graphique = q("SELECT strftime('$formatPeriode', date_emprunt) AS periode, COUNT(*) AS total
         FROM emprunts_groupes WHERE date(date_emprunt) >= date(?) AND statut <> 'annule'
         GROUP BY periode ORDER BY periode", [$depuis])->fetchAll();
-    vue('tableau', 'Tableau de bord', compact('indicateurs', 'graphique', 'jours', 'uniteGraphique'));
+    vue('tableau', 'Tableau de bord', compact('indicateurs', 'alertes', 'graphique', 'jours', 'uniteGraphique'));
 });
 
 Flight::route('GET|POST /profil', function () {

@@ -37,7 +37,7 @@
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
 | 1 | Corbeille et restauration | Terminé | 2026-12-11 |
-| 2 | Alertes du tableau de bord | À faire | … |
+| 2 | Alertes du tableau de bord | Terminé | 2026-12-11 |
 | 3 | Préférences de l'utilisateur | À faire | … |
 | 4 | Gestion de la perte de connexion | À faire | … |
 | 5 | Contrôle qualité final | À faire | … |
@@ -69,21 +69,24 @@ Pas de vidage automatique : les fiches peuvent porter un historique de prêt qu�
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Alerte de stock bas, avec un seuil défini | [ ] | … | … |
-| Alerte de commandes en retard | [ ] | … | … |
-| Alertes affichées avec un texte et une icône, pas la couleur seule | [ ] | … | … |
-| Lien de chaque alerte vers la liste filtrée correspondante | [ ] | … | … |
-| Calcul des alertes réalisé côté base de données | [ ] | … | … |
+| Alerte de stock bas, avec un seuil défini | [x] | 2026-12-11 | ETU004200 |
+| Alerte de prêts en retard | [x] | 2026-12-11 | ETU004200 |
+| Alertes affichées avec un texte et une icône, pas la couleur seule | [x] | 2026-12-11 | ETU004200 |
+| Lien de chaque alerte vers la liste filtrée correspondante | [x] | 2026-12-11 | ETU004200 |
+| Calcul des alertes réalisé côté base de données | [x] | 2026-12-11 | ETU004200 |
 
 **Définitions retenues :**
 
-- Seuil de stock bas (valeur fixe ou propre à chaque produit) : …
-- Critère d'une commande en retard : …
+- Seuil de stock bas (valeur fixe ou propre à chaque produit) : valeur fixe de 2 exemplaires disponibles ou moins par titre ; les livres à la corbeille sont exclus.
+- Critère d'un prêt en retard : au moins une ligne non rendue dont la date prévue est antérieure à aujourd'hui ; le tableau compte alors le groupe une seule fois.
 
 **Requête SQL de l'alerte de stock bas (à coller) :**
 
 ```sql
-…
+SELECT id, titre, stock
+FROM livres
+WHERE supprime_le IS NULL AND stock <= 2
+ORDER BY stock, titre;
 ```
 
 ---

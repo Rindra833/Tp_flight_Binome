@@ -2,6 +2,7 @@
 const PENALITE_PAR_JOUR = 500;
 const DUREE_EMPRUNT = 14;
 const PAR_PAGE = 5;
+const SEUIL_STOCK_BAS = 2;
 
 function e($v): string { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
 
