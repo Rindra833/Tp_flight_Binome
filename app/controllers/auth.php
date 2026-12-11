@@ -8,11 +8,12 @@ Flight::route('GET|POST /inscription', function () {
     $erreurs = [];
     if (Flight::request()->method === 'POST') {
         $email = strtolower(post('email'));
-        if (post('nom') === '' || post('prenom') === '') $erreurs[] = 'Nom et prénom obligatoires.';
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs[] = 'Adresse e-mail invalide.';
-        $erreurs = array_merge($erreurs, erreurs_mot_de_passe((string) ($_POST['mot_de_passe'] ?? '')));
+        if (post('nom') === '') $erreurs['nom'] = 'Le nom est obligatoire.';
+        if (post('prenom') === '') $erreurs['prenom'] = 'Le prénom est obligatoire.';
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs['email'] = 'Adresse e-mail invalide.';
+        foreach (erreurs_mot_de_passe((string) ($_POST['mot_de_passe'] ?? '')) as $message) $erreurs['mot_de_passe'] = $message;
         if (!$erreurs && q('SELECT 1 FROM utilisateurs WHERE email = ?', [$email])->fetch()) {
-            $erreurs[] = 'Inscription impossible avec ces informations.';
+            $erreurs['email'] = 'Inscription impossible avec ces informations.';
         }
         if (!$erreurs) {
             q('INSERT INTO utilisateurs (email, mot_de_passe) VALUES (?, ?)', [$email, password_hash($_POST['mot_de_passe'], PASSWORD_DEFAULT)]);
