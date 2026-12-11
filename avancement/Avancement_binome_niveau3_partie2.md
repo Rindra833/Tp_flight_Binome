@@ -146,7 +146,7 @@ Le serveur retrouve la clé d'un prêt déjà traité ; les fiches client et liv
 
 ## Étape 6 : Jalon final du niveau 3 et démonstration
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
+- [x] Dépôt Git propre, avec un historique de commits lisible
 - [x] `README` à jour (installation, lancement, comptes de démonstration)
 - [x] `schema.sql` et `seed.sql` à jour
 - [x] Note de recherche complète, sources incluses
