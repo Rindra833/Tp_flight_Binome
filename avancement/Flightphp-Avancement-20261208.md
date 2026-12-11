@@ -245,6 +245,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 4 | Codex | Afficher les erreurs de connexion sans révéler si le compte existe. | Connexion simulée avec mauvais mot de passe : message générique, e-mail conservé, secret masqué. | Validation e-mail côté serveur et message associé au mot de passe. |
 | Étape 4 | Codex | Afficher l’erreur de réinitialisation près du mot de passe. | Mot de passe trop court simulé : erreur affichée, valeur secrète non conservée. | Le mot de passe invalide n’est jamais réaffiché dans le formulaire. |
 | Étape 4 | Codex | Valider l’e-mail de demande de réinitialisation et conserver la saisie invalide. | E-mail mal formé simulé : erreur affichée près du champ et valeur conservée. | La réponse reste identique pour une adresse valide connue ou inconnue. |
+| Étape 4 | Codex | Réafficher les erreurs du prêt groupé près de la sélection et garder les choix. | Livre épuisé simulé : message près de la liste, choix réaffichés et livre indisponible désactivé. | La sélection est rendue de nouveau sans créer de prêt partiel. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

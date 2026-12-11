@@ -50,26 +50,52 @@ Flight::route('POST /emprunts/groupes', function () {
     calculer_penalites();
     $client = est_gestion() ? (int) post('client_id') : (int) $u['client_id'];
     $valeurs = $_POST['livres'] ?? [];
-    if (!is_array($valeurs) || !$valeurs) aller('/emprunts', 'Sélectionnez au moins un livre.', 'erreur');
     $livres = [];
-    foreach ($valeurs as $valeur) {
-        $livre = filter_var($valeur, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-        if ($livre === false) aller('/emprunts', 'Sélection de livres invalide.', 'erreur');
-        $livres[] = $livre;
+    $erreurs = [];
+    if (!is_array($valeurs) || !$valeurs) {
+        $erreurs['livres'] = 'Sélectionnez au moins un livre.';
+    } else {
+        foreach ($valeurs as $valeur) {
+            $livre = filter_var($valeur, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if ($livre === false) { $erreurs['livres'] = 'Sélection de livres invalide.'; break; }
+            $livres[] = $livre;
+        }
     }
-    $erreur = creer_emprunt_groupe($client, $livres);
-    $erreur
-        ? aller('/emprunts', $erreur, 'erreur')
-        : aller('/emprunts', count($livres) . ' livre(s) emprunté(s). Retour prévu dans ' . DUREE_EMPRUNT . ' jours.');
+    if (!$erreurs) {
+        $erreur = creer_emprunt_groupe($client, $livres);
+        if ($erreur) {
+            $champ = est_gestion() && (str_starts_with($erreur, 'Aucune fiche') || str_contains($erreur, 'pénalité'))
+                ? 'client_id' : 'livres';
+            $erreurs[$champ] = $erreur;
+        }
+    }
+    if ($erreurs) {
+        formulaire_nouvel_emprunt($erreurs, $livres, $client);
+        return;
+    }
+    aller('/emprunts', count($livres) . ' livre(s) emprunté(s). Retour prévu dans ' . DUREE_EMPRUNT . ' jours.');
 });
 
-Flight::route('GET /emprunts/nouveau', function () {
-    exiger();
-    $livres = q('SELECT id, titre, auteur, stock FROM livres WHERE supprime_le IS NULL AND stock > 0 ORDER BY titre')->fetchAll();
+function formulaire_nouvel_emprunt(array $erreurs = [], array $selection = [], int $clientSelection = 0): void
+{
+    $selection = array_values(array_unique(array_map('intval', $selection)));
+    $params = [];
+    $selectionSql = '';
+    if ($selection) {
+        $selectionSql = ' OR id IN (' . implode(',', array_fill(0, count($selection), '?')) . ')';
+        $params = $selection;
+    }
+    $livres = q("SELECT id, titre, auteur, stock FROM livres
+        WHERE supprime_le IS NULL AND (stock > 0$selectionSql) ORDER BY titre", $params)->fetchAll();
     $clients = est_gestion()
         ? q('SELECT id, nom, prenom FROM clients WHERE supprime_le IS NULL ORDER BY nom, prenom')->fetchAll()
         : [];
-    vue('emprunts/nouveau', 'Nouvel emprunt', compact('livres', 'clients'));
+    vue('emprunts/nouveau', 'Nouvel emprunt', compact('livres', 'clients', 'erreurs', 'selection', 'clientSelection'));
+}
+
+Flight::route('GET /emprunts/nouveau', function () {
+    exiger();
+    formulaire_nouvel_emprunt();
 });
 
 Flight::route('GET /emprunts', function () {
