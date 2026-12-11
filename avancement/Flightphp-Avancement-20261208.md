@@ -223,7 +223,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Étape 1 | Codex | Vérifier les tables, la liste, le détail et les droits du catalogue de livres. | Lecture de `schema.sql`, des routes, des vues et de l’historique Git. | Suivi complété selon le modèle bibliothèque ; aucune modification de code. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
