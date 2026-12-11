@@ -37,21 +37,25 @@ Flight::route('GET|POST /connexion', function () {
     $erreurs = [];
     if (Flight::request()->method === 'POST') {
         $email = strtolower(post('email'));
-        $recentes = q('SELECT COUNT(*) FROM tentatives WHERE email = ? AND cree_le > ?', [$email, time() - 900])->fetchColumn();
-        $u = q('SELECT * FROM utilisateurs WHERE email = ?', [$email])->fetch();
-        if ($recentes >= 5) {
-            $erreurs[] = 'Trop de tentatives. Réessayez dans 15 minutes.';
-        } elseif (!$u || !password_verify((string) ($_POST['mot_de_passe'] ?? ''), $u['mot_de_passe'])) {
-            q('INSERT INTO tentatives (email, cree_le) VALUES (?, ?)', [$email, time()]);
-            $erreurs[] = 'Identifiants incorrects.';
-        } elseif (!$u['email_verifie_le']) {
-            envoyer_lien((int) $u['id'], $email, '/verifier');
-            $erreurs[] = 'Adresse non vérifiée : un nouveau lien a été écrit dans storage/emails.log.';
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erreurs['email'] = 'Adresse e-mail invalide.';
         } else {
-            q('DELETE FROM tentatives WHERE email = ?', [$email]);
-            session_regenerate_id(true);
-            $_SESSION['id'] = $u['id'];
-            aller('/', 'Connexion réussie.');
+            $recentes = q('SELECT COUNT(*) FROM tentatives WHERE email = ? AND cree_le > ?', [$email, time() - 900])->fetchColumn();
+            $u = q('SELECT * FROM utilisateurs WHERE email = ?', [$email])->fetch();
+            if ($recentes >= 5) {
+                $erreurs['email'] = 'Trop de tentatives. Réessayez dans 15 minutes.';
+            } elseif (!$u || !password_verify((string) ($_POST['mot_de_passe'] ?? ''), $u['mot_de_passe'])) {
+                q('INSERT INTO tentatives (email, cree_le) VALUES (?, ?)', [$email, time()]);
+                $erreurs['mot_de_passe'] = 'Adresse e-mail ou mot de passe incorrect.';
+            } elseif (!$u['email_verifie_le']) {
+                envoyer_lien((int) $u['id'], $email, '/verifier');
+                $erreurs['email'] = 'Adresse non vérifiée : un nouveau lien a été écrit dans storage/emails.log.';
+            } else {
+                q('DELETE FROM tentatives WHERE email = ?', [$email]);
+                session_regenerate_id(true);
+                $_SESSION['id'] = $u['id'];
+                aller('/', 'Connexion réussie.');
+            }
         }
     }
     vue('auth/connexion', 'Connexion', compact('erreurs'));
