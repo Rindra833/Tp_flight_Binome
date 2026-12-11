@@ -4,8 +4,9 @@
 <?php elseif (est_gestion() && !$clients): ?>
 <p>Aucun client actif ne peut recevoir cet emprunt.</p>
 <?php else: ?>
-<form method="post" action="/emprunts/groupes">
+<form method="post" action="/emprunts/groupes" data-resilient-create>
 <?= champ_csrf() ?>
+<input type="hidden" name="requete_id" value="<?= e($requeteId) ?>">
 <?php if (est_gestion()): ?>
 <label for="client_id">Client</label>
 <select id="client_id" name="client_id" required <?= isset($erreurs['client_id']) ? 'aria-invalid="true" aria-describedby="erreur-client"' : '' ?>>

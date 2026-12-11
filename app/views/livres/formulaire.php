@@ -1,5 +1,6 @@
 <h1><?= $livre ? 'Modifier le livre' : 'Nouveau livre' ?></h1>
-<form method="post"><?= champ_csrf() ?>
+<form method="post" <?= $livre ? '' : 'data-resilient-create' ?>><?= champ_csrf() ?>
+<?php if (!$livre): ?><input type="hidden" name="requete_id" value="<?= e($requeteId) ?>"><?php endif ?>
 <label for="titre">Titre</label>
 <input id="titre" name="titre" required <?= isset($erreurs['titre']) ? 'aria-invalid="true" aria-describedby="erreur-titre"' : '' ?> value="<?= e($_POST['titre'] ?? $livre['titre'] ?? '') ?>">
 <?php if (isset($erreurs['titre'])): ?><small id="erreur-titre" class="erreur-champ" role="alert"><?= e($erreurs['titre']) ?></small><?php endif ?>

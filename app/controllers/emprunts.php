@@ -14,7 +14,7 @@ function changer_statut_emprunt_groupe(int $groupe, string $nouveau): bool
     return true;
 }
 
-function creer_emprunt_groupe(int $client, array $livres): ?string
+function creer_emprunt_groupe(int $client, array $livres, string $requeteId = ''): ?string
 {
     if (!$livres || count(array_unique($livres)) !== count($livres)) {
         return 'Sélectionnez au moins un livre, sans doublon.';
@@ -29,7 +29,11 @@ function creer_emprunt_groupe(int $client, array $livres): ?string
     $db = Flight::db();
     $db->beginTransaction();
     try {
-        q('INSERT INTO emprunts_groupes (client_id) VALUES (?)', [$client]);
+        if ($requeteId !== '' && q('SELECT 1 FROM emprunts_groupes WHERE requete_id = ?', [$requeteId])->fetch()) {
+            $db->commit();
+            return null;
+        }
+        q('INSERT INTO emprunts_groupes (requete_id, client_id) VALUES (?, ?)', [$requeteId ?: null, $client]);
         $groupe = (int) $db->lastInsertId();
         q("INSERT INTO historique_statuts_emprunts (groupe_id, ancien_statut, nouveau_statut, utilisateur_id)
            VALUES (?, NULL, 'en_cours', ?)", [$groupe, $_SESSION['id'] ?? null]);
@@ -56,7 +60,7 @@ Flight::route('POST /livres/@id:[0-9]+/emprunter', function ($id) {
     calculer_penalites();
     // Un utilisateur n'emprunte que pour lui-même
     $client = est_gestion() ? (int) post('client_id') : (int) $u['client_id'];
-    $erreur = creer_emprunt_groupe($client, [(int) $id]);
+    $erreur = creer_emprunt_groupe($client, [(int) $id], post('requete_id'));
     $erreur
         ? aller("/livres/$id", $erreur, 'erreur')
         : aller("/livres/$id", 'Emprunt enregistré, retour prévu dans ' . DUREE_EMPRUNT . ' jours.');
@@ -79,7 +83,7 @@ Flight::route('POST /emprunts/groupes', function () {
         }
     }
     if (!$erreurs) {
-        $erreur = creer_emprunt_groupe($client, $livres);
+        $erreur = creer_emprunt_groupe($client, $livres, post('requete_id'));
         if ($erreur) {
             $champ = est_gestion() && (str_starts_with($erreur, 'Aucune fiche') || str_contains($erreur, 'pénalité'))
                 ? 'client_id' : 'livres';
@@ -87,14 +91,15 @@ Flight::route('POST /emprunts/groupes', function () {
         }
     }
     if ($erreurs) {
-        formulaire_nouvel_emprunt($erreurs, $livres, $client);
+        formulaire_nouvel_emprunt($erreurs, $livres, $client, post('requete_id'));
         return;
     }
     aller('/emprunts', count($livres) . ' livre(s) emprunté(s). Retour prévu dans ' . DUREE_EMPRUNT . ' jours.');
 });
 
-function formulaire_nouvel_emprunt(array $erreurs = [], array $selection = [], int $clientSelection = 0): void
+function formulaire_nouvel_emprunt(array $erreurs = [], array $selection = [], int $clientSelection = 0, string $requeteId = ''): void
 {
+    $requeteId = $requeteId ?: bin2hex(random_bytes(16));
     $selection = array_values(array_unique(array_map('intval', $selection)));
     $params = [];
     $selectionSql = '';
@@ -107,7 +112,7 @@ function formulaire_nouvel_emprunt(array $erreurs = [], array $selection = [], i
     $clients = est_gestion()
         ? q('SELECT id, nom, prenom FROM clients WHERE supprime_le IS NULL ORDER BY nom, prenom')->fetchAll()
         : [];
-    vue('emprunts/nouveau', 'Nouvel emprunt', compact('livres', 'clients', 'erreurs', 'selection', 'clientSelection'), ['Emprunts' => '/emprunts']);
+    vue('emprunts/nouveau', 'Nouvel emprunt', compact('livres', 'clients', 'erreurs', 'selection', 'clientSelection', 'requeteId'), ['Emprunts' => '/emprunts']);
 }
 
 Flight::route('GET /emprunts/nouveau', function () {

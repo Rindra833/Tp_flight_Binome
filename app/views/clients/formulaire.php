@@ -1,5 +1,6 @@
 <h1><?= $client ? 'Modifier le client' : 'Nouveau client' ?></h1>
-<form method="post"><?= champ_csrf() ?>
+<form method="post" <?= $client ? '' : 'data-resilient-create' ?>><?= champ_csrf() ?>
+<?php if (!$client): ?><input type="hidden" name="requete_id" value="<?= e($requeteId) ?>"><?php endif ?>
 <?php foreach (['nom' => 'Nom', 'prenom' => 'Prénom', 'telephone' => 'Téléphone'] as $k => $texte): ?>
 <label for="<?= $k ?>"><?= $texte ?></label>
 <input id="<?= $k ?>" name="<?= $k ?>" <?= $k === 'telephone' ? 'type="tel" pattern="[0-9 +]{8,20}"' : 'required' ?>

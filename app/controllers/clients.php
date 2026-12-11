@@ -11,6 +11,7 @@ Flight::route('GET /clients', function () {
 function formulaire_client(?array $client): void
 {
     $erreurs = [];
+    $requeteId = post('requete_id') ?: bin2hex(random_bytes(16));
     if (Flight::request()->method === 'POST') {
         $v = [post('nom'), post('prenom'), post('telephone')];
         if ($v[0] === '') $erreurs['nom'] = 'Le nom est obligatoire.';
@@ -21,11 +22,13 @@ function formulaire_client(?array $client): void
                 q('UPDATE clients SET nom = ?, prenom = ?, telephone = ? WHERE id = ?', [...$v, $client['id']]);
                 aller('/clients/' . $client['id'], 'Client modifié.');
             }
-            q('INSERT INTO clients (nom, prenom, telephone) VALUES (?, ?, ?)', $v);
+            $existant = q('SELECT id FROM clients WHERE requete_id = ?', [$requeteId])->fetchColumn();
+            if ($existant) aller('/clients/' . $existant, 'Client déjà enregistré.');
+            q('INSERT INTO clients (requete_id, nom, prenom, telephone) VALUES (?, ?, ?, ?)', [$requeteId, ...$v]);
             aller('/clients/' . Flight::db()->lastInsertId(), 'Client ajouté.');
         }
     }
-    vue('clients/formulaire', $client ? 'Modifier le client' : 'Nouveau client', compact('client', 'erreurs'), ['Clients' => '/clients']);
+    vue('clients/formulaire', $client ? 'Modifier le client' : 'Nouveau client', compact('client', 'erreurs', 'requeteId'), ['Clients' => '/clients']);
 }
 
 function client_ou_404($id): array

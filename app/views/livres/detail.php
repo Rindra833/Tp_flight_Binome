@@ -4,7 +4,8 @@
 <?php if (est_gestion()): ?> | <a href="/livres/<?= (int) $livre['id'] ?>/modifier">Modifier</a>
 <?php if (!$livre['supprime_le']): ?> | <a href="/livres/<?= (int) $livre['id'] ?>/supprimer">Supprimer</a><?php endif ?><?php endif ?></p>
 <?php if (moi() && $livre['stock'] > 0 && !$livre['supprime_le']): ?>
-<form method="post" action="/livres/<?= (int) $livre['id'] ?>/emprunter"><?= champ_csrf() ?>
+<form method="post" action="/livres/<?= (int) $livre['id'] ?>/emprunter" data-resilient-create><?= champ_csrf() ?>
+<input type="hidden" name="requete_id" value="<?= e($requeteId) ?>">
 <?php if (est_gestion()): ?><label>Client <select name="client_id">
 <?php foreach ($clients as $c): ?><option value="<?= (int) $c['id'] ?>"><?= e($c['nom'] . ' ' . $c['prenom']) ?></option><?php endforeach ?></select></label><?php endif ?>
 <button>Emprunter</button></form>

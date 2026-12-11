@@ -23,6 +23,7 @@ CREATE TABLE preferences_utilisateur (
 
 CREATE TABLE clients (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    requete_id TEXT UNIQUE,
     utilisateur_id INTEGER UNIQUE REFERENCES utilisateurs(id),
     nom TEXT NOT NULL,
     prenom TEXT NOT NULL,
@@ -37,6 +38,7 @@ CREATE TABLE categories (
 
 CREATE TABLE livres (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    requete_id TEXT UNIQUE,
     categorie_id INTEGER NOT NULL REFERENCES categories(id),
     titre TEXT NOT NULL,
     auteur TEXT NOT NULL,
@@ -46,6 +48,7 @@ CREATE TABLE livres (
 
 CREATE TABLE emprunts_groupes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    requete_id TEXT UNIQUE,
     client_id INTEGER NOT NULL REFERENCES clients(id),
     date_emprunt TEXT NOT NULL DEFAULT (date('now')),
     statut TEXT NOT NULL DEFAULT 'en_cours'

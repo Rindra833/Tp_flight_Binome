@@ -32,6 +32,7 @@ function livre_ou_404($id): array
 function formulaire_livre(?array $livre): void
 {
     $erreurs = [];
+    $requeteId = post('requete_id') ?: bin2hex(random_bytes(16));
     $categories = q('SELECT * FROM categories ORDER BY nom')->fetchAll();
     if (Flight::request()->method === 'POST') {
         $stock = filter_var(post('stock'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 1000]]);
@@ -45,11 +46,13 @@ function formulaire_livre(?array $livre): void
                 q('UPDATE livres SET titre = ?, auteur = ?, categorie_id = ?, stock = ? WHERE id = ?', [...$v, $livre['id']]);
                 aller('/livres/' . $livre['id'], 'Livre modifié.');
             }
-            q('INSERT INTO livres (titre, auteur, categorie_id, stock) VALUES (?, ?, ?, ?)', $v);
+            $existant = q('SELECT id FROM livres WHERE requete_id = ?', [$requeteId])->fetchColumn();
+            if ($existant) aller('/livres/' . $existant, 'Livre déjà enregistré.');
+            q('INSERT INTO livres (requete_id, titre, auteur, categorie_id, stock) VALUES (?, ?, ?, ?, ?)', [$requeteId, ...$v]);
             aller('/livres/' . Flight::db()->lastInsertId(), 'Livre ajouté.');
         }
     }
-    vue('livres/formulaire', $livre ? 'Modifier le livre' : 'Nouveau livre', compact('livre', 'categories', 'erreurs'), ['Livres' => '/livres']);
+    vue('livres/formulaire', $livre ? 'Modifier le livre' : 'Nouveau livre', compact('livre', 'categories', 'erreurs', 'requeteId'), ['Livres' => '/livres']);
 }
 
 Flight::route('GET|POST /livres/nouveau', function () {
@@ -69,7 +72,8 @@ Flight::route('GET /livres/@id:[0-9]+', function ($id) {
     $historique = est_gestion() ? q('SELECT e.*, c.nom, c.prenom FROM emprunts e JOIN clients c ON c.id = e.client_id
         WHERE e.livre_id = ? ORDER BY e.id DESC LIMIT 20', [$id])->fetchAll() : [];
     $clients = est_gestion() ? q('SELECT * FROM clients WHERE supprime_le IS NULL ORDER BY nom')->fetchAll() : [];
-    vue('livres/detail', $livre['titre'], compact('livre', 'historique', 'clients'), ['Livres' => '/livres']);
+    $requeteId = bin2hex(random_bytes(16));
+    vue('livres/detail', $livre['titre'], compact('livre', 'historique', 'clients', 'requeteId'), ['Livres' => '/livres']);
 });
 
 Flight::route('POST /categories', function () {

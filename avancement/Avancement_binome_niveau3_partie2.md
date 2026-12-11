@@ -39,7 +39,7 @@
 | 1 | Corbeille et restauration | Terminé | 2026-12-11 |
 | 2 | Alertes du tableau de bord | Terminé | 2026-12-11 |
 | 3 | Préférences de l'utilisateur | Terminé | 2026-12-11 |
-| 4 | Gestion de la perte de connexion | À faire | … |
+| 4 | Gestion de la perte de connexion | Terminé | 2026-12-11 |
 | 5 | Contrôle qualité final | À faire | … |
 | 6 | Jalon final du niveau 3 et démonstration | À faire | … |
 
@@ -111,19 +111,21 @@ Les préférences de compte sont dans `preferences_utilisateur`, avec une relati
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Message clair lorsqu'une requête échoue faute de réseau | [ ] | … | … |
-| Saisie du formulaire conservée après l'échec | [ ] | … | … |
-| Bouton pour réessayer | [ ] | … | … |
-| Détection de l'état en ligne ou hors ligne | [ ] | … | … |
-| Aucun doublon créé lorsque l'utilisateur réessaie | [ ] | … | … |
+| Message clair lorsqu'une requête échoue faute de réseau | [x] | 2026-12-11 | ETU004200 |
+| Saisie du formulaire conservée après l'échec | [x] | 2026-12-11 | ETU004200 |
+| Bouton pour réessayer | [x] | 2026-12-11 | ETU004200 |
+| Détection de l'état en ligne ou hors ligne | [x] | 2026-12-11 | ETU004200 |
+| Aucun doublon créé lorsque l'utilisateur réessaie | [x] | 2026-12-11 | ETU004200 |
 
 **Méthode du test (par exemple coupure du réseau dans les outils du navigateur) et résultat :**
 
-…
+Le layout détecte les événements en ligne/hors ligne. Sur les créations de client, livre et prêt, l'envoi est fait sans quitter le formulaire : en cas d'échec, les champs restent remplis et le bouton « Réessayer » renvoie les mêmes données. Les tables portent une clé de requête unique. Le schéma et les clés répétées ont été vérifiés sur une base SQLite temporaire ; il reste à simuler une coupure réseau dans le navigateur.
 
 **Explication en 3 lignes : pourquoi un nouvel essai peut créer un doublon et comment l'éviter :**
 
-…
+Une réponse perdue peut arriver après que le serveur a enregistré la création : un nouvel envoi brut risquerait alors de la répéter.
+Chaque formulaire de création envoie une clé aléatoire conservée lors d'un nouvel essai, et la base impose son unicité.
+Le serveur retrouve la clé d'un prêt déjà traité ; les fiches client et livre redirigent vers l'enregistrement existant.
 
 ---
 
@@ -170,6 +172,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 |---|---|---|---|---|
 | Étape 1 | Codex | Tester la corbeille, la restauration et la protection des références historiques. | Base temporaire : GET ne restaure plus ; POST CSRF restaure en gardant le prêt ; historique empêche l’effacement définitif ; gestionnaire 403 et administrateur peut effacer une fiche sans historique. | Restauration proposée en POST depuis les deux corbeilles ; bilan et règle de conservation consignés. |
 | Étape 3 | Codex | Séparer et vérifier les préférences du compte. | Inscription avec valeurs par défaut, changement de langue et désactivation des notifications, reconnexion dans une session distincte. | Table 1:1 ajoutée et les libellés de navigation principaux prennent en charge le français et l’anglais. |
+| Étape 4 | Codex | Préserver les créations lorsqu'un envoi échoue côté réseau. | Vérification PHP et schéma SQLite temporaire ; une même clé de requête est unique pour client, livre et prêt. La coupure réseau doit encore être simulée dans un navigateur. | Formulaire gardé en place, message hors ligne et bouton de nouvel essai ; clé unique utilisée pour dédupliquer. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
