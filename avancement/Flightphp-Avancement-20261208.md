@@ -151,7 +151,7 @@ La suppression logique est refusée tant qu'un emprunt est en cours ou qu'une p�
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Prêts créés aujourd'hui | [x] | 2026-12-11 | ETU004200 |
-| Chiffre d'affaires | [ ] | … | … |
+| Pénalités encaissées (Ar) | [x] | 2026-12-11 | ETU001944 |
 | Commandes en attente | [ ] | … | … |
 | Choix de la période | [ ] | … | … |
 | Graphique d'évolution adapté à la donnée | [ ] | … | … |
