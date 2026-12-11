@@ -12,7 +12,7 @@ Flight::route('GET|POST /inscription', function () {
         if (post('prenom') === '') $erreurs['prenom'] = 'Le prénom est obligatoire.';
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs['email'] = 'Adresse e-mail invalide.';
         foreach (erreurs_mot_de_passe((string) ($_POST['mot_de_passe'] ?? '')) as $message) $erreurs['mot_de_passe'] = $message;
-        if (!$erreurs && q('SELECT 1 FROM utilisateurs WHERE email = ?', [$email])->fetch()) {
+        if (!$erreurs && q('SELECT 1 FROM utilisateurs WHERE email = ? OR email_en_attente = ?', [$email, $email])->fetch()) {
             $erreurs['email'] = 'Inscription impossible avec ces informations.';
         }
         if (!$erreurs) {
@@ -30,6 +30,18 @@ Flight::route('GET /verifier', function () {
     $u = par_jeton('/verifier', get('jeton')) ?? aller('/connexion', 'Lien invalide ou expiré.', 'erreur');
     q("UPDATE utilisateurs SET email_verifie_le = datetime('now'), jeton = NULL WHERE id = ?", [$u['id']]);
     aller('/connexion', 'Adresse vérifiée.');
+});
+
+Flight::route('GET /verifier-nouvelle-adresse', function () {
+    $u = par_jeton('/verifier-nouvelle-adresse', get('jeton'));
+    if (!$u || !$u['email_en_attente']) aller('/connexion', 'Lien invalide ou expiré.', 'erreur');
+    $occupee = q('SELECT 1 FROM utilisateurs WHERE email = ? AND id <> ?', [$u['email_en_attente'], $u['id']])->fetch();
+    if ($occupee) aller('/connexion', 'Cette adresse ne peut plus être utilisée.', 'erreur');
+    $n = q("UPDATE utilisateurs SET email = email_en_attente, email_en_attente = NULL,
+            email_verifie_le = datetime('now'), jeton = NULL, jeton_expire_le = NULL
+            WHERE id = ? AND email_en_attente IS NOT NULL", [$u['id']])->rowCount();
+    if (!$n) aller('/connexion', 'Lien invalide ou expiré.', 'erreur');
+    aller('/connexion', 'Nouvelle adresse vérifiée.');
 });
 
 Flight::route('GET|POST /connexion', function () {

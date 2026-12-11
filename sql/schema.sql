@@ -7,11 +7,15 @@ CREATE TABLE utilisateurs (
     role TEXT NOT NULL DEFAULT 'utilisateur'
         CHECK (role IN ('utilisateur', 'gestionnaire', 'administrateur')),
     email_verifie_le TEXT,
+    email_en_attente TEXT,
     jeton TEXT,
     jeton_expire_le TEXT,
     langue TEXT NOT NULL DEFAULT 'fr',
     notifications INTEGER NOT NULL DEFAULT 1 CHECK (notifications IN (0, 1))
 );
+
+CREATE UNIQUE INDEX idx_utilisateurs_email_en_attente
+    ON utilisateurs (email_en_attente) WHERE email_en_attente IS NOT NULL;
 
 CREATE TABLE clients (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

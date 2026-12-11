@@ -1,4 +1,8 @@
 <h1>Mon profil</h1>
+<?php if (!empty($u['email_en_attente'])): ?>
+<p class="message succes">Confirmez la nouvelle adresse <?= e($u['email_en_attente']) ?>. L’adresse actuelle reste utilisée jusque-là.</p>
+<form method="post" action="/verifier-nouvelle-adresse/renvoyer"><?= champ_csrf() ?><button>Renvoyer le lien de confirmation</button></form>
+<?php endif ?>
 <form method="post"><?= champ_csrf() ?>
 <?php if ($client): foreach (['nom' => 'Nom', 'prenom' => 'Prénom', 'telephone' => 'Téléphone'] as $k => $texte): ?>
 <label for="<?= $k ?>"><?= $texte ?></label>

@@ -37,7 +37,7 @@
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
 | 1 | Mot de passe oublié | Terminé | 2026-12-11 |
-| 2 | Vérification de l'adresse e-mail | À faire | … |
+| 2 | Vérification de l'adresse e-mail | Terminé | 2026-12-11 |
 | 3 | Journal des actions sensibles | À faire | … |
 | 4 | Historique des changements de statut des commandes | À faire | … |
 | 5 | Tests de sécurité de la partie 1 | À faire | … |
@@ -75,16 +75,16 @@ Trois demandes par adresse sur une heure sont autorisées ; les suivantes garden
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Champ de suivi de la vérification (par exemple `email_verified_at`) | [ ] | … | … |
-| Lien de vérification envoyé à l'inscription | [ ] | … | … |
-| Renvoi possible du lien | [ ] | … | … |
-| Accès limité tant que l'adresse n'est pas vérifiée | [ ] | … | … |
-| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [ ] | … | … |
-| Ancienne adresse conservée jusqu'à la confirmation | [ ] | … | … |
+| Champ de suivi de la vérification (par exemple `email_verified_at`) | [x] | 2026-12-11 | les deux |
+| Lien de vérification envoyé à l'inscription | [x] | 2026-12-11 | les deux |
+| Renvoi possible du lien | [x] | 2026-12-11 | ETU004200 |
+| Accès limité tant que l'adresse n'est pas vérifiée | [x] | 2026-12-11 | les deux |
+| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [x] | 2026-12-11 | ETU004200 |
+| Ancienne adresse conservée jusqu'à la confirmation | [x] | 2026-12-11 | ETU004200 |
 
 **Règle retenue pour l'accès avant vérification (fonctions bloquées ou non) et justification :**
 
-…
+Les visiteurs peuvent consulter les pages publiques, mais un compte non vérifié ne peut pas se connecter et accéder aux fonctions privées. Le lien à usage unique confirme la possession de l’adresse avant l’ouverture du compte. Pour un changement d’adresse, l’ancienne reste active jusqu’à la confirmation de la nouvelle.
 
 ---
 
@@ -158,6 +158,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
 | Étape 1 | Codex | Limiter les demandes de réinitialisation et vérifier le cycle du jeton. | SQLite temporaire et requêtes HTTP : 3 envois maximum, réponses identiques, jeton expiré refusé et jeton utilisé une seule fois. | Limite de 3 demandes/heure par empreinte e-mail, transaction SQLite et exclusion du journal d’e-mail dans Git. |
+| Étape 2 | Codex | Conserver l’ancienne adresse jusqu’à validation de la nouvelle et permettre le renvoi du lien. | Profil HTTP temporaire : ancienne adresse inchangée jusqu’au lien ; ancien jeton invalidé après renvoi ; nouveau jeton accepté une seule fois. | Ajout de `email_en_attente`, index d’unicité, route de confirmation et bouton de renvoi.
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

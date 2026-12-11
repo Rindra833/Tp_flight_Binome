@@ -32,7 +32,8 @@ Flight::route('GET|POST /profil', function () {
         $nouveau = (string) ($_POST['nouveau'] ?? '');
         $sensible = $email !== $u['email'] || $nouveau !== '';
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs['email'] = 'Adresse e-mail invalide.';
-        elseif (q('SELECT 1 FROM utilisateurs WHERE email = ? AND id <> ?', [$email, $u['id']])->fetch()) $erreurs['email'] = 'Cette adresse ne peut pas être utilisée.';
+        elseif (q('SELECT 1 FROM utilisateurs WHERE id <> ? AND (email = ? OR email_en_attente = ?)',
+            [$u['id'], $email, $email])->fetch()) $erreurs['email'] = 'Cette adresse ne peut pas être utilisée.';
         if ($sensible && !password_verify($actuel, $u['mot_de_passe'])) $erreurs['actuel'] = 'Mot de passe actuel incorrect.';
         if ($nouveau !== '') foreach (erreurs_mot_de_passe($nouveau) as $message) $erreurs['nouveau'] = $message;
         if ($client && post('nom') === '') $erreurs['nom'] = 'Le nom est obligatoire.';
@@ -46,15 +47,21 @@ Flight::route('GET|POST /profil', function () {
             if ($client) q('UPDATE clients SET nom = ?, prenom = ?, telephone = ? WHERE id = ?', [post('nom'), post('prenom'), post('telephone'), $client['id']]);
             if ($nouveau !== '') q('UPDATE utilisateurs SET mot_de_passe = ? WHERE id = ?', [password_hash($nouveau, PASSWORD_DEFAULT), $u['id']]);
             if ($email !== $u['email']) {
-                q('UPDATE utilisateurs SET email = ?, email_verifie_le = NULL WHERE id = ?', [$email, $u['id']]);
-                envoyer_lien((int) $u['id'], $email, '/verifier');
-                $_SESSION = [];
-                aller('/connexion', 'Vérifiez la nouvelle adresse (storage/emails.log).');
+                q('UPDATE utilisateurs SET email_en_attente = ? WHERE id = ?', [$email, $u['id']]);
+                envoyer_lien((int) $u['id'], $email, '/verifier-nouvelle-adresse');
+                aller('/profil', 'Un lien de confirmation a été envoyé. Votre adresse actuelle reste active.');
             }
             aller('/profil', 'Profil enregistré.');
         }
     }
     vue('profil', 'Mon profil', compact('u', 'client', 'erreurs'));
+});
+
+Flight::route('POST /verifier-nouvelle-adresse/renvoyer', function () {
+    $u = exiger();
+    if (!$u['email_en_attente']) aller('/profil', 'Aucune nouvelle adresse à vérifier.', 'erreur');
+    envoyer_lien((int) $u['id'], $u['email_en_attente'], '/verifier-nouvelle-adresse');
+    aller('/profil', 'Lien de confirmation renvoyé.');
 });
 
 Flight::route('GET /utilisateurs', function () {
