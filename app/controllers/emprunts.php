@@ -123,6 +123,7 @@ Flight::route('GET /emprunts', function () {
         'en_cours' => " AND g.statut = 'en_cours'",
         'retard' => " AND EXISTS (SELECT 1 FROM emprunts e WHERE e.groupe_id = g.id AND e.date_retour IS NULL AND e.date_retour_prevue < date('now'))",
         'impaye' => ' AND EXISTS (SELECT 1 FROM emprunts e JOIN penalites p ON p.emprunt_id = e.id WHERE e.groupe_id = g.id AND p.payee_le IS NULL)',
+        'payee' => ' AND EXISTS (SELECT 1 FROM emprunts e JOIN penalites p ON p.emprunt_id = e.id WHERE e.groupe_id = g.id AND p.payee_le IS NOT NULL)',
     ];
     $from .= $filtres[get('etat')] ?? '';
     $select = "SELECT g.id, g.date_emprunt, g.statut, c.nom, c.prenom,

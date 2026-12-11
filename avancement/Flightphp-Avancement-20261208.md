@@ -256,6 +256,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 4 | Codex | Réafficher les erreurs du prêt groupé près de la sélection et garder les choix. | Livre épuisé simulé : message près de la liste, choix réaffichés et livre indisponible désactivé. | La sélection est rendue de nouveau sans créer de prêt partiel. |
 | Étape 4 | Codex | Rattacher les erreurs de création de catégorie au champ concerné. | PHP lint valide ; erreur d’un nom vide ou déjà utilisé conservée pour affichage après redirection. | Le nom invalide est réaffiché et le champ reçoit `aria-invalid`. |
 | Étape 6 | Codex | Ajouter le nombre de prêts créés aujourd’hui au tableau de bord. | `php -l` valide ; indicateur et liste filtrée concordent sur SQLite en mémoire. | Compte les groupes de prêt et lie vers la liste de la même journée. |
+| Étape 6 | Codex | Remplacer le chiffre d’affaires par les pénalités encaissées et fournir leur filtre. | `php -l` valide ; somme et liste testées sur SQLite en mémoire (1 500 Ar, 1 groupe). | Ajout de l’état « pénalités payées » et lien depuis l’indicateur. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

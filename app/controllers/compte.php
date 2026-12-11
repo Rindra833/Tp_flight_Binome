@@ -11,7 +11,7 @@ Flight::route('GET /tableau-de-bord', function () {
         'Prêts créés aujourd’hui' => [$un("SELECT COUNT(*) FROM emprunts_groupes WHERE date(date_emprunt) = date('now')"), $urlAujourdhui],
         'Livres empruntés actuellement' => [$un('SELECT COUNT(*) FROM emprunts WHERE date_retour IS NULL'), '/emprunts?etat=en_cours'],
         'Retards' => [$un("SELECT COUNT(*) FROM emprunts WHERE date_retour IS NULL AND date_retour_prevue < date('now')"), '/emprunts?etat=retard'],
-        'Pénalités impayées (Ar)' => [$un('SELECT COALESCE(SUM(montant), 0) FROM penalites WHERE payee_le IS NULL'), '/emprunts?etat=impaye'],
+        'Pénalités encaissées (Ar)' => [$un('SELECT COALESCE(SUM(montant), 0) FROM penalites WHERE payee_le IS NOT NULL'), '/emprunts?etat=payee'],
     ];
     $graphique = q('SELECT c.nom, COUNT(*) AS total FROM emprunts e JOIN livres l ON l.id = e.livre_id
         JOIN categories c ON c.id = l.categorie_id WHERE e.date_emprunt >= ? GROUP BY c.id ORDER BY total DESC', [$depuis])->fetchAll();
