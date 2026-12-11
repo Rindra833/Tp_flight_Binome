@@ -98,7 +98,7 @@ Sur une base SQLite de test en mémoire, le compte propriétaire obtient le prê
 | Recherche textuelle avec délai de déclenchement de 400 ms | [x] | 2026-12-11 | ETU001944 |
 | Filtres (statut, date, catégorie) | [x] | 2026-12-11 | les deux |
 | Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x] | 2026-12-11 | les deux |
-| Message clair quand aucun résultat ne correspond | [ ] | … | … |
+| Message clair quand aucun résultat ne correspond | [x] | 2026-12-11 | les deux |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
