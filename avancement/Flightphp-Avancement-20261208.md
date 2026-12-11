@@ -113,7 +113,7 @@ Le contrôleur lit ces paramètres, valide les dates et ajoute des conditions SQ
 ## Étape 4 : Formulaires complets
 
 - [x] Message d'erreur affiché près du champ concerné
-- [ ] Saisie conservée après une erreur
+- [x] Saisie non sensible conservée après une erreur (les mots de passe sont effacés)
 - [ ] Protection contre le double envoi (bouton désactivé ou jeton)
 - [ ] Validation côté serveur au moins aussi stricte que côté client
 - [ ] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
