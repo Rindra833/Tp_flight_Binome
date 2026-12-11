@@ -195,10 +195,10 @@ Une ligne par séance de travail.
 
 ## Bilan du binôme
 
-**Points réussis :** Le dépôt est accessible avec les deux comptes, l’environnement du poste est prêt, et les parcours clients, catalogue, authentification et emprunts sont reliés à SQLite.
+**Points réussis :** On a réussi à mettre en place une application complète autour de la bibliothèque. Les comptes Git fonctionnent sur le même ordinateur et les parcours principaux — clients, livres, connexion et emprunts — sont reliés à la base SQLite. Les tests nous ont aussi permis de confirmer que les rôles et les accès fonctionnent comme prévu.
 
-**Difficultés principales du projet :** Le modèle de commerce devait être adapté aux prêts sans prix ; la base de démonstration ne doit pas être réinitialisée en production.
+**Difficultés principales du projet :** Au début, il a fallu adapter le modèle classique de commandes à une bibliothèque où l'on ne calcule pas de prix. On a aussi appris à faire attention à la base de démonstration, parce que sa réinitialisation efface les données existantes.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** La route reçoit l’adresse et la méthode HTTP ; le contrôleur valide les données et vérifie les droits ; PDO exécute les requêtes préparées, puis Flight affiche une vue.
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** On a compris qu'une requête arrive d'abord dans Flight, qui la dirige vers le bon contrôleur. Celui-ci vérifie les données et les droits, puis utilise PDO pour communiquer avec SQLite. Enfin, une vue prépare la page qui est renvoyée au navigateur.
 
-**Points à reprendre avec l'enseignant :** À déterminer par les deux membres après relecture des consignes et validation de la maquette.
+**Points à reprendre avec l'enseignant :** On n'a pas de blocage particulier à signaler pour le moment. On aimerait tout de même avoir un retour sur notre organisation du modèle des prêts et sur les droits associés aux différents rôles.
