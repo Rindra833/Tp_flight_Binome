@@ -70,7 +70,7 @@ Dans ce projet, `Product` correspond à `livres` et `Category` à `categories`. 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Tables `emprunts_groupes` et `emprunts` reliées dans le schéma | [x] | 2026-12-11 | ETU001944 |
-| Création d'une commande avec plusieurs lignes | [ ] | … | … |
+| Création d'un prêt groupé avec plusieurs livres | [x] | 2026-12-11 | ETU001944 |
 | Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
 | Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
 | Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
@@ -225,7 +225,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 |---|---|---|---|---|
 | Étape 1 | Codex | Vérifier les tables, la liste, le détail et les droits du catalogue de livres. | Lecture de `schema.sql`, des routes, des vues et de l’historique Git. | Suivi complété selon le modèle bibliothèque ; aucune modification de code. |
 | Étape 2 | Codex | Ajouter un parent aux emprunts pour permettre plusieurs livres par prêt. | Chargement de `schema.sql` dans une base SQLite en mémoire ; revue par le binôme à faire. | Table `emprunts_groupes` et lien facultatif depuis chaque ligne d’emprunt ; aucun prix ajouté. |
-| Étape 2 | Codex | Enregistrer plusieurs livres dans un même prêt avec mise à jour transactionnelle du stock. | `php -l` valide ; test fonctionnel par le binôme encore à faire. | Route unique ou groupée commune ; chaque ligne est enregistrée avec son groupe et sa date de retour. |
+| Étape 2 | Codex | Enregistrer plusieurs livres dans un même prêt avec mise à jour transactionnelle du stock. | Test SQLite en mémoire : lot de 2 créé, lot contenant un livre épuisé annulé sans perte de stock ; vérification navigateur par le binôme à faire. | Route unique ou groupée commune ; chaque ligne est enregistrée avec son groupe et sa date de retour. |
 | Étape 2 | Codex | Ajouter l’écran de sélection de plusieurs livres pour un emprunt. | `php -l` valide sur le contrôleur et les vues ; test dans le navigateur à faire. | Formulaire avec choix du client pour le gestionnaire et cases à cocher pour les livres. |
 | Étape 2 | Codex | Conserver les informations du livre au moment du prêt. | `php -l` et chargement du schéma SQLite valides ; test fonctionnel à faire. | Ajout des instantanés titre/auteur sur la ligne d’emprunt ; aucun prix monétaire. |
 | Étape 2 | Codex | Adapter les données de démonstration aux prêts groupés. | `schema.sql` et `seed.sql` chargés dans SQLite en mémoire ; le groupe de démonstration contient deux livres. | Un groupe de prêt et deux lignes d’emprunt initialisés ensemble. |
