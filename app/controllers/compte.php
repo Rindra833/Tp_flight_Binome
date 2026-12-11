@@ -10,7 +10,8 @@ Flight::route('GET /tableau-de-bord', function () {
     $indicateurs = [
         'Prêts créés aujourd’hui' => [$un("SELECT COUNT(*) FROM emprunts_groupes WHERE date(date_emprunt) = date('now')"), $urlAujourdhui],
         'Prêts en cours' => [$un("SELECT COUNT(*) FROM emprunts_groupes WHERE statut = 'en_cours'"), '/emprunts?etat=en_cours'],
-        'Retards' => [$un("SELECT COUNT(*) FROM emprunts WHERE date_retour IS NULL AND date_retour_prevue < date('now')"), '/emprunts?etat=retard'],
+        'Prêts en retard' => [$un("SELECT COUNT(*) FROM emprunts_groupes g WHERE EXISTS
+            (SELECT 1 FROM emprunts e WHERE e.groupe_id = g.id AND e.date_retour IS NULL AND e.date_retour_prevue < date('now'))"), '/emprunts?etat=retard'],
         'Pénalités encaissées (Ar)' => [$un('SELECT COALESCE(SUM(montant), 0) FROM penalites WHERE payee_le IS NOT NULL'), '/emprunts?etat=payee'],
     ];
     $formatPeriode = $jours === 365 ? '%Y-%m' : '%Y-%m-%d';

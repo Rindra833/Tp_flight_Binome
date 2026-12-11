@@ -259,6 +259,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 6 | Codex | Remplacer le chiffre d’affaires par les pénalités encaissées et fournir leur filtre. | `php -l` valide ; somme et liste testées sur SQLite en mémoire (1 500 Ar, 1 groupe). | Ajout de l’état « pénalités payées » et lien depuis l’indicateur. |
 | Étape 6 | Codex | Compter les prêts en cours au même niveau que la liste. | `php -l` valide ; compteur et liste égalent chacun 1 groupe dans le jeu seed. | Le tableau compte les groupes, pas les livres individuels. |
 | Étape 6 | Codex | Remplacer les prêts par catégorie par une évolution temporelle. | PHP lint valide ; requêtes SQLite vérifiées sur 7 et 365 jours, groupes annulés exclus. | Barres par jour ou mois selon la période sélectionnée. |
+| Étape 6 | Codex | Aligner l’indicateur de retard sur les groupes affichés par la liste. | `php -l` valide ; compteur et liste indiquent 1 groupe de retard, ses 2 lignes restent visibles au détail. | Le tableau compte les prêts groupés plutôt que chaque livre en retard. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
