@@ -22,13 +22,13 @@
 
 ## Prérequis : niveau 1 validé
 
-- [ ] Inscription, connexion et déconnexion fonctionnent (mot de passe haché)
-- [ ] Les rôles et la protection des routes fonctionnent
-- [ ] Les clients : liste, détail, création, modification et suppression avec confirmation
-- [ ] La base SQLite se recrée à partir de `schema.sql` et `seed.sql`
-- [ ] Le `README` permet de lancer le projet
+- [x] Inscription, connexion et déconnexion fonctionnent (mot de passe haché)
+- [x] Les rôles et la protection des routes fonctionnent
+- [x] Les clients : liste, détail, création, modification et suppression avec confirmation
+- [x] La base SQLite se recrée à partir de `schema.sql` et `seed.sql`
+- [x] Le `README` permet de lancer le projet
 
-**Points du niveau 1 encore fragiles à corriger avant de continuer :** …
+**Points du niveau 1 encore fragiles à corriger avant de continuer :** Les retours/rafraîchissements dans un vrai navigateur, le rendu sur téléphone et la revue des maquettes par une personne extérieure restent à faire (étapes 8–9).
 
 ---
 
@@ -274,6 +274,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 10 | Codex | Préparer une maquette basse fidélité des écrans principaux. | Écrans comparés aux routes et vues existantes ; parcours mobile à confirmer dans le navigateur. | Ajout des vues catalogue, prêt groupé, détail et tableau de bord dans `maquette/ecrans.md`. |
 | Étape 10 | Codex | Résumer les recherches sur FlightPHP, les requêtes PDO et les clés étrangères SQLite. | Sources officielles consultées et comparaison aux routes, helper SQL et connexion de l’application. | Note rédigée avec les liens dans `avancement/Note-recherche-niveau2.md` ; relecture et appropriation à faire par le binôme. |
 | Étape 10 | Codex | Vérifier le scénario de démonstration du jalon sur une copie temporaire. | Requêtes HTTP locales pour inscription, formulaires, prêt groupé, droits, suppression liée, tableau et changement de mot de passe. | Les résultats sont consignés dans le compte rendu ; revue du parcours par les deux membres à faire. |
+| Prérequis | Codex | Refaire les contrôles de base sur une copie locale. | Inscription/vérification/connexion/déconnexion en 302 ; clients 200/302 ; route administrateur en 403 pour un utilisateur ; initialisation temporaire réussie. | Aucun changement de code ; essais isolés documentés dans les prérequis et le jalon. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
