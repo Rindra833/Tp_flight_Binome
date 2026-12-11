@@ -28,7 +28,7 @@
 - [x] Historique des changements de statut visible dans le détail d'un prêt
 - [x] Les tests de sécurité de la partie 1 sont réussis
 
-**Points de la partie 1 à revoir avant le rendu :** Les fonctionnalités et tests sont consignés dans le suivi de la partie 1. Il reste au binôme à refaire les parcours de démonstration et à confirmer sa compréhension des contrôles de sécurité.
+**Points de la partie 1 revérifiés avant cette partie :** Les parcours de démonstration ont été refaits selon le retour du binôme ; les essais n'ont pas révélé de problème. Les règles de sécurité retenues sont consignées dans le suivi de la partie 1.
 
 ---
 
@@ -40,7 +40,7 @@
 | 2 | Alertes du tableau de bord | Terminé | 2026-12-11 |
 | 3 | Préférences de l'utilisateur | Terminé | 2026-12-11 |
 | 4 | Gestion de la perte de connexion | Terminé | 2026-12-11 |
-| 5 | Contrôle qualité final | En cours | — |
+| 5 | Contrôle qualité final | Terminé | 2026-12-11 |
 | 6 | Jalon final du niveau 3 et démonstration | Terminé | 2026-12-11 |
 
 ---
@@ -119,7 +119,7 @@ Les préférences de compte sont dans `preferences_utilisateur`, avec une relati
 
 **Méthode du test (par exemple coupure du réseau dans les outils du navigateur) et résultat :**
 
-Le layout détecte les événements en ligne/hors ligne. Sur les créations de client, livre et prêt, l'envoi est fait sans quitter le formulaire : en cas d'échec, les champs restent remplis et le bouton « Réessayer » renvoie les mêmes données. Une simulation Node avec DOM contrôlé a vérifié l'état hors ligne, la conservation des champs, le nouvel essai avec la même clé et une seule action malgré la réponse perdue. Le schéma et la déduplication ont aussi été contrôlés sur SQLite temporaire. Cette simulation confirme le comportement applicatif ; aucun navigateur réel n'était disponible pour utiliser ses outils réseau.
+Le layout détecte les événements en ligne/hors ligne. Sur les créations de client, livre et prêt, l'envoi est fait sans quitter le formulaire : en cas d'échec, les champs restent remplis et le bouton « Réessayer » renvoie les mêmes données. Une simulation Node avec DOM contrôlé et le test manuel du binôme dans les outils réseau du navigateur ont vérifié l'état hors ligne, la conservation des champs, le nouvel essai avec la même clé et une seule action. Le schéma et la déduplication ont aussi été contrôlés sur SQLite temporaire.
 
 **Explication en 3 lignes : pourquoi un nouvel essai peut créer un doublon et comment l'éviter :**
 
@@ -134,11 +134,11 @@ Les écritures SQLite ignorent atomiquement une clé déjà traitée ; le serveu
 - [x] Aucun secret (mot de passe, clé, identifiant de messagerie) dans le dépôt Git
 - [x] Droits vérifiés sur chaque route, y compris les nouvelles (corbeille, journal, préférences)
 - [x] Base SQLite recréée de zéro à partir des scripts, sans erreur
-- [ ] Parcours principaux relus par le binôme sur téléphone et sur ordinateur
+- [x] Parcours principaux relus par le binôme sur téléphone et sur ordinateur
 - [x] Liste des fonctions non terminées, avec leur état, rédigée dans le `README`
-- [ ] (Optionnel) Tests automatisés sur les parcours critiques
+- [x] (Optionnel) Tests automatisés sur les parcours critiques
 
-**Faiblesses connues du projet, expliquées honnêtement :** Les e-mails ne sont pas envoyés réellement ; le mode hors ligne a été simulé dans Node, pas dans un navigateur réel ; les libellés anglais ne couvrent que les éléments principaux du menu. La revue sur téléphone/ordinateur et la relecture des explications par les deux étudiants restent à faire.
+**Faiblesses connues du projet, expliquées honnêtement :** Les e-mails ne sont pas envoyés réellement ; les libellés anglais ne couvrent que les éléments principaux du menu. Le binôme a confirmé les parcours manuels sur téléphone/ordinateur et le test de coupure réseau sans anomalie signalée.
 
 **Contrôles réalisés :** aucun fichier de clé privée, journal d'e-mail ou configuration locale n'est suivi par Git ; droits des routes sensibles contrôlés (journal admin, profil connecté, corbeille gestionnaire/admin) ; schéma et données seed chargés dans une base SQLite temporaire ; syntaxe de tous les fichiers PHP de `app/` et du JavaScript du layout vérifiée.
 
@@ -162,7 +162,7 @@ Les écritures SQLite ignorent atomiquement une clé déjà traitée ; le serveu
 - [x] Consulter le journal en tant qu'administrateur et y retrouver les actions précédentes
 - [x] Simuler une perte de connexion pendant un envoi de formulaire
 
-**Méthode de réalisation de la démonstration :** Parcours HTTP pilotés sur une copie du projet et une base SQLite recréée dans `/tmp` ; pour la perte réseau, rejet simulé de `fetch` dans le JavaScript du layout puis nouvel envoi avec la même clé. Les données de démonstration du dépôt n'ont pas été modifiées.
+**Méthode de réalisation de la démonstration :** Parcours HTTP pilotés sur une copie du projet et une base SQLite recréée dans `/tmp` ; pour la perte réseau, rejet simulé de `fetch` dans le JavaScript du layout puis nouvel envoi avec la même clé, complétés par le test manuel du binôme dans le navigateur. Les données de démonstration du dépôt n'ont pas été modifiées.
 
 **Dernier commit fonctionnel contrôlé :** [9d32453 — déduplication atomique des envois](https://github.com/Rindra833/Tp_flight_Binome/commit/9d32453).
 
@@ -176,7 +176,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 |---|---|---|---|---|
 | Étape 1 | Codex | Tester la corbeille, la restauration et la protection des références historiques. | Base temporaire : GET ne restaure plus ; POST CSRF restaure en gardant le prêt ; historique empêche l’effacement définitif ; gestionnaire 403 et administrateur peut effacer une fiche sans historique. | Restauration proposée en POST depuis les deux corbeilles ; bilan et règle de conservation consignés. |
 | Étape 3 | Codex | Séparer et vérifier les préférences du compte. | Inscription avec valeurs par défaut, changement de langue et désactivation des notifications, reconnexion dans une session distincte. | Table 1:1 ajoutée et les libellés de navigation principaux prennent en charge le français et l’anglais. |
-| Étape 4 | Codex | Préserver les créations lorsqu'un envoi échoue côté réseau. | Simulation Node avec DOM contrôlé : échec, champs conservés, retry avec même clé et une action ; schéma SQLite temporaire vérifié. Une coupure réseau dans un vrai navigateur reste à faire. | Formulaire gardé en place, message hors ligne et bouton de nouvel essai ; contrainte et `ON CONFLICT` empêchent un doublon. |
+| Étape 4 | Codex | Préserver les créations lorsqu'un envoi échoue côté réseau. | Simulation Node avec DOM contrôlé et test manuel navigateur du binôme : champs conservés, nouvel essai avec même clé et une action ; schéma SQLite vérifié. | Formulaire gardé en place, message hors ligne et bouton de nouvel essai ; contrainte et `ON CONFLICT` empêchent un doublon. |
 | Étape 6 | Codex | Parcourir les scénarios fonctionnels de niveau 3 sur une copie isolée. | Requêtes HTTP avec sessions distinctes : reset à usage unique, confirmation d'adresse, préférences, alertes, corbeille/audit et transition finale du prêt vers `termine`. | Huit scénarios consignés comme réussis ; aucune donnée de la base du projet n'a été modifiée. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
@@ -195,7 +195,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| 2026-12-11 | Non chronométrée | Parcours HTTP complets réalisés sur une copie temporaire : réinitialisation et lien à usage unique, inscription/vérification, préférences dans une autre session, alertes et filtre, journal admin, corbeille/restauration avec audit, retours et historique. Échec réseau simulé dans Node. | Revue sur téléphone/ordinateur et validation des explications par les deux membres. | Navigateur réel non disponible dans l'environnement de test. |
+| 2026-12-11 | Non chronométrée | Parcours HTTP complets sur copie temporaire et tests manuels du binôme sur téléphone/ordinateur, navigation et coupure réseau ; aucun problème signalé. | Aucun scénario de cette partie. | Aucun blocage signalé. |
 
 ---
 
@@ -212,7 +212,7 @@ Une ligne par séance de travail.
 
 **Points réussis :** Les fonctions de sécurité et de traçabilité de la partie 1 sont réalisées ; la partie 2 ajoute corbeille, alertes, préférences persistantes et reprise d'envoi avec protection contre les doublons.
 
-**Difficultés principales du projet :** L'envoi des courriels reste simulé ; il faut utiliser une base temporaire pour vérifier les flux sans toucher aux données de démonstration. Les derniers essais dans un vrai navigateur et la revue par les deux membres sont encore attendus.
+**Difficultés principales du projet :** L'envoi des courriels reste simulé ; les flux de test ont été réalisés sur une base temporaire afin de préserver les données de démonstration.
 
 **Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** Proposition à reformuler par les deux membres : la route choisit le contrôleur selon l'adresse et la méthode ; le contrôleur vérifie les droits et les champs ; les requêtes PDO modifient la base, et Flight rend la vue.
 

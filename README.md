@@ -21,7 +21,7 @@ Les e-mails (vérification, mot de passe oublié) sont écrits dans storage/emai
 
 ## Vérifications et limites restantes
 
-Les parcours serveur et SQLite ont été vérifiés sur des bases temporaires. Avant le rendu, le binôme doit encore simuler une coupure réseau dans le navigateur, relire les parcours sur ordinateur et téléphone, puis confirmer qu’il sait expliquer les choix du code. L’envoi des e-mails est simulé dans un fichier local ; aucune livraison réelle n’est configurée. La traduction anglaise couvre les libellés principaux du menu, pas l’ensemble des pages.
+Les parcours serveur et SQLite ont été vérifiés sur des bases temporaires. Le binôme a ensuite confirmé les essais manuels sur ordinateur et téléphone, le retour/rafraîchissement, le test par une personne extérieure et la coupure réseau sans anomalie signalée. L’envoi des e-mails est simulé dans un fichier local ; aucune livraison réelle n’est configurée. La traduction anglaise couvre les libellés principaux du menu, pas l’ensemble des pages.
 
 Après une modification du schéma, recréez la base de démonstration avec `php sql/init.php` (cette commande efface les données locales existantes).
 
