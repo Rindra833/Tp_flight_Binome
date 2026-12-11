@@ -154,7 +154,7 @@ Les visiteurs peuvent consulter les pages publiques, mais un compte non vérifi�
 - [x] `schema.sql` et `seed.sql` à jour
 - [x] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
 
-**Dernier commit contrôlé avant la clôture :** `df9ff4f`.
+**Dernier commit contrôlé avant la clôture :** [6d05615 — clore le jalon de sécurité](https://github.com/Rindra833/Tp_flight_Binome/commit/6d05615).
 
 ---
 
@@ -166,7 +166,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 |---|---|---|---|---|
 | Étape 1 | Codex | Limiter les demandes de réinitialisation et vérifier le cycle du jeton. | SQLite temporaire et requêtes HTTP : 3 envois maximum, réponses identiques, jeton expiré refusé et jeton utilisé une seule fois. | Limite de 3 demandes/heure par empreinte e-mail, transaction SQLite et exclusion du journal d’e-mail dans Git. |
 | Étape 3 | Codex | Ajouter le journal d’audit paginé et filtrable. | Base temporaire : échecs, rôles et suppressions enregistrés ; filtres action/utilisateur/date, pagination 1/2, admin 200 et utilisateur 403 ; aucun secret dans les événements. | Table `audit_logs`, helper central et écran `/admin/journal`; seules les valeurs d’action et les références de cible sont stockées. |
-| Étape 4 | Codex | Tracer chaque changement de statut d’un prêt et l’afficher sur son détail. | Base temporaire : création `null → en_cours`, retour partiel sans changement, dernier retour `en_cours → termine`, annulation `en_cours → annule`; utilisateur sur annulation refusé 403. | Table `historique_statuts_emprunts`, transition dans la transaction stock/prêt et affichage chronologique.
+| Étape 4 | Codex | Tracer chaque changement de statut d’un prêt et l’afficher sur son détail. | Base temporaire : création `null → en_cours`, retour partiel sans changement, dernier retour `en_cours → termine`, annulation `en_cours → annule`; utilisateur sur annulation refusé 403. | Table `historique_statuts_emprunts`, transition dans la transaction stock/prêt et affichage chronologique. |
 | Étape 2 | Codex | Conserver l’ancienne adresse jusqu’à validation de la nouvelle et permettre le renvoi du lien. | Profil HTTP temporaire : ancienne adresse inchangée jusqu’au lien ; ancien jeton invalidé après renvoi ; nouveau jeton accepté une seule fois. | Ajout de `email_en_attente`, index d’unicité, route de confirmation et bouton de renvoi.
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
