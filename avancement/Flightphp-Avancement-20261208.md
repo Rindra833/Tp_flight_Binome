@@ -61,7 +61,7 @@
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 
-…
+Dans ce projet, `Product` correspond à `livres` et `Category` à `categories`. La clé étrangère obligatoire `livres.categorie_id` garantit une catégorie valide et la contrainte `stock >= 0` empêche un stock négatif. Le prix ne s'applique pas à une bibliothèque qui prête ses ouvrages ; `supprime_le` conserve les livres liés à l'historique des emprunts.
 
 ---
 
