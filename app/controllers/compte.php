@@ -9,7 +9,7 @@ Flight::route('GET /tableau-de-bord', function () {
     $urlAujourdhui = '/emprunts?' . http_build_query(['debut' => $aujourdhui, 'fin' => $aujourdhui]);
     $indicateurs = [
         'Prêts créés aujourd’hui' => [$un("SELECT COUNT(*) FROM emprunts_groupes WHERE date(date_emprunt) = date('now')"), $urlAujourdhui],
-        'Livres empruntés actuellement' => [$un('SELECT COUNT(*) FROM emprunts WHERE date_retour IS NULL'), '/emprunts?etat=en_cours'],
+        'Prêts en cours' => [$un("SELECT COUNT(*) FROM emprunts_groupes WHERE statut = 'en_cours'"), '/emprunts?etat=en_cours'],
         'Retards' => [$un("SELECT COUNT(*) FROM emprunts WHERE date_retour IS NULL AND date_retour_prevue < date('now')"), '/emprunts?etat=retard'],
         'Pénalités encaissées (Ar)' => [$un('SELECT COALESCE(SUM(montant), 0) FROM penalites WHERE payee_le IS NOT NULL'), '/emprunts?etat=payee'],
     ];
