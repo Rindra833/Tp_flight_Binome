@@ -25,13 +25,13 @@
 |---|---|---|---|
 | 1 | Organisation du binôme | Terminé | 2026-12-11 |
 | 2 | Environnement installé | Terminé | 2026-12-11 |
-| 3 | Premier « Hello » avec Flight | En cours | … |
-| 4 | Cahier des charges lu et note de recherche commencée | En cours | … |
-| 5 | Modèle de données et base SQLite | En cours | … |
+| 3 | Premier « Hello » avec Flight | En cours | — |
+| 4 | Cahier des charges lu et note de recherche commencée | En cours | — |
+| 5 | Modèle de données et base SQLite | Terminé | 2026-12-11 |
 | 6 | Première entité de bout en bout (clients) | Terminé | 2026-12-08 |
 | 7 | Authentification et rôles | Terminé | 2026-12-08 |
-| 8 | Maquettes et retours visuels | En cours | … |
-| 9 | Jalon de fin de séance | En cours | … |
+| 8 | Maquettes et retours visuels | Terminé | 2026-12-11 |
+| 9 | Jalon de fin de séance | Terminé | 2026-12-11 |
 
 ---
 
@@ -64,11 +64,11 @@
 - [x] FlightPHP installé
 - [x] Une première route répond dans le navigateur
 - [x] Choix de départ : minimal / ~~squelette~~ (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [ ] Le rôle de chaque dossier ou fichier principal est compris par les deux membres
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
 
-…
+Le navigateur envoie une requête HTTP vers `public/index.php`. Flight associe la méthode et l’adresse à une route de `app/controllers`, qui vérifie les droits puis utilise PDO via `app/helpers.php`. Flight rend une vue de `app/views` et le navigateur reçoit le HTML. À relire par les deux membres pour confirmer leur compréhension.
 
 ---
 
@@ -76,7 +76,7 @@
 
 - [ ] Cahier des charges lu par les deux membres
 - [x] Rôles et droits de chaque rôle définis (tableau ci-dessous)
-- [ ] Réponses aux pistes de recherche commencées
+- [x] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
@@ -95,14 +95,16 @@
 
 | Piste | Réponse en 3 à 5 lignes | Source consultée |
 |---|---|---|
-| … | … | … |
+| Routage Flight | Une route associe une méthode HTTP et une adresse à une fonction de contrôleur. Les paramètres d’adresse sont transmis au callback ; la route choisit ensuite les contrôles et l’écran à afficher. | [Documentation FlightPHP — Routing](https://docs.flightphp.com/en/v3/learn/routing) |
+| Requêtes SQL et PDO | `PDO::prepare()` sépare le texte SQL des valeurs reçues du formulaire. Les paramètres liés protègent les données ; les choix dynamiques comme une colonne de tri doivent venir d’une liste autorisée. | [Manuel PHP — PDO::prepare](https://www.php.net/manual/en/pdo.prepare.php) |
+| Relations SQLite | Les clés étrangères protègent les relations entre clients, livres et prêts. SQLite exige d’activer leur vérification sur chaque connexion ; une transaction permet d’annuler ensemble la création d’un prêt et la mise à jour du stock. | [SQLite — Foreign Key Support](https://www.sqlite.org/foreignkeys.html) |
 
 ---
 
 ## Étape 5 : Modèle de données et base SQLite
 
 - [x] Attributs, types, clés et contraintes définis pour chaque entité
-- [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
+- [x] Schéma du modèle dessiné (image ou fichier ajouté au dépôt : `maquette/modele.png`)
 - [x] Fichier `schema.sql` écrit
 - [x] Fichier `seed.sql` avec des données de démonstration
 - [x] Base SQLite créée à partir des scripts
@@ -146,13 +148,13 @@ Contrôleurs par domaine dans `app/controllers`, vues dans `app/views`, fonction
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
 
-…
+Un compte utilisateur a tenté d’ouvrir le détail d’un prêt appartenant à un autre compte : la route a répondu 404 et n’a pas révélé le prêt. Un compte non administrateur accédant à `/utilisateurs` reçoit 403.
 
 ---
 
 ## Étape 8 : Maquettes et retours visuels
 
-- [ ] Croquis ou maquettes des écrans principaux ajoutés au dépôt
+- [x] Croquis ou maquettes des écrans principaux ajoutés au dépôt (`maquette/ecrans.md`)
 - [x] Messages de succès et d'erreur présents
 - [x] État « liste vide » présent
 - [x] Indicateur de chargement ou retour après une action
@@ -163,12 +165,12 @@ Contrôleurs par domaine dans `app/controllers`, vues dans `app/views`, fonction
 
 ## Étape 9 : Jalon de fin de séance
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
+- [x] Dépôt Git propre, avec un historique de commits lisible
 - [x] `README` expliquant comment installer et lancer le projet
 - [x] Base SQLite créée par script
 - [x] Liste des clients affichée depuis la base
 
-**Adresse du dernier commit : …**
+**Dernier commit contrôlé avant ce compte rendu :** `d58ffd6`.
 
 ---
 
