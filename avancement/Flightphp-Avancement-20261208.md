@@ -282,7 +282,7 @@ Un test provisoire a pris `lastInsertId()` pour l’identifiant du groupe de pr�
 
 **Une notion comprise grâce à l'IA et expliquée ici avec les mots du binôme :**
 
-Proposition à reformuler et valider par les deux membres : Flight associe l’adresse et la méthode HTTP à une route ; le contrôleur vérifie les droits et les données ; PDO transmet les valeurs aux requêtes SQL préparées ; la vue présente le résultat.
+On a compris qu'un formulaire ne communique pas directement avec la base. Il envoie ses valeurs à une route ; le contrôleur vérifie les droits et les données, puis passe les valeurs à PDO dans une requête préparée. Flight affiche ensuite la vue qui correspond au résultat.
 
 ---
 
