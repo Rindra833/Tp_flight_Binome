@@ -94,7 +94,7 @@ Sur une base SQLite de test en mémoire, le compte propriétaire obtient le prê
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tri par colonne sur l'ensemble des données (côté serveur) | [ ] | … | … |
+| Tri par colonne sur les listes de livres, clients et prêts (côté serveur) | [x] | 2026-12-11 | les deux |
 | Recherche textuelle avec délai de déclenchement | [ ] | … | … |
 | Filtres (statut, date, catégorie) | [ ] | … | … |
 | Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
