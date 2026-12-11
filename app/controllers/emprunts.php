@@ -108,6 +108,31 @@ Flight::route('GET /emprunts/@id:[0-9]+', function ($id) {
     vue('emprunts/detail', 'Détail du prêt', compact('groupe', 'lignes'), ['Emprunts' => '/emprunts']);
 });
 
+Flight::route('POST /emprunts/@id:[0-9]+/annuler', function ($id) {
+    exiger_gestion();
+    $db = Flight::db();
+    $db->beginTransaction();
+    $groupe = q('SELECT statut FROM emprunts_groupes WHERE id = ?', [$id])->fetch();
+    if (!$groupe) {
+        $db->rollBack();
+        introuvable();
+    }
+    if ($groupe['statut'] !== 'en_cours') {
+        $db->rollBack();
+        aller('/emprunts/' . $id, 'Seul un prêt en cours peut être annulé.', 'erreur');
+    }
+    $actifs = q('SELECT id, livre_id FROM emprunts WHERE groupe_id = ? AND date_retour IS NULL', [$id])->fetchAll();
+    foreach ($actifs as $ligne) {
+        q('UPDATE livres SET stock = stock + 1 WHERE id = ?', [$ligne['livre_id']]);
+    }
+    q("UPDATE emprunts SET date_retour = date('now') WHERE groupe_id = ? AND date_retour IS NULL", [$id]);
+    q("UPDATE emprunts_groupes SET statut = 'annule' WHERE id = ? AND statut = 'en_cours'", [$id]);
+    $db->commit();
+    calculer_penalites();
+    journal("annulation du prêt groupe #$id");
+    aller('/emprunts/' . $id, 'Prêt annulé et livres remis en stock.');
+});
+
 Flight::route('POST /emprunts/@id:[0-9]+/retour', function ($id) {
     exiger_gestion();
     $db = Flight::db();

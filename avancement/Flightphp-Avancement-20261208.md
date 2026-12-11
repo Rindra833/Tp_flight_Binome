@@ -233,6 +233,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 2 | Codex | Adapter les données de démonstration aux prêts groupés. | `schema.sql` et `seed.sql` chargés dans SQLite en mémoire ; le groupe de démonstration contient deux livres. | Un groupe de prêt et deux lignes d’emprunt initialisés ensemble. |
 | Étape 2 | Codex | Afficher la liste des prêts groupés et leur détail avec les livres. | `php -l` valide ; test SQL en mémoire : le propriétaire voit 1 prêt, un autre compte n'en voit aucun. | Liste regroupée par client, détail protégé par propriétaire et instantanés titre/auteur affichés. |
 | Étape 2 | Codex | Terminer le groupe au dernier retour de livre. | `php -l` valide ; requête testée sur le jeu seed en SQLite en mémoire. | Le groupe reste en cours tant qu'une ligne n'est pas rendue, puis passe à `termine`. |
+| Étape 2 | Codex | Ajouter l’annulation d’un prêt groupé par un gestionnaire. | `php -l` valide ; scénario SQLite en mémoire confirme le retour du stock et le statut `annule`. | Action réservée à la gestion, protégée par CSRF et journalisée. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

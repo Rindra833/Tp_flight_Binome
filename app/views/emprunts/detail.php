@@ -1,6 +1,11 @@
 <h1>Prêt n°<?= (int) $groupe['id'] ?></h1>
 <p>Client : <?= e($groupe['prenom'] . ' ' . $groupe['nom']) ?></p>
 <p>Créé le <?= e($groupe['date_emprunt']) ?> — Statut : <?= e($groupe['etat']) ?></p>
+<?php if (est_gestion() && $groupe['etat'] === 'en_cours'): ?>
+<form method="post" action="/emprunts/<?= (int) $groupe['id'] ?>/annuler" onsubmit="return confirm('Annuler ce prêt et remettre les livres en stock ?')">
+<?= champ_csrf() ?><button>Annuler le prêt</button>
+</form>
+<?php endif ?>
 <h2>Livres empruntés</h2>
 <?php if (!$lignes): ?>
 <p>Ce prêt ne contient aucun livre.</p>
