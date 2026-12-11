@@ -1,6 +1,6 @@
 <h1><?= $corbeille ? 'Corbeille des clients' : 'Clients' ?></h1>
 <p><a href="/clients/nouveau">Ajouter un client</a> | <a href="/clients<?= $corbeille ? '' : '?corbeille=1' ?>"><?= $corbeille ? 'Retour à la liste' : 'Corbeille' ?></a></p>
-<form><?php if ($corbeille): ?><input type="hidden" name="corbeille" value="1"><?php endif ?>
+<form data-recherche-debounce><?php if ($corbeille): ?><input type="hidden" name="corbeille" value="1"><?php endif ?>
 <input name="recherche" placeholder="Nom, prénom, téléphone" value="<?= e(get('recherche')) ?>"> <button>Rechercher</button></form>
 <?php if (!$r['lignes']): ?><p>Aucun client à afficher.</p><?php else: ?>
 <table><tr><?= entete_tri('nom', 'Nom') . entete_tri('prenom', 'Prénom') ?><th>Téléphone</th><th>Actions</th></tr>

@@ -44,6 +44,17 @@ document.querySelectorAll('form[method=post]').forEach(f => f.addEventListener('
     const b = f.querySelector('button');
     if (b) { b.disabled = true; b.textContent = 'Envoi…'; }
 }));
+
+// Recherche déclenchée après une courte pause de saisie.
+document.querySelectorAll('form[data-recherche-debounce]').forEach(f => {
+    const champ = f.querySelector('input[name=recherche]');
+    if (!champ) return;
+    let attente;
+    champ.addEventListener('input', () => {
+        window.clearTimeout(attente);
+        attente = window.setTimeout(() => f.requestSubmit(), 400);
+    });
+});
 </script>
 </body>
 </html>

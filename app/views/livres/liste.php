@@ -3,7 +3,7 @@
 <p><a href="/livres/nouveau">Ajouter un livre</a> | <a href="/livres<?= $corbeille ? '' : '?corbeille=1' ?>"><?= $corbeille ? 'Retour à la liste' : 'Corbeille' ?></a></p>
 <form method="post" action="/categories"><?= champ_csrf() ?><input name="nom" placeholder="Nouvelle catégorie" required> <button>Ajouter</button></form>
 <?php endif ?>
-<form><?php if ($corbeille): ?><input type="hidden" name="corbeille" value="1"><?php endif ?>
+<form data-recherche-debounce><?php if ($corbeille): ?><input type="hidden" name="corbeille" value="1"><?php endif ?>
 <input name="recherche" placeholder="Titre ou auteur" value="<?= e(get('recherche')) ?>">
 <select name="categorie"><option value="">Toutes les catégories</option>
 <?php foreach ($categories as $c): ?><option value="<?= (int) $c['id'] ?>" <?= get('categorie') == $c['id'] ? 'selected' : '' ?>><?= e($c['nom']) ?></option><?php endforeach ?></select>
