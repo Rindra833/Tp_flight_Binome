@@ -45,9 +45,13 @@ Flight::route('GET|POST /profil', function () {
             q('UPDATE utilisateurs SET langue = ?, notifications = ? WHERE id = ?',
                 [post('langue') === 'en' ? 'en' : 'fr', isset($_POST['notifications']) ? 1 : 0, $u['id']]);
             if ($client) q('UPDATE clients SET nom = ?, prenom = ?, telephone = ? WHERE id = ?', [post('nom'), post('prenom'), post('telephone'), $client['id']]);
-            if ($nouveau !== '') q('UPDATE utilisateurs SET mot_de_passe = ? WHERE id = ?', [password_hash($nouveau, PASSWORD_DEFAULT), $u['id']]);
+            if ($nouveau !== '') {
+                q('UPDATE utilisateurs SET mot_de_passe = ? WHERE id = ?', [password_hash($nouveau, PASSWORD_DEFAULT), $u['id']]);
+                journal_audit('mot de passe changé', 'utilisateur', (int) $u['id']);
+            }
             if ($email !== $u['email']) {
                 q('UPDATE utilisateurs SET email_en_attente = ? WHERE id = ?', [$email, $u['id']]);
+                journal_audit('demande de changement d’adresse', 'utilisateur', (int) $u['id']);
                 envoyer_lien((int) $u['id'], $email, '/verifier-nouvelle-adresse');
                 aller('/profil', 'Un lien de confirmation a été envoyé. Votre adresse actuelle reste active.');
             }
@@ -61,6 +65,7 @@ Flight::route('POST /verifier-nouvelle-adresse/renvoyer', function () {
     $u = exiger();
     if (!$u['email_en_attente']) aller('/profil', 'Aucune nouvelle adresse à vérifier.', 'erreur');
     envoyer_lien((int) $u['id'], $u['email_en_attente'], '/verifier-nouvelle-adresse');
+    journal_audit('renvoi de confirmation d’adresse', 'utilisateur', (int) $u['id']);
     aller('/profil', 'Lien de confirmation renvoyé.');
 });
 
@@ -77,6 +82,42 @@ Flight::route('POST /utilisateurs/@id:[0-9]+/role', function ($id) {
         aller('/utilisateurs', 'Changement refusé.', 'erreur');
     }
     q('UPDATE utilisateurs SET role = ? WHERE id = ?', [post('role'), $id]);
-    journal("rôle " . post('role') . " pour utilisateur #$id");
+    journal('rôle modifié : ' . post('role'), 'utilisateur', (int) $id);
     aller('/utilisateurs', 'Rôle modifié.');
+});
+
+
+Flight::route('GET /admin/journal', function () {
+    exiger('administrateur');
+    $conditions = ['1 = 1'];
+    $params = [];
+    $erreurs = [];
+    $action = get('action');
+    $utilisateur = get('utilisateur');
+    $debut = get('debut');
+    $fin = get('fin');
+    if ($action !== '') { $conditions[] = 'a.action LIKE ?'; $params[] = '%' . $action . '%'; }
+    if ($utilisateur !== '') {
+        $id = filter_var($utilisateur, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($id === false) { $erreurs[] = 'Identifiant utilisateur invalide.'; $utilisateur = ''; }
+        else { $conditions[] = 'a.utilisateur_id = ?'; $params[] = $id; }
+    }
+    $dateValide = static function (string $date): bool {
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date, $m)) return false;
+        [$annee, $mois, $jour] = array_map('intval', explode('-', $date));
+        return checkdate($mois, $jour, $annee);
+    };
+    if ($debut !== '' && !$dateValide($debut)) { $erreurs[] = 'Date de début invalide.'; $debut = ''; }
+    if ($fin !== '' && !$dateValide($fin)) { $erreurs[] = 'Date de fin invalide.'; $fin = ''; }
+    if ($debut !== '' && $fin !== '' && $debut > $fin) {
+        $erreurs[] = 'La date de début doit précéder la date de fin.';
+        $debut = $fin = '';
+    }
+    if ($debut !== '') { $conditions[] = 'date(a.cree_le) >= date(?)'; $params[] = $debut; }
+    if ($fin !== '') { $conditions[] = 'date(a.cree_le) <= date(?)'; $params[] = $fin; }
+    $from = 'FROM audit_logs a LEFT JOIN utilisateurs u ON u.id = a.utilisateur_id WHERE ' . implode(' AND ', $conditions);
+    $r = paginer('SELECT a.id, a.cree_le, a.action, a.cible_type, a.cible_id, u.email AS utilisateur', $from,
+        $params, ['date' => 'a.cree_le', 'action' => 'a.action', 'utilisateur' => 'u.email'], 'date');
+    $utilisateurs = q('SELECT id, email FROM utilisateurs ORDER BY email')->fetchAll();
+    vue('audit/journal', 'Journal des actions', compact('r', 'action', 'utilisateur', 'debut', 'fin', 'erreurs', 'utilisateurs'), ['Administration' => '/utilisateurs']);
 });

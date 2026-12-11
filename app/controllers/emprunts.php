@@ -171,7 +171,7 @@ Flight::route('POST /emprunts/@id:[0-9]+/annuler', function ($id) {
     q("UPDATE emprunts_groupes SET statut = 'annule' WHERE id = ? AND statut = 'en_cours'", [$id]);
     $db->commit();
     calculer_penalites();
-    journal("annulation du prêt groupe #$id");
+    journal('annulation du prêt groupé', 'emprunt_groupe', (int) $id);
     aller('/emprunts/' . $id, 'Prêt annulé et livres remis en stock.');
 });
 

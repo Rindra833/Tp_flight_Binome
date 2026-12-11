@@ -86,3 +86,16 @@ CREATE TABLE demandes_reinitialisation (
 );
 CREATE INDEX idx_demandes_reinitialisation_email_temps
     ON demandes_reinitialisation (email_hash, demande_le);
+
+
+CREATE TABLE audit_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    utilisateur_id INTEGER REFERENCES utilisateurs(id) ON DELETE SET NULL,
+    action TEXT NOT NULL,
+    cible_type TEXT,
+    cible_id INTEGER,
+    cree_le TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX idx_audit_logs_date ON audit_logs (cree_le);
+CREATE INDEX idx_audit_logs_action ON audit_logs (action);
+CREATE INDEX idx_audit_logs_cible ON audit_logs (cible_type, cible_id);

@@ -53,9 +53,16 @@ function exiger_gestion(): array { return exiger('gestionnaire', 'administrateur
 
 function introuvable(): void { Flight::notFound(); exit; }
 
-function journal(string $action): void
+function journal_audit(string $action, ?string $type = null, ?int $id = null): void
+{
+    q('INSERT INTO audit_logs (utilisateur_id, action, cible_type, cible_id) VALUES (?, ?, ?, ?)',
+        [$_SESSION['id'] ?? null, $action, $type, $id]);
+}
+
+function journal(string $action, ?string $type = null, ?int $id = null): void
 {
     q('INSERT INTO journal (utilisateur_id, action) VALUES (?, ?)', [$_SESSION['id'] ?? null, $action]);
+    journal_audit($action, $type, $id);
 }
 
 function vue(string $nom, string $titre, array $donnees = [], array $fil = []): void

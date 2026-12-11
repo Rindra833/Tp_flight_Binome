@@ -82,7 +82,7 @@ function gerer_suppression(string $table, $id, string $action): void
         }
         q("DELETE FROM $table WHERE id = ?", [$id]);
     }
-    journal("$action $table #$id ($nom)");
+    journal("$action $table #$id ($nom)", $table, (int) $id);
     aller($action === 'definitif' ? "/$table?corbeille=1" : "/$table", 'Action effectuée.');
 }
 

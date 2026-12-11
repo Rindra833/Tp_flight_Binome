@@ -24,7 +24,7 @@ if ($u && $u['notifications'] && $u['client_id']) {
     <a href="/classement"><?= $t('Classement', 'Ranking') ?></a>
     <?php if ($u): ?><a href="/emprunts"><?= $t('Emprunts', 'Loans') ?></a><?php endif ?>
     <?php if (est_gestion()): ?><a href="/clients">Clients</a><a href="/tableau-de-bord"><?= $t('Tableau de bord', 'Dashboard') ?></a><?php endif ?>
-    <?php if (($u['role'] ?? '') === 'administrateur'): ?><a href="/utilisateurs"><?= $t('Utilisateurs', 'Users') ?></a><?php endif ?>
+    <?php if (($u['role'] ?? '') === 'administrateur'): ?><a href="/utilisateurs"><?= $t('Utilisateurs', 'Users') ?></a><a href="/admin/journal">Journal</a><?php endif ?>
     <?php if ($u): ?>
         <a href="/profil"><?= $t('Profil', 'Profile') ?></a>
         <form method="post" action="/deconnexion"><?= champ_csrf() ?><button><?= $t('Déconnexion', 'Log out') ?></button></form>

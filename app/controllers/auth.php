@@ -29,6 +29,7 @@ Flight::route('GET|POST /inscription', function () {
 Flight::route('GET /verifier', function () {
     $u = par_jeton('/verifier', get('jeton')) ?? aller('/connexion', 'Lien invalide ou expiré.', 'erreur');
     q("UPDATE utilisateurs SET email_verifie_le = datetime('now'), jeton = NULL WHERE id = ?", [$u['id']]);
+    journal_audit('adresse e-mail vérifiée', 'utilisateur', (int) $u['id']);
     aller('/connexion', 'Adresse vérifiée.');
 });
 
@@ -41,6 +42,7 @@ Flight::route('GET /verifier-nouvelle-adresse', function () {
             email_verifie_le = datetime('now'), jeton = NULL, jeton_expire_le = NULL
             WHERE id = ? AND email_en_attente IS NOT NULL", [$u['id']])->rowCount();
     if (!$n) aller('/connexion', 'Lien invalide ou expiré.', 'erreur');
+    journal_audit('nouvelle adresse e-mail vérifiée', 'utilisateur', (int) $u['id']);
     aller('/connexion', 'Nouvelle adresse vérifiée.');
 });
 
@@ -50,6 +52,7 @@ Flight::route('GET|POST /connexion', function () {
     if (Flight::request()->method === 'POST') {
         $email = strtolower(post('email'));
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            journal_audit('échec de connexion');
             $erreurs['email'] = 'Adresse e-mail invalide.';
         } else {
             $recentes = q('SELECT COUNT(*) FROM tentatives WHERE email = ? AND cree_le > ?', [$email, time() - 900])->fetchColumn();
@@ -58,9 +61,11 @@ Flight::route('GET|POST /connexion', function () {
                 $erreurs['email'] = 'Trop de tentatives. Réessayez dans 15 minutes.';
             } elseif (!$u || !password_verify((string) ($_POST['mot_de_passe'] ?? ''), $u['mot_de_passe'])) {
                 q('INSERT INTO tentatives (email, cree_le) VALUES (?, ?)', [$email, time()]);
+                journal_audit('échec de connexion', $u ? 'utilisateur' : null, $u ? (int) $u['id'] : null);
                 $erreurs['mot_de_passe'] = 'Adresse e-mail ou mot de passe incorrect.';
             } elseif (!$u['email_verifie_le']) {
                 envoyer_lien((int) $u['id'], $email, '/verifier');
+                journal_audit('connexion refusée : adresse non vérifiée', 'utilisateur', (int) $u['id']);
                 $erreurs['email'] = 'Adresse non vérifiée : un nouveau lien a été écrit dans storage/emails.log.';
             } else {
                 q('DELETE FROM tentatives WHERE email = ?', [$email]);
@@ -119,6 +124,7 @@ Flight::route('GET|POST /reinitialiser', function () {
         if (!$erreurs) {
             q("UPDATE utilisateurs SET mot_de_passe = ?, jeton = NULL, email_verifie_le = COALESCE(email_verifie_le, datetime('now')) WHERE id = ?",
                 [password_hash($_POST['mot_de_passe'], PASSWORD_DEFAULT), $u['id']]);
+            journal_audit('mot de passe réinitialisé', 'utilisateur', (int) $u['id']);
             aller('/connexion', 'Mot de passe modifié.');
         }
     }

@@ -38,7 +38,7 @@
 |---|---|---|---|
 | 1 | Mot de passe oublié | Terminé | 2026-12-11 |
 | 2 | Vérification de l'adresse e-mail | Terminé | 2026-12-11 |
-| 3 | Journal des actions sensibles | À faire | … |
+| 3 | Journal des actions sensibles | Terminé | 2026-12-11 |
 | 4 | Historique des changements de statut des commandes | À faire | … |
 | 5 | Tests de sécurité de la partie 1 | À faire | … |
 | 6 | Jalon de la partie 1 | À faire | … |
@@ -92,19 +92,23 @@ Les visiteurs peuvent consulter les pages publiques, mais un compte non vérifi�
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table `AuditLog` ajoutée au schéma | [ ] | … | … |
-| Connexions échouées enregistrées | [ ] | … | … |
-| Suppressions (logiques et définitives) enregistrées | [ ] | … | … |
-| Changements de rôle enregistrés | [ ] | … | … |
-| Écran `/admin/journal` réservé à l'administrateur | [ ] | … | … |
-| Liste paginée avec filtre par action, utilisateur et date | [ ] | … | … |
-| Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [ ] | … | … |
+| Table `AuditLog` ajoutée au schéma | [x] | 2026-12-11 | ETU001944 |
+| Connexions échouées enregistrées | [x] | 2026-12-11 | ETU001944 |
+| Suppressions (logiques et définitives) enregistrées | [x] | 2026-12-11 | les deux |
+| Changements de rôle enregistrés | [x] | 2026-12-11 | les deux |
+| Écran `/admin/journal` réservé à l'administrateur | [x] | 2026-12-11 | ETU001944 |
+| Liste paginée avec filtre par action, utilisateur et date | [x] | 2026-12-11 | ETU001944 |
+| Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [x] | 2026-12-11 | ETU001944 |
 
 **Liste des actions journalisées et justification de chacune :**
 
 | Action | Raison de la journaliser |
 |---|---|
-| … | … |
+| Échec de connexion | Détecter les tentatives sans conserver l’adresse saisie ni le mot de passe. |
+| Changement de rôle | Retrouver qui a modifié les droits d’un compte et quand. |
+| Suppression ou restauration | Vérifier les opérations sur des fiches du catalogue et des clients. |
+| Réinitialisation de mot de passe | Tracer l’événement sans inscrire le nouveau mot de passe ni le jeton. |
+| Changement ou confirmation d’adresse | Suivre la demande et la validation sans enregistrer le lien ni le jeton. |
 
 ---
 
@@ -158,6 +162,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
 | Étape 1 | Codex | Limiter les demandes de réinitialisation et vérifier le cycle du jeton. | SQLite temporaire et requêtes HTTP : 3 envois maximum, réponses identiques, jeton expiré refusé et jeton utilisé une seule fois. | Limite de 3 demandes/heure par empreinte e-mail, transaction SQLite et exclusion du journal d’e-mail dans Git. |
+| Étape 3 | Codex | Ajouter le journal d’audit paginé et filtrable. | Base temporaire : échecs, rôles et suppressions enregistrés ; filtres action/utilisateur/date, pagination 1/2, admin 200 et utilisateur 403 ; aucun secret dans les événements. | Table `audit_logs`, helper central et écran `/admin/journal`; seules les valeurs d’action et les références de cible sont stockées. |
 | Étape 2 | Codex | Conserver l’ancienne adresse jusqu’à validation de la nouvelle et permettre le renvoi du lien. | Profil HTTP temporaire : ancienne adresse inchangée jusqu’au lien ; ancien jeton invalidé après renvoi ; nouveau jeton accepté une seule fois. | Ajout de `email_en_attente`, index d’unicité, route de confirmation et bouton de renvoi.
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
