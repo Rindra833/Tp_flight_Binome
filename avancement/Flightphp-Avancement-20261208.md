@@ -120,7 +120,15 @@ Le contrôleur lit ces paramètres, valide les dates et ajoute des conditions SQ
 
 | Formulaire | Règles de validation | Message d'erreur affiché |
 |---|---|---|
-| … | … | … |
+| Client | Nom et prénom obligatoires ; téléphone facultatif, 8–20 chiffres, espaces ou `+` | Obligatoire / format du téléphone |
+| Livre | Titre et auteur obligatoires ; catégorie existante ; stock entier de 0 à 1000 | Erreur affichée près du champ concerné |
+| Catégorie | Nom non vide et unique | Nom vide ou déjà utilisé |
+| Profil | E-mail valide et unique ; mot de passe actuel requis pour changement sensible ; nouveau mot de passe ≥ 8 caractères ; nom/prénom requis ; téléphone au format client | Adresse invalide/indisponible, mot de passe incorrect ou règle du champ |
+| Inscription | Nom/prénom requis ; e-mail valide et unique ; mot de passe ≥ 8 caractères | Erreur près du champ invalide |
+| Connexion | E-mail valide ; mot de passe vérifié ; maximum 5 tentatives sur 15 minutes ; e-mail vérifié | Identifiants génériques, limitation ou e-mail non vérifié |
+| Mot de passe oublié | E-mail au format valide ; réponse identique pour compte connu ou inconnu | Adresse e-mail invalide |
+| Réinitialisation | Jeton valide et non expiré ; mot de passe ≥ 8 caractères | Lien invalide/expiré ou mot de passe trop court |
+| Prêt groupé | Client actif ; aucun impayé ; au moins un livre disponible, sans doublon | Erreur près du client ou de la sélection des livres |
 
 ---
 
