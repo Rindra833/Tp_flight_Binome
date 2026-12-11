@@ -196,10 +196,10 @@ Une ligne par séance de travail.
 
 ## Bilan de la partie 1
 
-**Points réussis :** Liens de réinitialisation expirants et à usage unique, changement d’adresse confirmé avant remplacement, journal filtrable réservé à l’administrateur et historique visible des statuts de prêts.
+**Points réussis :** On a ajouté plusieurs protections importantes au compte : les liens de réinitialisation expirent et ne servent qu'une fois, une nouvelle adresse doit être confirmée avant de remplacer l'ancienne, et l'administrateur peut consulter les actions sensibles. L'historique des statuts de prêt est aussi visible, et les essais réalisés n'ont pas révélé de problème.
 
-**Difficultés principales :** Les e-mails restent simulés dans un fichier local ; les essais d’intégration doivent utiliser une base temporaire pour ne pas écraser les données du dépôt.
+**Difficultés principales :** Les e-mails sont simulés dans un fichier local plutôt qu'envoyés réellement. On a aussi dû faire les essais sur une base temporaire pour ne pas effacer les données de démonstration.
 
-**Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** À reformuler par les deux membres à partir de la proposition sur les jetons ci-dessus.
+**Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** On a compris qu'un lien de réinitialisation ne doit pas contenir un secret conservé directement en base. L'application garde une empreinte du jeton, lui donne une durée limitée et l'efface dès qu'il est utilisé. Cela réduit le risque si le lien est partagé ou retrouvé plus tard.
 
-**Points à reprendre avec l'enseignant :** À décider par le binôme après relecture des règles d’accès, des journaux et des transitions autorisées.
+**Points à reprendre avec l'enseignant :** On n'a pas rencontré de blocage sur les tests de sécurité. On pourrait demander si l'envoi simulé des e-mails et les informations gardées dans le journal d'audit sont suffisants pour le contexte du projet.
