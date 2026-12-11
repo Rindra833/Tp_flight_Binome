@@ -50,8 +50,8 @@
 
 ## Étape 2 : Environnement
 
-- [x] PHP installé (version : …)
-- [x] Composer installé (version : …)
+- [x] PHP installé (version : 8.5.4)
+- [x] Composer installé (version : 2.11.0)
 - [x] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
 - [ ] Environnement identique ou comparable chez les deux membres
 
