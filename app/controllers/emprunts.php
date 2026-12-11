@@ -61,6 +61,15 @@ Flight::route('POST /emprunts/groupes', function () {
         : aller('/emprunts', count($livres) . ' livre(s) emprunté(s). Retour prévu dans ' . DUREE_EMPRUNT . ' jours.');
 });
 
+Flight::route('GET /emprunts/nouveau', function () {
+    exiger();
+    $livres = q('SELECT id, titre, auteur, stock FROM livres WHERE supprime_le IS NULL AND stock > 0 ORDER BY titre')->fetchAll();
+    $clients = est_gestion()
+        ? q('SELECT id, nom, prenom FROM clients WHERE supprime_le IS NULL ORDER BY nom, prenom')->fetchAll()
+        : [];
+    vue('emprunts/nouveau', 'Nouvel emprunt', compact('livres', 'clients'));
+});
+
 Flight::route('GET /emprunts', function () {
     $u = exiger();
     calculer_penalites();

@@ -1,4 +1,5 @@
 <h1>Emprunts</h1>
+<p><a href="/emprunts/nouveau">Nouvel emprunt</a></p>
 <p><a href="/emprunts">Tous</a> | <a href="?etat=en_cours">En cours</a> | <a href="?etat=retard">En retard</a> | <a href="?etat=impaye">Pénalités impayées</a></p>
 <?php if (!$r['lignes']): ?><p>Aucun emprunt à afficher.</p><?php else: ?>
 <table><tr><?= entete_tri('client', 'Client') . entete_tri('titre', 'Livre') . entete_tri('date', 'Retour prévu') ?><th>Rendu</th><th>Pénalité</th></tr>
