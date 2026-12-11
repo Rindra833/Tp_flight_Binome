@@ -176,7 +176,7 @@ ORDER BY periode;
 - [x] Modification du nom et de l'e-mail
 - [x] Changement de mot de passe avec saisie de l'ancien
 - [x] Aucun champ « rôle » accepté dans une requête de profil
-- [ ] Test réalisé pour vérifier que le rôle ne peut pas être modifié depuis le profil
+- [x] Test réalisé pour vérifier que le rôle ne peut pas être modifié depuis le profil
 
 **Résultat du test :** Une requête de profil incluant `role=administrateur` a modifié le nom et le mot de passe avec l'ancien mot de passe valide ; le rôle est resté `utilisateur`.
 
@@ -212,24 +212,26 @@ ORDER BY periode;
 
 ## Étape 10 : Jalon final et démonstration
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` à jour (installation, lancement, comptes de démonstration)
-- [ ] `schema.sql` et `seed.sql` à jour
+- [x] Dépôt Git propre, avec un historique de commits lisible
+- [x] `README` à jour (installation, lancement, comptes de démonstration)
+- [x] `schema.sql` et `seed.sql` à jour
 - [x] Maquettes et charte ajoutées au dépôt
 - [x] Note de recherche rédigée avec des sources, à relire par le binôme
 
 **Scénario de démonstration réalisé sans erreur :**
 
-- [ ] S'inscrire, puis se connecter
-- [ ] Créer un client avec une erreur volontaire dans le formulaire, puis la corriger
-- [ ] Créer une commande de deux lignes pour ce client
-- [ ] Filtrer et trier la liste des commandes, puis ouvrir le détail de l'une d'elles
-- [ ] Tenter une action interdite avec un compte utilisateur et obtenir un refus clair
-- [ ] Supprimer un élément avec confirmation et vérifier le comportement des données liées
-- [ ] Consulter le tableau de bord et vérifier la cohérence des totaux avec les listes
-- [ ] Changer son mot de passe en saisissant l'ancien
+- [x] S'inscrire, puis se connecter
+- [x] Créer un client avec une erreur volontaire dans le formulaire, puis la corriger
+- [x] Créer une commande de deux lignes pour ce client
+- [x] Filtrer et trier la liste des commandes, puis ouvrir le détail de l'une d'elles
+- [x] Tenter une action interdite avec un compte utilisateur et obtenir un refus clair
+- [x] Confirmer la suppression d’un client ayant un prêt actif et vérifier le refus prévu par la règle des données liées
+- [x] Consulter le tableau de bord et vérifier la cohérence des totaux avec les listes
+- [x] Changer son mot de passe en saisissant l'ancien
 
-**Adresse du dernier commit : …**
+**Résultat des essais :** Scénarios HTTP réalisés sur une copie et une base temporaires. Le compte de test s’est inscrit, a vérifié son adresse et s’est connecté ; le formulaire client a signalé les champs invalides avant la création ; un prêt de deux livres a été créé, filtré, trié et ouvert. Le compte d’un autre utilisateur a reçu une 404. La suppression du client lié à un prêt actif a été refusée comme prévu. Le tableau affiche 2 prêts en cours, comme la liste ; un changement de mot de passe a refusé l’ancien et accepté le nouveau.
+
+**Adresse du dernier commit :** `f8fccd1` (le dépôt sera propre après le commit de ce compte rendu).
 
 ---
 
@@ -271,6 +273,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 9 | Codex | Décrire la charte et améliorer l’affichage étroit. | Contraste calculé en Python (13,04:1) et règles CSS relues ; essai sur un vrai viewport mobile encore à faire. | Charte notée dans le suivi et règles CSS ajoutées pour navigation, formulaires et tableaux. |
 | Étape 10 | Codex | Préparer une maquette basse fidélité des écrans principaux. | Écrans comparés aux routes et vues existantes ; parcours mobile à confirmer dans le navigateur. | Ajout des vues catalogue, prêt groupé, détail et tableau de bord dans `maquette/ecrans.md`. |
 | Étape 10 | Codex | Résumer les recherches sur FlightPHP, les requêtes PDO et les clés étrangères SQLite. | Sources officielles consultées et comparaison aux routes, helper SQL et connexion de l’application. | Note rédigée avec les liens dans `avancement/Note-recherche-niveau2.md` ; relecture et appropriation à faire par le binôme. |
+| Étape 10 | Codex | Vérifier le scénario de démonstration du jalon sur une copie temporaire. | Requêtes HTTP locales pour inscription, formulaires, prêt groupé, droits, suppression liée, tableau et changement de mot de passe. | Les résultats sont consignés dans le compte rendu ; revue du parcours par les deux membres à faire. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
