@@ -266,6 +266,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 6 | Codex | Aligner l’indicateur de retard sur les groupes affichés par la liste. | `php -l` valide ; compteur et liste indiquent 1 groupe de retard, ses 2 lignes restent visibles au détail. | Le tableau compte les prêts groupés plutôt que chaque livre en retard. |
 | Étape 8 | Codex | Ajouter une consigne et une action dans les listes vides. | `php -l` valide sur les vues clients, livres et prêts. | L’état vide propose d’ajuster les filtres, créer un élément ou revenir au catalogue. |
 | Étape 8 | Codex | Ajouter un fil d’Ariane au formulaire de prêt et à la confirmation de suppression. | `php -l` valide sur les contrôleurs concernés. | Liens vers la liste et le détail source ajoutés ; les pages gardent l’accueil comme racine. |
+| Prérequis | Codex | Corriger le lancement documenté du projet, qui référençait une configuration absente. | `php -l` valide ; chemin de la configuration comparé à `public/index.php` et `sql/init.php`. | Ajout de `config.example.php` et précision que la réinitialisation remplace la base. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
