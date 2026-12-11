@@ -97,7 +97,7 @@ Sur une base SQLite de test en mémoire, le compte propriétaire obtient le prê
 | Tri par colonne sur les listes de livres, clients et prêts (côté serveur) | [x] | 2026-12-11 | les deux |
 | Recherche textuelle avec délai de déclenchement de 400 ms | [x] | 2026-12-11 | ETU001944 |
 | Filtres (statut, date, catégorie) | [x] | 2026-12-11 | les deux |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x] | 2026-12-11 | les deux |
 | Message clair quand aucun résultat ne correspond | [ ] | … | … |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
