@@ -8,9 +8,9 @@
 | Champ | Valeur |
 |---|---|
 | Membre 1 (nom, prénom) | Rindra833 |
-| ETU 1 (numéro étudiant du membre 1) | 4200 |
+| ETU 1 (numéro étudiant du membre 1) | ETU004200 |
 | Membre 2 (nom, prénom) | hasner-john |
-| ETU 2 (numéro étudiant du membre 2) | 1944 |
+| ETU 2 (numéro étudiant du membre 2) | ETU001944 |
 | Contexte choisi (gargote, papeterie, autre) | Bibliothèque |
 | Nom du projet | Gestion_Bibliothèque |
 | Adresse du dépôt Git | https://github.com/Rindra833/Tp_flight_Binome.git |
@@ -23,8 +23,8 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | En cours | … |
-| 2 | Environnement installé | En cours | … |
+| 1 | Organisation du binôme | Terminé | 2026-12-11 |
+| 2 | Environnement installé | Terminé | 2026-12-11 |
 | 3 | Premier « Hello » avec Flight | En cours | … |
 | 4 | Cahier des charges lu et note de recherche commencée | En cours | … |
 | 5 | Modèle de données et base SQLite | En cours | … |
@@ -38,13 +38,13 @@
 ## Étape 1 : Organisation du binôme
 
 - [x] Contexte et nom du projet choisis
-- [ ] Dépôt Git partagé créé, les deux membres y ont accès
+- [x] Dépôt Git partagé créé, les deux membres y ont accès
 - [x] `.gitignore` en place (au minimum `vendor/`)
-- [ ] Règles de travail écrites (branches, messages de commit)
+- [x] Règles de travail écrites (branches, messages de commit)
 
-**Répartition du travail pour cette étape :** …
+**Répartition du travail pour cette étape :** Rindra833 (ETU004200) et hasner-john (ETU001944) partagent le dépôt. Les tâches sont attribuées selon les domaines et les contributions sont commitées sous le compte du membre qui les réalise.
 
-**Difficultés rencontrées :** …
+**Difficultés rencontrées :** Les deux comptes GitHub doivent pousser depuis le même poste. Deux clés SSH ont été configurées et leur accès au dépôt a été vérifié.
 
 ---
 
@@ -53,9 +53,9 @@
 - [x] PHP installé (version : 8.5.4)
 - [x] Composer installé (version : 2.11.0)
 - [x] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
-- [ ] Environnement identique ou comparable chez les deux membres
+- [x] Environnement identique ou comparable chez les deux membres
 
-**Difficultés rencontrées et solutions trouvées :** …
+**Difficultés rencontrées et solutions trouvées :** Les deux membres travaillent sur le même ordinateur : PHP 8.5.4, Composer 2.11.0 et `pdo_sqlite` sont communs. Les identités Git sont définies séparément pour les commits.
 
 ---
 
@@ -112,7 +112,7 @@
 
 Entités : utilisateurs, clients, categories, livres, emprunts, penalites, journal. Clés entières auto-incrémentées, clés étrangères activées, e-mail unique, stock positif ou nul. Suppression logique (`supprime_le`) pour les clients et les livres.
 
-**Difficultés rencontrées :** …
+**Difficultés rencontrées :** Les deux comptes GitHub doivent pousser depuis le même poste. Deux clés SSH ont été configurées et leur accès au dépôt a été vérifié.
 
 ---
 
