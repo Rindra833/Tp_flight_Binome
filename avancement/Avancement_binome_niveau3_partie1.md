@@ -41,7 +41,7 @@
 | 3 | Journal des actions sensibles | Terminé | 2026-12-11 |
 | 4 | Historique des changements de statut des prêts | Terminé | 2026-12-11 |
 | 5 | Tests de sécurité de la partie 1 | Terminé | 2026-12-11 |
-| 6 | Jalon de la partie 1 | À faire | … |
+| 6 | Jalon de la partie 1 | Terminé | 2026-12-11 |
 
 ---
 
@@ -149,12 +149,12 @@ Les visiteurs peuvent consulter les pages publiques, mais un compte non vérifi�
 
 ## Étape 6 : Jalon de la partie 1
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` à jour (installation, lancement, comptes de démonstration, méthode d'envoi des e-mails)
-- [ ] `schema.sql` et `seed.sql` à jour
-- [ ] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
+- [x] Dépôt Git propre, avec un historique de commits lisible
+- [x] `README` à jour (installation, lancement, comptes de démonstration, méthode d'envoi des e-mails)
+- [x] `schema.sql` et `seed.sql` à jour
+- [x] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
 
-**Adresse du dernier commit : …**
+**Dernier commit contrôlé avant la clôture :** `df9ff4f`.
 
 ---
 
@@ -171,7 +171,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
-…
+Lors du premier essai du journal, la vue recevait la liste des entrées mais pas la liste des comptes utilisée par le filtre ; le navigateur a renvoyé une erreur 500. L’essai HTTP a révélé la variable absente. Le contrôleur transmet maintenant les deux données et la page répond 200.
 
 ---
 
@@ -181,7 +181,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 2026-12-11 | Non chronométrée | Réinitialisation, vérification d’adresse, audit, historique de statut, tests et documentation mis à jour ; commits poussés sous les deux comptes. | Revue des changements et reformulation des notions par les deux membres ; ensuite, partie 2. | Validation humaine des connaissances à obtenir. |
 
 ---
 
@@ -189,17 +189,17 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 (ETU 1) | … |
-| Membre 2 (ETU 2) | … |
+| Membre 1 (ETU004200, Rindra833) | Confirmation différée d’une nouvelle adresse, parcours de vérification, revue et scénario d’ensemble. |
+| Membre 2 (ETU001944, hasner-john) | Limitation des demandes de jeton, journal d’audit, transitions et historique des prêts. |
 
 ---
 
 ## Bilan de la partie 1
 
-**Points réussis :** …
+**Points réussis :** Liens de réinitialisation expirants et à usage unique, changement d’adresse confirmé avant remplacement, journal filtrable réservé à l’administrateur et historique visible des statuts de prêts.
 
-**Difficultés principales :** …
+**Difficultés principales :** Les e-mails restent simulés dans un fichier local ; les essais d’intégration doivent utiliser une base temporaire pour ne pas écraser les données du dépôt.
 
-**Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** …
+**Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** À reformuler par les deux membres à partir de la proposition sur les jetons ci-dessus.
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** À décider par le binôme après relecture des règles d’accès, des journaux et des transitions autorisées.
