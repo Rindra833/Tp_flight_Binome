@@ -136,7 +136,7 @@ Le contrôleur lit ces paramètres, valide les dates et ajoute des conditions SQ
 
 - [x] Champ `supprime_le` présent sur les livres et les clients
 - [x] La suppression normale remplit `supprime_le` au lieu d'effacer la ligne
-- [ ] Les listes et les recherches ignorent les lignes supprimées
+- [x] Les listes et les recherches ignorent les lignes supprimées
 - [ ] Suppression définitive réservée à l'administrateur
 - [ ] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
 
