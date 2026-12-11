@@ -243,6 +243,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 4 | Codex | Afficher les erreurs du profil près des champs et valider le téléphone côté serveur. | Soumission invalide simulée : erreurs email/mot de passe/nom/téléphone associées ; nom et langue conservés. | Règles du profil alignées avec le formulaire ; aucun mot de passe conservé. |
 | Étape 4 | Codex | Afficher les erreurs de l’inscription près des champs. | Soumission simulée : e-mail et mot de passe en erreur, nom conservé, secret non réaffiché. | Erreurs associées à leurs champs et messages accessibles. |
 | Étape 4 | Codex | Afficher les erreurs de connexion sans révéler si le compte existe. | Connexion simulée avec mauvais mot de passe : message générique, e-mail conservé, secret masqué. | Validation e-mail côté serveur et message associé au mot de passe. |
+| Étape 4 | Codex | Afficher l’erreur de réinitialisation près du mot de passe. | Mot de passe trop court simulé : erreur affichée, valeur secrète non conservée. | Le mot de passe invalide n’est jamais réaffiché dans le formulaire. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

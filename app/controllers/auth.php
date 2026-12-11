@@ -81,7 +81,7 @@ Flight::route('GET|POST /reinitialiser', function () {
     $u = par_jeton('/reinitialiser', $jeton) ?? aller('/oubli', 'Lien invalide ou expiré.', 'erreur');
     $erreurs = [];
     if (Flight::request()->method === 'POST') {
-        $erreurs = erreurs_mot_de_passe((string) ($_POST['mot_de_passe'] ?? ''));
+        foreach (erreurs_mot_de_passe((string) ($_POST['mot_de_passe'] ?? '')) as $message) $erreurs['mot_de_passe'] = $message;
         if (!$erreurs) {
             q("UPDATE utilisateurs SET mot_de_passe = ?, jeton = NULL, email_verifie_le = COALESCE(email_verifie_le, datetime('now')) WHERE id = ?",
                 [password_hash($_POST['mot_de_passe'], PASSWORD_DEFAULT), $u['id']]);
