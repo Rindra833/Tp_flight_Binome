@@ -104,7 +104,7 @@ Le navigateur envoie une requête HTTP vers `public/index.php`. Flight associe l
 ## Étape 5 : Modèle de données et base SQLite
 
 - [x] Attributs, types, clés et contraintes définis pour chaque entité
-- [x] Schéma du modèle dessiné (image ou fichier ajouté au dépôt : `maquette/modele.png`)
+- [x] Schéma du modèle dessiné (diagramme initial `maquette/modele.png`, schéma actuel `maquette/modele.md`)
 - [x] Fichier `schema.sql` écrit
 - [x] Fichier `seed.sql` avec des données de démonstration
 - [x] Base SQLite créée à partir des scripts

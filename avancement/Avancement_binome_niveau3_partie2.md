@@ -39,9 +39,9 @@
 | 1 | Corbeille et restauration | Terminé | 2026-12-11 |
 | 2 | Alertes du tableau de bord | Terminé | 2026-12-11 |
 | 3 | Préférences de l'utilisateur | Terminé | 2026-12-11 |
-| 4 | Gestion de la perte de connexion | Terminé | 2026-12-11 |
-| 5 | Contrôle qualité final | À faire | … |
-| 6 | Jalon final du niveau 3 et démonstration | À faire | … |
+| 4 | Gestion de la perte de connexion | En cours | — |
+| 5 | Contrôle qualité final | En cours | — |
+| 6 | Jalon final du niveau 3 et démonstration | En cours | — |
 
 ---
 
@@ -131,23 +131,25 @@ Le serveur retrouve la clé d'un prêt déjà traité ; les fiches client et liv
 
 ## Étape 5 : Contrôle qualité final
 
-- [ ] Aucun secret (mot de passe, clé, identifiant de messagerie) dans le dépôt Git
-- [ ] Droits vérifiés sur chaque route, y compris les nouvelles (corbeille, journal, préférences)
-- [ ] Base SQLite recréée de zéro à partir des scripts, sans erreur
+- [x] Aucun secret (mot de passe, clé, identifiant de messagerie) dans le dépôt Git
+- [x] Droits vérifiés sur chaque route, y compris les nouvelles (corbeille, journal, préférences)
+- [x] Base SQLite recréée de zéro à partir des scripts, sans erreur
 - [ ] Parcours principaux relus par le binôme sur téléphone et sur ordinateur
-- [ ] Liste des fonctions non terminées, avec leur état, rédigée dans le `README`
+- [x] Liste des fonctions non terminées, avec leur état, rédigée dans le `README`
 - [ ] (Optionnel) Tests automatisés sur les parcours critiques
 
-**Faiblesses connues du projet, expliquées honnêtement :** …
+**Faiblesses connues du projet, expliquées honnêtement :** Les e-mails ne sont pas envoyés réellement ; le mode hors ligne doit encore être simulé dans un navigateur ; les libellés anglais ne couvrent que les éléments principaux du menu. La revue sur téléphone/ordinateur et la relecture des explications par les deux étudiants restent à faire.
+
+**Contrôles réalisés :** aucun fichier de clé privée, journal d'e-mail ou configuration locale n'est suivi par Git ; droits des routes sensibles contrôlés (journal admin, profil connecté, corbeille gestionnaire/admin) ; schéma et données seed chargés dans une base SQLite temporaire ; syntaxe de tous les fichiers PHP de `app/` et du JavaScript du layout vérifiée.
 
 ---
 
 ## Étape 6 : Jalon final du niveau 3 et démonstration
 
 - [ ] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` à jour (installation, lancement, comptes de démonstration)
-- [ ] `schema.sql` et `seed.sql` à jour
-- [ ] Note de recherche complète, sources incluses
+- [x] `README` à jour (installation, lancement, comptes de démonstration)
+- [x] `schema.sql` et `seed.sql` à jour
+- [x] Note de recherche complète, sources incluses
 
 **Scénario de démonstration du niveau 3 réalisé sans erreur :**
 
@@ -160,7 +162,7 @@ Le serveur retrouve la clé d'un prêt déjà traité ; les fiches client et liv
 - [ ] Consulter le journal en tant qu'administrateur et y retrouver les actions précédentes
 - [ ] Simuler une perte de connexion pendant un envoi de formulaire
 
-**Adresse du dernier commit : …**
+**Dernier commit fonctionnel contrôlé :** [05b5e25 — reprise après coupure réseau](https://github.com/Rindra833/Tp_flight_Binome/commit/05b5e25).
 
 ---
 
@@ -176,11 +178,11 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
-…
+Une première vérification SQL a tenté d'insérer deux fois la même clé de requête ; SQLite a renvoyé une erreur d'unicité, ce qui est le comportement attendu de la contrainte. La logique applicative vérifie maintenant cette clé avant de créer la fiche et redirige vers l'enregistrement existant.
 
 **Une notion comprise grâce à l'IA et expliquée ici avec les mots du binôme :**
 
-…
+À reformuler et valider par les deux membres avant le rendu ; le principe à expliquer est celui d'une clé de requête unique pour éviter qu'un nouvel essai répète une création.
 
 ---
 
@@ -190,7 +192,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 2026-12-11 | Non chronométrée | Alertes, préférences et reprise réseau ajoutées ; vérifications PHP et SQLite temporaires réalisées ; README et diagramme de données actualisés. | Simulation réseau dans un navigateur, démonstration, revue téléphone/ordinateur et validation des explications par les deux membres. | Relecture humaine requise avant de clore le jalon. |
 
 ---
 
@@ -198,19 +200,19 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 (ETU 1) | … |
-| Membre 2 (ETU 2) | … |
+| Membre 1 (ETU004200, Rindra833) | Alertes du tableau de bord, gestion des formulaires après coupure réseau et clés de déduplication. |
+| Membre 2 (ETU001944, hasner-john) | Corbeille/restauration, préférences de langue et de notifications, préparation du contrôle qualité. |
 
 ---
 
 ## Bilan final du projet
 
-**Points réussis :** …
+**Points réussis :** Les fonctions de sécurité et de traçabilité de la partie 1 sont réalisées ; la partie 2 ajoute corbeille, alertes, préférences persistantes et reprise d'envoi avec protection contre les doublons.
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** L'envoi des courriels reste simulé ; il faut utiliser une base temporaire pour vérifier les flux sans toucher aux données de démonstration. Les derniers essais dans un vrai navigateur et la revue par les deux membres sont encore attendus.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** Proposition à reformuler par les deux membres : la route choisit le contrôleur selon l'adresse et la méthode ; le contrôleur vérifie les droits et les champs ; les requêtes PDO modifient la base, et Flight rend la vue.
 
-**Évolution de la façon de travailler avec l'IA entre le niveau 1 et le niveau 3 :** …
+**Évolution de la façon de travailler avec l'IA entre le niveau 1 et le niveau 3 :** À compléter par le binôme après comparaison de son travail de niveau 1 avec les vérifications, corrections et demandes de cette partie.
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** À définir par le binôme après la démonstration et la relecture des transitions d'emprunt, des règles d'accès et des limites de la traduction.
