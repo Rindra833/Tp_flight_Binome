@@ -38,7 +38,7 @@
 |---|---|---|---|
 | 1 | Corbeille et restauration | Terminé | 2026-12-11 |
 | 2 | Alertes du tableau de bord | Terminé | 2026-12-11 |
-| 3 | Préférences de l'utilisateur | À faire | … |
+| 3 | Préférences de l'utilisateur | Terminé | 2026-12-11 |
 | 4 | Gestion de la perte de connexion | À faire | … |
 | 5 | Contrôle qualité final | À faire | … |
 | 6 | Jalon final du niveau 3 et démonstration | À faire | … |
@@ -95,15 +95,15 @@ ORDER BY stock, titre;
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table des préférences (par exemple `UserPreference`) ajoutée au schéma | [ ] | … | … |
-| Choix de la langue (au moins deux langues pour les libellés principaux) | [ ] | … | … |
-| Activation et désactivation des notifications | [ ] | … | … |
-| Préférences enregistrées côté serveur | [ ] | … | … |
-| Préférences retrouvées après déconnexion puis connexion depuis un autre navigateur | [ ] | … | … |
+| Table des préférences utilisateur ajoutée au schéma | [x] | 2026-12-11 | ETU001944 |
+| Choix de la langue (au moins deux langues pour les libellés principaux) | [x] | 2026-12-11 | ETU001944 |
+| Activation et désactivation des notifications | [x] | 2026-12-11 | ETU001944 |
+| Préférences enregistrées côté serveur | [x] | 2026-12-11 | ETU001944 |
+| Préférences retrouvées après déconnexion puis connexion depuis une session distincte | [x] | 2026-12-11 | ETU001944 |
 
 **Organisation retenue pour les textes traduits (fichiers de langue, tableau, autre) et justification :**
 
-…
+Les préférences de compte sont dans `preferences_utilisateur`, avec une relation 1:1 vers `utilisateurs`. Le layout traduit les libellés principaux de navigation en français ou en anglais à partir de cette préférence. Les notifications de retard sont enregistrées dans la même table. Test : après avoir enregistré « English » et désactivé les notifications, une autre session de connexion retrouve le menu anglais et la case décochée ; une nouvelle inscription reçoit les valeurs par défaut « français » et activé.
 
 ---
 
@@ -168,7 +168,8 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
-| Étape 1 | Codex | Tester la corbeille, la restauration et la protection des références historiques. | Base temporaire : GET ne restaure plus ; POST CSRF restaure en gardant le prêt ; historique empêche l’effacement définitif ; gestionnaire 403 et administrateur peut effacer une fiche sans historique. | Restauration proposée en POST depuis les deux corbeilles ; bilan et règle de conservation consignés.
+| Étape 1 | Codex | Tester la corbeille, la restauration et la protection des références historiques. | Base temporaire : GET ne restaure plus ; POST CSRF restaure en gardant le prêt ; historique empêche l’effacement définitif ; gestionnaire 403 et administrateur peut effacer une fiche sans historique. | Restauration proposée en POST depuis les deux corbeilles ; bilan et règle de conservation consignés. |
+| Étape 3 | Codex | Séparer et vérifier les préférences du compte. | Inscription avec valeurs par défaut, changement de langue et désactivation des notifications, reconnexion dans une session distincte. | Table 1:1 ajoutée et les libellés de navigation principaux prennent en charge le français et l’anglais. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

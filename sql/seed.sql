@@ -5,6 +5,8 @@ INSERT INTO utilisateurs (email, mot_de_passe, role) VALUES
 ('rabe@demo.mg', '$2y$10$6zXqzoMUGQi7zj4nLDVAeePlgBioL1DkQlgn0p98MvE2JlDb94z9i', 'utilisateur');
 
 UPDATE utilisateurs SET email_verifie_le = datetime('now');
+INSERT INTO preferences_utilisateur (utilisateur_id, langue, notifications)
+SELECT id, 'fr', 1 FROM utilisateurs;
 
 INSERT INTO clients (utilisateur_id, nom, prenom, telephone) VALUES
 (3, 'Rabe', 'Jean', '0340000001'),

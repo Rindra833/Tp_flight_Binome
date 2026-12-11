@@ -9,13 +9,17 @@ CREATE TABLE utilisateurs (
     email_verifie_le TEXT,
     email_en_attente TEXT,
     jeton TEXT,
-    jeton_expire_le TEXT,
-    langue TEXT NOT NULL DEFAULT 'fr',
-    notifications INTEGER NOT NULL DEFAULT 1 CHECK (notifications IN (0, 1))
+    jeton_expire_le TEXT
 );
 
 CREATE UNIQUE INDEX idx_utilisateurs_email_en_attente
     ON utilisateurs (email_en_attente) WHERE email_en_attente IS NOT NULL;
+
+CREATE TABLE preferences_utilisateur (
+    utilisateur_id INTEGER PRIMARY KEY REFERENCES utilisateurs(id) ON DELETE CASCADE,
+    langue TEXT NOT NULL DEFAULT 'fr' CHECK (langue IN ('fr', 'en')),
+    notifications INTEGER NOT NULL DEFAULT 1 CHECK (notifications IN (0, 1))
+);
 
 CREATE TABLE clients (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

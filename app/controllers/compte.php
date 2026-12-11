@@ -47,8 +47,9 @@ Flight::route('GET|POST /profil', function () {
             $erreurs['telephone'] = 'Saisissez 8 à 20 chiffres, espaces ou signes +.';
         }
         if (!$erreurs) {
-            q('UPDATE utilisateurs SET langue = ?, notifications = ? WHERE id = ?',
-                [post('langue') === 'en' ? 'en' : 'fr', isset($_POST['notifications']) ? 1 : 0, $u['id']]);
+            q('INSERT INTO preferences_utilisateur (utilisateur_id, langue, notifications) VALUES (?, ?, ?)
+               ON CONFLICT(utilisateur_id) DO UPDATE SET langue = excluded.langue, notifications = excluded.notifications',
+                [$u['id'], post('langue') === 'en' ? 'en' : 'fr', isset($_POST['notifications']) ? 1 : 0]);
             if ($client) q('UPDATE clients SET nom = ?, prenom = ?, telephone = ? WHERE id = ?', [post('nom'), post('prenom'), post('telephone'), $client['id']]);
             if ($nouveau !== '') {
                 q('UPDATE utilisateurs SET mot_de_passe = ? WHERE id = ?', [password_hash($nouveau, PASSWORD_DEFAULT), $u['id']]);

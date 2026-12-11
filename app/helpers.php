@@ -34,8 +34,10 @@ function moi(): ?array
         return null;
     }
     // Le rôle est relu en base à chaque requête : jamais envoyé par le client
-    return q('SELECT u.*, c.id AS client_id, c.supprime_le AS client_supprime FROM utilisateurs u
-              LEFT JOIN clients c ON c.utilisateur_id = u.id WHERE u.id = ?', [$_SESSION['id']])->fetch() ?: null;
+    return q("SELECT u.*, c.id AS client_id, c.supprime_le AS client_supprime,
+                     COALESCE(p.langue, 'fr') AS langue, COALESCE(p.notifications, 1) AS notifications
+              FROM utilisateurs u LEFT JOIN clients c ON c.utilisateur_id = u.id
+              LEFT JOIN preferences_utilisateur p ON p.utilisateur_id = u.id WHERE u.id = ?", [$_SESSION['id']])->fetch() ?: null;
 }
 
 function est_gestion(): bool { return in_array(moi()['role'] ?? '', ['gestionnaire', 'administrateur'], true); }

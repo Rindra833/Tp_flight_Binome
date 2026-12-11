@@ -19,6 +19,7 @@ Flight::route('GET|POST /inscription', function () {
             q('INSERT INTO utilisateurs (email, mot_de_passe) VALUES (?, ?)', [$email, password_hash($_POST['mot_de_passe'], PASSWORD_DEFAULT)]);
             $id = (int) Flight::db()->lastInsertId();
             q('INSERT INTO clients (utilisateur_id, nom, prenom) VALUES (?, ?, ?)', [$id, post('nom'), post('prenom')]);
+            q("INSERT INTO preferences_utilisateur (utilisateur_id, langue, notifications) VALUES (?, 'fr', 1)", [$id]);
             envoyer_lien($id, $email, '/verifier');
             aller('/connexion', 'Compte créé. Ouvrez le lien de vérification (storage/emails.log).');
         }
