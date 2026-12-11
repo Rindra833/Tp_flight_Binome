@@ -40,7 +40,7 @@
 | 2 | Vérification de l'adresse e-mail | Terminé | 2026-12-11 |
 | 3 | Journal des actions sensibles | Terminé | 2026-12-11 |
 | 4 | Historique des changements de statut des prêts | Terminé | 2026-12-11 |
-| 5 | Tests de sécurité de la partie 1 | À faire | … |
+| 5 | Tests de sécurité de la partie 1 | Terminé | 2026-12-11 |
 | 6 | Jalon de la partie 1 | À faire | … |
 
 ---
@@ -136,14 +136,14 @@ Les visiteurs peuvent consulter les pages publiques, mais un compte non vérifi�
 
 | Test | Résultat attendu | Résultat constaté |
 |---|---|---|
-| Jeton de réinitialisation expiré | Refusé avec un message clair | … |
-| Jeton de réinitialisation déjà utilisé | Refusé | … |
-| Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | … |
-| Plusieurs demandes rapprochées | Limite appliquée | … |
-| Accès au journal avec un compte non administrateur | Refus (403) | … |
-| Changement de statut non autorisé par un utilisateur | Refus | … |
+| Jeton de réinitialisation expiré | Refusé avec un message clair | GET refusé (302 vers la demande) ; message « Lien invalide ou expiré ». |
+| Jeton de réinitialisation déjà utilisé | Refusé | Après réinitialisation, une seconde visite renvoie 302 vers la demande. |
+| Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | Texte générique identique pour les deux adresses. |
+| Plusieurs demandes rapprochées | Limite appliquée | Trois liens envoyés ; la quatrième demande n’envoie rien et garde la même réponse. |
+| Accès au journal avec un compte non administrateur | Refus (403) | Route `/admin/journal` répond 403. |
+| Changement de statut non autorisé par un utilisateur | Refus | POST d’annulation par un compte utilisateur répond 403 ; prêt inchangé. |
 
-**Autres tests réalisés :** …
+**Autres tests réalisés :** Connexion invalide journalisée sans l’adresse ni le mot de passe ; changement de rôle et suppression présents dans l’audit ; profil refusant une tentative d’envoyer `role=administrateur` ; détail d’un prêt tiers renvoyant 404 ; jeton de confirmation d’adresse invalidé après usage. Essais réalisés sur une copie SQLite temporaire.
 
 ---
 
