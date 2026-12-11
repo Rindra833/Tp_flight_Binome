@@ -57,7 +57,7 @@
 | Liste des produits avec leur catégorie | [x] | 2026-12-08 | ETU004200 |
 | Détail d'un produit | [x] | 2026-12-08 | ETU004200 |
 | Création et modification d'un livre (titre, auteur, stock, catégorie) | [x] | 2026-12-08 | ETU004200 |
-| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
+| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [x] | 2026-12-08 | ETU004200 |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 
