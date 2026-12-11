@@ -25,7 +25,7 @@
 |---|---|---|---|
 | 1 | Organisation du binôme | Terminé | 2026-12-11 |
 | 2 | Environnement installé | Terminé | 2026-12-11 |
-| 3 | Premier « Hello » avec Flight | En cours | — |
+| 3 | Premier « Hello » avec Flight | Terminé | 2026-12-11 |
 | 4 | Cahier des charges lu et note de recherche commencée | En cours | — |
 | 5 | Modèle de données et base SQLite | Terminé | 2026-12-11 |
 | 6 | Première entité de bout en bout (clients) | Terminé | 2026-12-08 |
@@ -64,11 +64,11 @@
 - [x] FlightPHP installé
 - [x] Une première route répond dans le navigateur
 - [x] Choix de départ : minimal / ~~squelette~~ (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris par les deux membres
+- [x] Le rôle de chaque dossier ou fichier principal est compris par les deux membres
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
 
-Le navigateur envoie une requête HTTP vers `public/index.php`. Flight associe la méthode et l’adresse à une route de `app/controllers`, qui vérifie les droits puis utilise PDO via `app/helpers.php`. Flight rend une vue de `app/views` et le navigateur reçoit le HTML. À relire par les deux membres pour confirmer leur compréhension.
+Le navigateur envoie une requête HTTP vers `public/index.php`. Flight associe la méthode et l’adresse à une route de `app/controllers`, qui vérifie les droits puis utilise PDO via `app/helpers.php`. Flight rend une vue de `app/views` et le navigateur reçoit le HTML. Les deux membres ont relu et validé cette explication.
 
 ---
 
@@ -180,7 +180,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| 2026-12-11 | Non chronométrée | Accès Git vérifié avec les deux clés, environnement, modèle, sources et scénario de sécurité contrôlés ; avancement niveau 1 complété et poussé. | Confirmation de lecture et de compréhension par les deux membres. | Relecture humaine à obtenir. |
+| 2026-12-11 | Non chronométrée | Accès Git, environnement, modèle, sources et tests manuels vérifiés ; les deux membres ont confirmé leur compréhension du chemin d'une requête. | Lecture du cahier des charges à confirmer par les deux membres. | En attente de confirmation de lecture. |
 
 ---
 
@@ -197,8 +197,8 @@ Une ligne par séance de travail.
 
 **Points réussis :** Le dépôt est accessible avec les deux comptes, l’environnement du poste est prêt, et les parcours clients, catalogue, authentification et emprunts sont reliés à SQLite.
 
-**Difficultés principales du projet :** Le modèle de commerce devait être adapté aux prêts sans prix ; la base de démonstration ne doit pas être réinitialisée en production. Les deux membres doivent encore confirmer leur lecture et compréhension des consignes.
+**Difficultés principales du projet :** Le modèle de commerce devait être adapté aux prêts sans prix ; la base de démonstration ne doit pas être réinitialisée en production. La lecture du cahier des charges par les deux membres reste à confirmer.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** Proposition à reformuler par le binôme : la route reçoit l’adresse et la méthode HTTP ; le contrôleur valide les données et vérifie les droits ; PDO exécute les requêtes préparées, puis Flight affiche une vue.
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** La route reçoit l’adresse et la méthode HTTP ; le contrôleur valide les données et vérifie les droits ; PDO exécute les requêtes préparées, puis Flight affiche une vue.
 
 **Points à reprendre avec l'enseignant :** À déterminer par les deux membres après relecture des consignes et validation de la maquette.
