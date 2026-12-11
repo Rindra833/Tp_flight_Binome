@@ -102,7 +102,9 @@ Sur une base SQLite de test en mémoire, le compte propriétaire obtient le prê
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
-…
+Le formulaire GET met la recherche et les filtres de livres ou de prêts dans l'adresse.
+Le contrôleur lit ces paramètres, valide les dates et ajoute des conditions SQL avec paramètres liés.
+`paginer()` applique le tri autorisé, le nombre de lignes et l'offset ; les liens gardent les critères de l'adresse.
 
 **Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** 10 000 livres en SQLite mémoire ; décompte et chargement de 5 lignes en 0,007 s sur cet environnement.
 
