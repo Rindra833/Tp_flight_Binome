@@ -138,11 +138,11 @@ Le contrôleur lit ces paramètres, valide les dates et ajoute des conditions SQ
 - [x] La suppression normale remplit `supprime_le` au lieu d'effacer la ligne
 - [x] Les listes et les recherches ignorent les lignes supprimées
 - [x] Suppression définitive réservée à l'administrateur
-- [ ] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
+- [x] Règle appliquée aux données liées documentée
 
 **Règle choisie pour les données liées et justification :**
 
-…
+La suppression logique est refusée tant qu'un emprunt est en cours ou qu'une pénalité reste impayée. La suppression définitive est refusée dès qu'un emprunt historique existe. Aucune cascade n'est appliquée : les références et l'historique de prêt restent intacts.
 
 ---
 
