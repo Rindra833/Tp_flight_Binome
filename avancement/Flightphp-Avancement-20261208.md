@@ -178,7 +178,7 @@ ORDER BY periode;
 - [x] Aucun champ « rôle » accepté dans une requête de profil
 - [ ] Test réalisé pour vérifier que le rôle ne peut pas être modifié depuis le profil
 
-**Résultat du test :** …
+**Résultat du test :** Une requête de profil incluant `role=administrateur` a modifié le nom et le mot de passe avec l'ancien mot de passe valide ; le rôle est resté `utilisateur`.
 
 ---
 
