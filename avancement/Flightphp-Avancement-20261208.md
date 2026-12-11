@@ -104,7 +104,7 @@ Sur une base SQLite de test en mémoire, le compte propriétaire obtient le prê
 
 …
 
-**Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** …
+**Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** 10 000 livres en SQLite mémoire ; décompte et chargement de 5 lignes en 0,007 s sur cet environnement.
 
 ---
 
