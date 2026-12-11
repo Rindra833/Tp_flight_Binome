@@ -155,7 +155,7 @@ La suppression logique est refusée tant qu'un emprunt est en cours ou qu'une p�
 | Prêts en cours | [x] | 2026-12-11 | ETU004200 |
 | Choix de la période (7, 30 ou 365 jours) | [x] | 2026-12-08 | ETU004200 |
 | Graphique d'évolution adapté à la donnée | [x] | 2026-12-11 | ETU001944 |
-| Totaux identiques à ceux des listes | [ ] | … | … |
+| Totaux identiques à ceux des listes et de leurs détails | [x] | 2026-12-11 | les deux |
 
 **Type de graphique choisi et justification :** Histogramme chronologique : prêts par jour pour 7/30 jours, par mois pour 365 jours. Les barres rendent les variations du nombre de prêts faciles à comparer.
 
