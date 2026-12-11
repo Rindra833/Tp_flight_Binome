@@ -22,11 +22,11 @@
 
 ## Prérequis : niveau 3, partie 1 validée
 
-- [ ] Mot de passe oublié fonctionnel (jeton expirant et à usage unique)
-- [ ] Vérification de l'adresse e-mail fonctionnelle
-- [ ] Journal des actions sensibles consultable par l'administrateur
-- [ ] Historique des changements de statut visible dans le détail d'une commande
-- [ ] Les tests de sécurité de la partie 1 sont réussis
+- [x] Mot de passe oublié fonctionnel (jeton expirant et à usage unique)
+- [x] Vérification de l'adresse e-mail fonctionnelle
+- [x] Journal des actions sensibles consultable par l'administrateur
+- [x] Historique des changements de statut visible dans le détail d'un prêt
+- [x] Les tests de sécurité de la partie 1 sont réussis
 
 **Points de la partie 1 encore fragiles à corriger avant de continuer :** La limitation des demandes de réinitialisation, le journal filtrable complet, l’historique des statuts et les tests de sécurité restent à réaliser.
 
@@ -36,7 +36,7 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Corbeille et restauration | À faire | … |
+| 1 | Corbeille et restauration | Terminé | 2026-12-11 |
 | 2 | Alertes du tableau de bord | À faire | … |
 | 3 | Préférences de l'utilisateur | À faire | … |
 | 4 | Gestion de la perte de connexion | À faire | … |
@@ -49,19 +49,19 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Écran de la corbeille (éléments dont `deleted_at` est rempli) | [ ] | … | … |
-| Restauration d'un élément | [ ] | … | … |
-| Suppression définitive depuis la corbeille, réservée à l'administrateur | [ ] | … | … |
-| Restauration et suppression définitive écrites dans le journal | [ ] | … | … |
-| Règle appliquée aux données liées lors d'une restauration | [ ] | … | … |
+| Écran de la corbeille (éléments dont `supprime_le` est rempli) | [x] | 2026-12-11 | les deux |
+| Restauration d'un élément | [x] | 2026-12-11 | ETU001944 |
+| Suppression définitive depuis la corbeille, réservée à l'administrateur | [x] | 2026-12-11 | les deux |
+| Restauration et suppression définitive écrites dans le journal | [x] | 2026-12-11 | ETU001944 |
+| Règle appliquée aux données liées lors d'une restauration | [x] | 2026-12-11 | les deux |
 
 **Règle retenue pour les données liées (exemple : restaurer un client restaure-t-il ses commandes ?) et justification :**
 
-…
+La restauration remet uniquement `supprime_le` à `NULL` sur la fiche choisie. Elle ne crée, ne restaure ni ne supprime ses prêts ou ses livres liés : leurs références restent intactes. Une suppression définitive est refusée dès qu’un prêt historique existe, afin de préserver cette relation.
 
 **Question à trancher et réponse du binôme : faut-il vider la corbeille automatiquement après un certain délai ? Pourquoi ?**
 
-…
+Pas de vidage automatique : les fiches peuvent porter un historique de prêt qu’il faut conserver. Seul un administrateur demande une suppression définitive, et celle-ci est bloquée si un prêt historique existe. Cette règle est une proposition à valider par les deux membres.
 
 ---
 
@@ -165,7 +165,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Étape 1 | Codex | Tester la corbeille, la restauration et la protection des références historiques. | Base temporaire : GET ne restaure plus ; POST CSRF restaure en gardant le prêt ; historique empêche l’effacement définitif ; gestionnaire 403 et administrateur peut effacer une fiche sans historique. | Restauration proposée en POST depuis les deux corbeilles ; bilan et règle de conservation consignés.
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

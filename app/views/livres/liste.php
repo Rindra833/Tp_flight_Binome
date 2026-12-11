@@ -19,6 +19,6 @@
 <?php foreach ($r['lignes'] as $l): ?>
 <tr><td><?= e($l['titre']) ?></td><td><?= e($l['auteur']) ?></td><td><?= e($l['categorie']) ?></td><td><?= (int) $l['stock'] ?></td>
 <td><a href="/livres/<?= (int) $l['id'] ?>">Détail</a>
-<?php if ($corbeille): ?> <a href="/livres/<?= (int) $l['id'] ?>/restaurer">Restaurer</a>
+<?php if ($corbeille): ?> <form method="post" action="/livres/<?= (int) $l['id'] ?>/restaurer"><?= champ_csrf() ?><button>Restaurer</button></form>
 <?php if (moi()['role'] === 'administrateur'): ?> <a href="/livres/<?= (int) $l['id'] ?>/definitif">Supprimer définitivement</a><?php endif ?><?php endif ?></td></tr>
 <?php endforeach ?></table><?= pagination($r) ?><?php endif ?>

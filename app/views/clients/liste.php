@@ -7,6 +7,6 @@
 <?php foreach ($r['lignes'] as $c): ?>
 <tr><td><?= e($c['nom']) ?></td><td><?= e($c['prenom']) ?></td><td><?= e($c['telephone']) ?></td>
 <td><a href="/clients/<?= (int) $c['id'] ?>">Détail</a>
-<?php if ($corbeille): ?> <a href="/clients/<?= (int) $c['id'] ?>/restaurer">Restaurer</a>
+<?php if ($corbeille): ?> <form method="post" action="/clients/<?= (int) $c['id'] ?>/restaurer"><?= champ_csrf() ?><button>Restaurer</button></form>
 <?php if (moi()['role'] === 'administrateur'): ?> <a href="/clients/<?= (int) $c['id'] ?>/definitif">Supprimer définitivement</a><?php endif ?><?php endif ?></td></tr>
 <?php endforeach ?></table><?= pagination($r) ?><?php endif ?>
