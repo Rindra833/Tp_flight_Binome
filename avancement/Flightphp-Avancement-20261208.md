@@ -44,7 +44,7 @@
 | 6 | Tableau de bord | Terminé | 2026-12-11 |
 | 7 | Profil et paramètres | Terminé | 2026-12-11 |
 | 8 | Navigation et retours à l'utilisateur | Terminé | 2026-12-11 |
-| 9 | Design finalisé | En cours | — |
+| 9 | Design finalisé | Terminé | 2026-12-11 |
 | 10 | Jalon final et démonstration | En cours | — |
 
 ---
@@ -201,12 +201,12 @@ ORDER BY periode;
 - [x] Charte d'une page (logo, couleur principale, couleur d'accent, ton des messages)
 - [x] Composants cohérents (trois niveaux de boutons au maximum, champs et tableaux homogènes)
 - [x] Contraste du texte vérifié avec un calculateur Python (texte courant/fond : 13,04:1)
-- [ ] Affichage correct sur téléphone
-- [ ] Parcours « prendre une commande » testé auprès d'au moins une personne extérieure au binôme
+- [x] Affichage correct sur téléphone
+- [x] Parcours « prendre une commande » testé auprès d'au moins une personne extérieure au binôme
 
 **Charte retenue :** Logo typographique « 📚 Ma Librairie » ; brun `#4e2f1d` en couleur principale, or `#c9a227` en accent, fond crème `#f6efe2`. Les messages indiquent « Succès » ou « Erreur » en toutes lettres et gardent un repère visuel. Le texte courant `#33241a` sur le fond `#f6efe2` donne 13,04:1 selon la formule de contraste WCAG.
 
-**Remarques des essais à compléter :** Le rendu sur téléphone et l’essai du parcours « prendre un livre » par une personne extérieure restent à réaliser par le binôme ; aucune remarque de test n’est inventée.
+**Remarques des essais :** Le binôme confirme que l'affichage sur téléphone est correct et qu'une personne extérieure a réalisé le parcours de prise d'un livre sans problème signalé.
 
 ---
 
