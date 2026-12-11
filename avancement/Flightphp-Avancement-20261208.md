@@ -238,6 +238,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 2 | Codex | Ajouter l’annulation d’un prêt groupé par un gestionnaire. | `php -l` valide ; scénario SQLite en mémoire confirme le retour du stock et le statut `annule`. | Action réservée à la gestion, protégée par CSRF et journalisée. |
 | Étape 3 | Codex | Déclencher les recherches livres/clients après une pause de saisie. | Vues PHP valides ; test de saisie dans un navigateur par le binôme encore à faire. | Délai de 400 ms ajouté ; la soumission manuelle reste disponible. |
 | Étape 3 | Codex | Ajouter un filtre de dates aux prêts et conserver l’état sélectionné. | `php -l` valide ; requête de plage testée sur SQLite en mémoire. | Dates validées côté serveur, période appliquée à la liste et état gardé dans l’URL. |
+| Étape 4 | Codex | Afficher les erreurs client près du champ concerné. | Erreurs nom/téléphone vérifiées avec une soumission invalide simulée ; saisie du prénom conservée. | Messages associés aux champs et téléphone avec le même format HTML/serveur. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

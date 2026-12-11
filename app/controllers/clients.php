@@ -13,8 +13,9 @@ function formulaire_client(?array $client): void
     $erreurs = [];
     if (Flight::request()->method === 'POST') {
         $v = [post('nom'), post('prenom'), post('telephone')];
-        if ($v[0] === '' || $v[1] === '') $erreurs[] = 'Nom et prénom obligatoires.';
-        if ($v[2] !== '' && !preg_match('/^[0-9 +]{8,20}$/', $v[2])) $erreurs[] = 'Téléphone : 8 à 20 chiffres.';
+        if ($v[0] === '') $erreurs['nom'] = 'Le nom est obligatoire.';
+        if ($v[1] === '') $erreurs['prenom'] = 'Le prénom est obligatoire.';
+        if ($v[2] !== '' && !preg_match('/^[0-9 +]{8,20}$/', $v[2])) $erreurs['telephone'] = 'Saisissez 8 à 20 chiffres, espaces ou signes +.';
         if (!$erreurs) {
             if ($client) {
                 q('UPDATE clients SET nom = ?, prenom = ?, telephone = ? WHERE id = ?', [...$v, $client['id']]);

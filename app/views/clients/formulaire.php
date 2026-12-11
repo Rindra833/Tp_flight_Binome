@@ -1,8 +1,11 @@
 <h1><?= $client ? 'Modifier le client' : 'Nouveau client' ?></h1>
-<?php Flight::render('erreurs', ['erreurs' => $erreurs]) ?>
 <form method="post"><?= champ_csrf() ?>
 <?php foreach (['nom' => 'Nom', 'prenom' => 'Prénom', 'telephone' => 'Téléphone'] as $k => $texte): ?>
-<label><?= $texte ?> <input name="<?= $k ?>" <?= $k === 'telephone' ? 'type="tel"' : 'required' ?> value="<?= e($_POST[$k] ?? $client[$k] ?? '') ?>"></label>
+<label for="<?= $k ?>"><?= $texte ?></label>
+<input id="<?= $k ?>" name="<?= $k ?>" <?= $k === 'telephone' ? 'type="tel" pattern="[0-9 +]{8,20}"' : 'required' ?>
+    <?= isset($erreurs[$k]) ? 'aria-invalid="true" aria-describedby="erreur-' . $k . '"' : '' ?>
+    value="<?= e($_POST[$k] ?? $client[$k] ?? '') ?>">
+<?php if (isset($erreurs[$k])): ?><small id="erreur-<?= $k ?>" class="erreur-champ" role="alert"><?= e($erreurs[$k]) ?></small><?php endif ?>
 <?php endforeach ?>
 <button>Enregistrer</button> <a href="/clients">Annuler</a>
 </form>
