@@ -77,7 +77,22 @@ Flight::route('GET /emprunts', function () {
     calculer_penalites();
     $from = 'FROM emprunts_groupes g JOIN clients c ON c.id = g.client_id WHERE 1 = 1';
     $p = [];
+    $erreurs = [];
+    $debut = get('debut');
+    $fin = get('fin');
+    $dateValide = static function (string $date): bool {
+        if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $m)) return false;
+        return checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
+    };
+    if ($debut !== '' && !$dateValide($debut)) { $erreurs[] = 'Date de début invalide.'; $debut = ''; }
+    if ($fin !== '' && !$dateValide($fin)) { $erreurs[] = 'Date de fin invalide.'; $fin = ''; }
+    if ($debut !== '' && $fin !== '' && $debut > $fin) {
+        $erreurs[] = 'La date de début doit précéder la date de fin.';
+        $debut = $fin = '';
+    }
     if (!est_gestion()) { $from .= ' AND c.utilisateur_id = ?'; $p[] = $u['id']; }
+    if ($debut !== '') { $from .= ' AND date(g.date_emprunt) >= date(?)'; $p[] = $debut; }
+    if ($fin !== '') { $from .= ' AND date(g.date_emprunt) <= date(?)'; $p[] = $fin; }
     $filtres = [
         'en_cours' => " AND g.statut = 'en_cours'",
         'retard' => " AND EXISTS (SELECT 1 FROM emprunts e WHERE e.groupe_id = g.id AND e.date_retour IS NULL AND e.date_retour_prevue < date('now'))",
@@ -88,7 +103,7 @@ Flight::route('GET /emprunts', function () {
         (SELECT COUNT(*) FROM emprunts e WHERE e.groupe_id = g.id) AS nb_livres";
     $r = paginer($select, $from, $p,
         ['date' => 'g.date_emprunt', 'client' => 'c.nom', 'statut' => 'g.statut', 'livres' => 'nb_livres'], 'date');
-    vue('emprunts', 'Emprunts', compact('r'));
+    vue('emprunts', 'Emprunts', compact('r', 'debut', 'fin', 'erreurs'));
 });
 
 Flight::route('GET /emprunts/@id:[0-9]+', function ($id) {

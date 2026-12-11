@@ -96,7 +96,7 @@ Sur une base SQLite de test en mémoire, le compte propriétaire obtient le prê
 |---|---|---|---|
 | Tri par colonne sur les listes de livres, clients et prêts (côté serveur) | [x] | 2026-12-11 | les deux |
 | Recherche textuelle avec délai de déclenchement de 400 ms | [x] | 2026-12-11 | ETU001944 |
-| Filtres (statut, date, catégorie) | [ ] | … | … |
+| Filtres (statut, date, catégorie) | [x] | 2026-12-11 | les deux |
 | Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
 | Message clair quand aucun résultat ne correspond | [ ] | … | … |
 
@@ -235,6 +235,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 2 | Codex | Terminer le groupe au dernier retour de livre. | `php -l` valide ; requête testée sur le jeu seed en SQLite en mémoire. | Le groupe reste en cours tant qu'une ligne n'est pas rendue, puis passe à `termine`. |
 | Étape 2 | Codex | Ajouter l’annulation d’un prêt groupé par un gestionnaire. | `php -l` valide ; scénario SQLite en mémoire confirme le retour du stock et le statut `annule`. | Action réservée à la gestion, protégée par CSRF et journalisée. |
 | Étape 3 | Codex | Déclencher les recherches livres/clients après une pause de saisie. | Vues PHP valides ; test de saisie dans un navigateur par le binôme encore à faire. | Délai de 400 ms ajouté ; la soumission manuelle reste disponible. |
+| Étape 3 | Codex | Ajouter un filtre de dates aux prêts et conserver l’état sélectionné. | `php -l` valide ; requête de plage testée sur SQLite en mémoire. | Dates validées côté serveur, période appliquée à la liste et état gardé dans l’URL. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
