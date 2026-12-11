@@ -17,6 +17,10 @@ INSERT INTO livres (categorie_id, titre, auteur, stock) VALUES
 (2, 'Clean Code', 'Robert C. Martin', 1),
 (3, 'Sapiens', 'Yuval Noah Harari', 3);
 
-INSERT INTO emprunts (client_id, livre_id, date_emprunt, date_retour_prevue) VALUES
-(1, 2, date('now', '-20 days'), date('now', '-6 days'));
-UPDATE livres SET stock = stock - 1 WHERE id = 2;
+INSERT INTO emprunts_groupes (id, client_id, date_emprunt) VALUES
+(1, 1, date('now', '-20 days'));
+
+INSERT INTO emprunts (groupe_id, client_id, livre_id, titre_livre, auteur_livre, date_emprunt, date_retour_prevue)
+SELECT 1, 1, id, titre, auteur, date('now', '-20 days'), date('now', '-6 days')
+FROM livres WHERE id IN (1, 2);
+UPDATE livres SET stock = stock - 1 WHERE id IN (1, 2);
