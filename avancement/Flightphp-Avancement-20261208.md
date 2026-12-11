@@ -40,7 +40,7 @@
 | 2 | Emprunts groupés et lignes d'emprunt | Terminé | 2026-12-11 |
 | 3 | Tri, recherche et filtres | Terminé | 2026-12-11 |
 | 4 | Formulaires complets | Terminé | 2026-12-11 |
-| 5 | Suppression logique et suppression définitive | À faire | … |
+| 5 | Suppression logique et suppression définitive | Terminé | 2026-12-08 |
 | 6 | Tableau de bord | À faire | … |
 | 7 | Profil et paramètres | À faire | … |
 | 8 | Navigation et retours à l'utilisateur | À faire | … |
