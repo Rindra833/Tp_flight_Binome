@@ -8,13 +8,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (user git) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (user git) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Membre 1 (user git) | Rindra833 |
+| ETU 1 (numéro étudiant du membre 1) | ETU004200 |
+| Membre 2 (user git) | hasner-john |
+| ETU 2 (numéro étudiant du membre 2) | ETU001944 |
+| Contexte choisi (gargote, papeterie, autre) | Bibliothèque |
+| Nom du projet | Gestion_Bibliothèque |
+| Adresse du dépôt Git | https://github.com/Rindra833/Tp_flight_Binome.git |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -22,13 +22,13 @@
 
 ## Prérequis : niveau 2 validé
 
-- [ ] Produits, commandes et lignes de commande fonctionnent, avec le total recalculé
-- [ ] Tri, recherche et filtres fonctionnent côté serveur
-- [ ] La suppression logique (`deleted_at`) fonctionne
-- [ ] Le tableau de bord, le profil et les retours à l'utilisateur sont en place
-- [ ] Le `README` et les scripts `schema.sql` et `seed.sql` sont à jour
+- [x] Catalogue et prêts groupés avec lignes fonctionnent (pas de total financier : le résumé compte les livres)
+- [x] Tri, recherche et filtres fonctionnent côté serveur
+- [x] La suppression logique (`supprime_le`) fonctionne
+- [x] Le tableau de bord, le profil et les retours à l'utilisateur sont en place
+- [x] Le `README` et les scripts `schema.sql` et `seed.sql` sont à jour
 
-**Points du niveau 2 encore fragiles à corriger avant de continuer :** …
+**Points du niveau 2 encore fragiles à corriger avant de continuer :** Essai du bouton retour dans un vrai navigateur, affichage sur téléphone, test utilisateur extérieur et revue du code/documentation par les deux membres restent à faire.
 
 ---
 

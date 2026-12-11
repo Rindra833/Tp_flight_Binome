@@ -8,13 +8,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (nom, prénom) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (nom, prénom) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Membre 1 (nom, prénom) | Rindra833 |
+| ETU 1 (numéro étudiant du membre 1) | ETU004200 |
+| Membre 2 (nom, prénom) | hasner-john |
+| ETU 2 (numéro étudiant du membre 2) | ETU001944 |
+| Contexte choisi (gargote, papeterie, autre) | Bibliothèque |
+| Nom du projet | Gestion_Bibliothèque |
+| Adresse du dépôt Git | https://github.com/Rindra833/Tp_flight_Binome.git |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -28,7 +28,7 @@
 - [ ] Historique des changements de statut visible dans le détail d'une commande
 - [ ] Les tests de sécurité de la partie 1 sont réussis
 
-**Points de la partie 1 encore fragiles à corriger avant de continuer :** …
+**Points de la partie 1 encore fragiles à corriger avant de continuer :** La limitation des demandes de réinitialisation, le journal filtrable complet, l’historique des statuts et les tests de sécurité restent à réaliser.
 
 ---
 
