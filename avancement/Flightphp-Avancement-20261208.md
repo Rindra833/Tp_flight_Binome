@@ -45,7 +45,7 @@
 | 7 | Profil et paramètres | Terminé | 2026-12-11 |
 | 8 | Navigation et retours à l'utilisateur | Terminé | 2026-12-11 |
 | 9 | Design finalisé | Terminé | 2026-12-11 |
-| 10 | Jalon final et démonstration | En cours | — |
+| 10 | Jalon final et démonstration | Terminé | 2026-12-11 |
 
 ---
 
@@ -216,7 +216,7 @@ ORDER BY periode;
 - [x] `README` à jour (installation, lancement, comptes de démonstration)
 - [x] `schema.sql` et `seed.sql` à jour
 - [x] Maquettes et charte ajoutées au dépôt
-- [x] Note de recherche rédigée avec des sources, à relire par le binôme
+- [x] Note de recherche rédigée avec des sources et relue par le binôme
 
 **Scénario de démonstration réalisé sans erreur :**
 
@@ -229,7 +229,7 @@ ORDER BY periode;
 - [x] Consulter le tableau de bord et vérifier la cohérence des totaux avec les listes
 - [x] Changer son mot de passe en saisissant l'ancien
 
-**Résultat des essais :** Scénarios HTTP réalisés sur une copie et une base temporaires. Le compte de test s’est inscrit, a vérifié son adresse et s’est connecté ; le formulaire client a signalé les champs invalides avant la création ; un prêt de deux livres a été créé, filtré, trié et ouvert. Le compte d’un autre utilisateur a reçu une 404. La suppression du client lié à un prêt actif a été refusée comme prévu. Le tableau affiche 2 prêts en cours, comme la liste ; un changement de mot de passe a refusé l’ancien et accepté le nouveau.
+**Résultat des essais :** Scénarios HTTP réalisés sur une copie et une base temporaires. Le compte de test s’est inscrit, a vérifié son adresse et s’est connecté ; le formulaire client a signalé les champs invalides avant la création ; un prêt de deux livres a été créé, filtré, trié et ouvert. Le compte d’un autre utilisateur a reçu une 404. La suppression du client lié à un prêt actif a été refusée comme prévu. Le tableau affiche 2 prêts en cours, comme la liste ; un changement de mot de passe a refusé l’ancien et accepté le nouveau. Le binôme confirme aussi que le retour arrière, le rafraîchissement, l’affichage téléphone et l’essai par une personne extérieure ont réussi.
 
 **Dernier commit fonctionnel contrôlé :** `a169171` ; le compte rendu est commité séparément.
 
@@ -292,7 +292,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| 2026-12-11 | Non chronométrée | Prérequis, retours visuels, maquettes, note de recherche et scénario HTTP temporaire vérifiés ; changements commités et poussés sous les deux comptes. | Retour navigateur, essai mobile, test extérieur et relecture du binôme. | Essais humains non disponibles pendant cette session. |
+| 2026-12-11 | Non chronométrée | Parcours HTTP, navigation arrière/rafraîchissement, affichage téléphone et essai extérieur confirmés sans problème ; note de recherche relue. | Aucun élément de cette fiche. | Aucun blocage signalé. |
 
 ---
 
@@ -309,7 +309,7 @@ Une ligne par séance de travail.
 
 **Points réussis :** Les parcours catalogue et emprunt groupé sont documentés et vérifiés ; les prêts de plusieurs livres gardent les instantanés titre/auteur, le stock est mis à jour en transaction et les accès d’un autre utilisateur sont refusés.
 
-**Difficultés principales du projet :** Adapter un modèle de commande à une bibliothèque sans prix, rendre l’historique des prêts cohérent et tester sans modifier la base suivie. Le test du retour navigateur, du téléphone et par une personne extérieure reste à faire.
+**Difficultés principales du projet :** Adapter un modèle de commande à une bibliothèque sans prix, rendre l’historique des prêts cohérent et tester sans modifier la base suivie.
 
 **Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** À reformuler par les deux membres après relecture de la proposition dans la section « Une notion comprise grâce à l’IA ».
 
