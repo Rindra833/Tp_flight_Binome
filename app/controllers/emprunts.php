@@ -29,11 +29,12 @@ function creer_emprunt_groupe(int $client, array $livres, string $requeteId = ''
     $db = Flight::db();
     $db->beginTransaction();
     try {
-        if ($requeteId !== '' && q('SELECT 1 FROM emprunts_groupes WHERE requete_id = ?', [$requeteId])->fetch()) {
+        $creation = q('INSERT INTO emprunts_groupes (requete_id, client_id) VALUES (?, ?)
+                       ON CONFLICT(requete_id) DO NOTHING', [$requeteId ?: null, $client]);
+        if ($creation->rowCount() === 0) {
             $db->commit();
             return null;
         }
-        q('INSERT INTO emprunts_groupes (requete_id, client_id) VALUES (?, ?)', [$requeteId ?: null, $client]);
         $groupe = (int) $db->lastInsertId();
         q("INSERT INTO historique_statuts_emprunts (groupe_id, ancien_statut, nouveau_statut, utilisateur_id)
            VALUES (?, NULL, 'en_cours', ?)", [$groupe, $_SESSION['id'] ?? null]);

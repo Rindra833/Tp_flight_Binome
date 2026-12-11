@@ -46,10 +46,10 @@ function formulaire_livre(?array $livre): void
                 q('UPDATE livres SET titre = ?, auteur = ?, categorie_id = ?, stock = ? WHERE id = ?', [...$v, $livre['id']]);
                 aller('/livres/' . $livre['id'], 'Livre modifié.');
             }
-            $existant = q('SELECT id FROM livres WHERE requete_id = ?', [$requeteId])->fetchColumn();
-            if ($existant) aller('/livres/' . $existant, 'Livre déjà enregistré.');
-            q('INSERT INTO livres (requete_id, titre, auteur, categorie_id, stock) VALUES (?, ?, ?, ?, ?)', [$requeteId, ...$v]);
-            aller('/livres/' . Flight::db()->lastInsertId(), 'Livre ajouté.');
+            $creation = q('INSERT INTO livres (requete_id, titre, auteur, categorie_id, stock) VALUES (?, ?, ?, ?, ?)
+                           ON CONFLICT(requete_id) DO NOTHING', [$requeteId, ...$v]);
+            $id = (int) q('SELECT id FROM livres WHERE requete_id = ?', [$requeteId])->fetchColumn();
+            aller('/livres/' . $id, $creation->rowCount() ? 'Livre ajouté.' : 'Livre déjà enregistré.');
         }
     }
     vue('livres/formulaire', $livre ? 'Modifier le livre' : 'Nouveau livre', compact('livre', 'categories', 'erreurs', 'requeteId'), ['Livres' => '/livres']);

@@ -22,10 +22,10 @@ function formulaire_client(?array $client): void
                 q('UPDATE clients SET nom = ?, prenom = ?, telephone = ? WHERE id = ?', [...$v, $client['id']]);
                 aller('/clients/' . $client['id'], 'Client modifié.');
             }
-            $existant = q('SELECT id FROM clients WHERE requete_id = ?', [$requeteId])->fetchColumn();
-            if ($existant) aller('/clients/' . $existant, 'Client déjà enregistré.');
-            q('INSERT INTO clients (requete_id, nom, prenom, telephone) VALUES (?, ?, ?, ?)', [$requeteId, ...$v]);
-            aller('/clients/' . Flight::db()->lastInsertId(), 'Client ajouté.');
+            $creation = q('INSERT INTO clients (requete_id, nom, prenom, telephone) VALUES (?, ?, ?, ?)
+                           ON CONFLICT(requete_id) DO NOTHING', [$requeteId, ...$v]);
+            $id = (int) q('SELECT id FROM clients WHERE requete_id = ?', [$requeteId])->fetchColumn();
+            aller('/clients/' . $id, $creation->rowCount() ? 'Client ajouté.' : 'Client déjà enregistré.');
         }
     }
     vue('clients/formulaire', $client ? 'Modifier le client' : 'Nouveau client', compact('client', 'erreurs', 'requeteId'), ['Clients' => '/clients']);

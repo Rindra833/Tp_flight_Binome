@@ -28,7 +28,7 @@
 - [x] Historique des changements de statut visible dans le détail d'un prêt
 - [x] Les tests de sécurité de la partie 1 sont réussis
 
-**Points de la partie 1 encore fragiles à corriger avant de continuer :** La limitation des demandes de réinitialisation, le journal filtrable complet, l’historique des statuts et les tests de sécurité restent à réaliser.
+**Points de la partie 1 à revoir avant le rendu :** Les fonctionnalités et tests sont consignés dans le suivi de la partie 1. Il reste au binôme à refaire les parcours de démonstration et à confirmer sa compréhension des contrôles de sécurité.
 
 ---
 
@@ -119,13 +119,13 @@ Les préférences de compte sont dans `preferences_utilisateur`, avec une relati
 
 **Méthode du test (par exemple coupure du réseau dans les outils du navigateur) et résultat :**
 
-Le layout détecte les événements en ligne/hors ligne. Sur les créations de client, livre et prêt, l'envoi est fait sans quitter le formulaire : en cas d'échec, les champs restent remplis et le bouton « Réessayer » renvoie les mêmes données. Les tables portent une clé de requête unique. Le schéma et les clés répétées ont été vérifiés sur une base SQLite temporaire ; il reste à simuler une coupure réseau dans le navigateur.
+Le layout détecte les événements en ligne/hors ligne. Sur les créations de client, livre et prêt, l'envoi est fait sans quitter le formulaire : en cas d'échec, les champs restent remplis et le bouton « Réessayer » renvoie les mêmes données. Une simulation Node avec DOM contrôlé a vérifié l'état hors ligne, la conservation des champs, le nouvel essai avec la même clé et une seule action malgré la réponse perdue. Le schéma et la déduplication ont aussi été contrôlés sur SQLite temporaire. Il reste à répéter la coupure réseau dans un navigateur réel.
 
 **Explication en 3 lignes : pourquoi un nouvel essai peut créer un doublon et comment l'éviter :**
 
 Une réponse perdue peut arriver après que le serveur a enregistré la création : un nouvel envoi brut risquerait alors de la répéter.
 Chaque formulaire de création envoie une clé aléatoire conservée lors d'un nouvel essai, et la base impose son unicité.
-Le serveur retrouve la clé d'un prêt déjà traité ; les fiches client et livre redirigent vers l'enregistrement existant.
+Les écritures SQLite ignorent atomiquement une clé déjà traitée ; le serveur renvoie alors l'enregistrement existant sans répéter l'action.
 
 ---
 
@@ -174,7 +174,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 |---|---|---|---|---|
 | Étape 1 | Codex | Tester la corbeille, la restauration et la protection des références historiques. | Base temporaire : GET ne restaure plus ; POST CSRF restaure en gardant le prêt ; historique empêche l’effacement définitif ; gestionnaire 403 et administrateur peut effacer une fiche sans historique. | Restauration proposée en POST depuis les deux corbeilles ; bilan et règle de conservation consignés. |
 | Étape 3 | Codex | Séparer et vérifier les préférences du compte. | Inscription avec valeurs par défaut, changement de langue et désactivation des notifications, reconnexion dans une session distincte. | Table 1:1 ajoutée et les libellés de navigation principaux prennent en charge le français et l’anglais. |
-| Étape 4 | Codex | Préserver les créations lorsqu'un envoi échoue côté réseau. | Vérification PHP et schéma SQLite temporaire ; une même clé de requête est unique pour client, livre et prêt. La coupure réseau doit encore être simulée dans un navigateur. | Formulaire gardé en place, message hors ligne et bouton de nouvel essai ; clé unique utilisée pour dédupliquer. |
+| Étape 4 | Codex | Préserver les créations lorsqu'un envoi échoue côté réseau. | Simulation Node avec DOM contrôlé : échec, champs conservés, retry avec même clé et une action ; schéma SQLite temporaire vérifié. Une coupure réseau dans un vrai navigateur reste à faire. | Formulaire gardé en place, message hors ligne et bouton de nouvel essai ; contrainte et `ON CONFLICT` empêchent un doublon. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
