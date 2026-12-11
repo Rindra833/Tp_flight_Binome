@@ -49,6 +49,8 @@ CREATE TABLE emprunts (
     groupe_id INTEGER REFERENCES emprunts_groupes(id),
     client_id INTEGER NOT NULL REFERENCES clients(id),
     livre_id INTEGER NOT NULL REFERENCES livres(id),
+    titre_livre TEXT,
+    auteur_livre TEXT,
     date_emprunt TEXT NOT NULL DEFAULT (date('now')),
     date_retour_prevue TEXT NOT NULL,
     date_retour TEXT

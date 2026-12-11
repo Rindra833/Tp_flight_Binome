@@ -227,6 +227,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 2 | Codex | Ajouter un parent aux emprunts pour permettre plusieurs livres par prêt. | Chargement de `schema.sql` dans une base SQLite en mémoire ; revue par le binôme à faire. | Table `emprunts_groupes` et lien facultatif depuis chaque ligne d’emprunt ; aucun prix ajouté. |
 | Étape 2 | Codex | Enregistrer plusieurs livres dans un même prêt avec mise à jour transactionnelle du stock. | `php -l` valide ; test fonctionnel par le binôme encore à faire. | Route unique ou groupée commune ; chaque ligne est enregistrée avec son groupe et sa date de retour. |
 | Étape 2 | Codex | Ajouter l’écran de sélection de plusieurs livres pour un emprunt. | `php -l` valide sur le contrôleur et les vues ; test dans le navigateur à faire. | Formulaire avec choix du client pour le gestionnaire et cases à cocher pour les livres. |
+| Étape 2 | Codex | Conserver les informations du livre au moment du prêt. | `php -l` et chargement du schéma SQLite valides ; test fonctionnel à faire. | Ajout des instantanés titre/auteur sur la ligne d’emprunt ; aucun prix monétaire. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

@@ -21,8 +21,10 @@ function creer_emprunt_groupe(int $client, array $livres): ?string
                 $db->rollBack();
                 return 'Un livre sélectionné est indisponible.';
             }
-            q("INSERT INTO emprunts (groupe_id, client_id, livre_id, date_retour_prevue)
-               VALUES (?, ?, ?, date('now', '+" . DUREE_EMPRUNT . " days'))", [$groupe, $client, $livre]);
+            $details = q('SELECT titre, auteur FROM livres WHERE id = ?', [$livre])->fetch();
+            q("INSERT INTO emprunts (groupe_id, client_id, livre_id, titre_livre, auteur_livre, date_retour_prevue)
+               VALUES (?, ?, ?, ?, ?, date('now', '+" . DUREE_EMPRUNT . " days'))",
+                [$groupe, $client, $livre, $details['titre'], $details['auteur']]);
         }
         $db->commit();
     } catch (Throwable $e) {
