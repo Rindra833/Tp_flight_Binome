@@ -45,7 +45,7 @@
 | 7 | Profil et paramètres | Terminé | 2026-12-11 |
 | 8 | Navigation et retours à l'utilisateur | En cours | … |
 | 9 | Design finalisé | En cours | … |
-| 10 | Jalon final et démonstration | À faire | … |
+| 10 | Jalon final et démonstration | En cours | … |
 
 ---
 
@@ -215,7 +215,7 @@ ORDER BY periode;
 - [ ] Dépôt Git propre, avec un historique de commits lisible
 - [ ] `README` à jour (installation, lancement, comptes de démonstration)
 - [ ] `schema.sql` et `seed.sql` à jour
-- [ ] Maquettes et charte ajoutées au dépôt
+- [x] Maquettes et charte ajoutées au dépôt
 - [ ] Note de recherche complète, sources incluses
 
 **Scénario de démonstration réalisé sans erreur :**
@@ -269,6 +269,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Prérequis | Codex | Corriger le lancement documenté du projet, qui référençait une configuration absente. | `php -l` valide ; chemin de la configuration comparé à `public/index.php` et `sql/init.php`. | Ajout de `config.example.php` et précision que la réinitialisation remplace la base. |
 | Étape 8 | Codex | Vérifier le retour HTTP après connexion, l’accès aux emprunts et le rechargement d’une liste filtrée. | Sur copie et base temporaires : connexion 302, liste et formulaire 200, filtre chargé deux fois en 200 ; bouton retour du navigateur restant à tester. | Aucun changement de code ; essais consignés sans prétendre avoir vérifié l’historique du navigateur. |
 | Étape 9 | Codex | Décrire la charte et améliorer l’affichage étroit. | Contraste calculé en Python (13,04:1) et règles CSS relues ; essai sur un vrai viewport mobile encore à faire. | Charte notée dans le suivi et règles CSS ajoutées pour navigation, formulaires et tableaux. |
+| Étape 10 | Codex | Préparer une maquette basse fidélité des écrans principaux. | Écrans comparés aux routes et vues existantes ; parcours mobile à confirmer dans le navigateur. | Ajout des vues catalogue, prêt groupé, détail et tableau de bord dans `maquette/ecrans.md`. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
