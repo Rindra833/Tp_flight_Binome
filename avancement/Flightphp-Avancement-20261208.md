@@ -72,7 +72,7 @@ Dans ce projet, `Product` correspond à `livres` et `Category` à `categories`. 
 | Tables `emprunts_groupes` et `emprunts` reliées dans le schéma | [x] | 2026-12-11 | ETU001944 |
 | Création d'un prêt groupé avec plusieurs livres | [x] | 2026-12-11 | ETU001944 |
 | Titre et auteur copiés dans la ligne du prêt (pas de prix en bibliothèque) | [x] | 2026-12-11 | ETU001944 |
-| Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
+| Nombre de livres calculé à partir des lignes du prêt (pas de total financier) | [x] | 2026-12-11 | ETU001944 |
 | Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
 | Liste et détail d'une commande avec le client et les lignes | [ ] | … | … |
 | Un utilisateur ne consulte et ne crée que ses propres emprunts | [x] | 2026-12-11 | ETU001944 |
@@ -80,7 +80,9 @@ Dans ce projet, `Product` correspond à `livres` et `Category` à `categories`. 
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
 
-…
+Le total financier ne s'applique pas à une bibliothèque qui prête ses ouvrages.
+Le résumé compte les lignes du groupe dans `emprunts` pour afficher le nombre de livres.
+Le titre et l'auteur sont copiés afin que l'historique reste lisible si le catalogue change.
 
 **Test réalisé pour vérifier la règle des droits (exemple : un utilisateur ouvre la commande d'un autre) et résultat :**
 
