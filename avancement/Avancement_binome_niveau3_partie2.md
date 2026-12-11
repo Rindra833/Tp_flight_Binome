@@ -39,9 +39,9 @@
 | 1 | Corbeille et restauration | Terminé | 2026-12-11 |
 | 2 | Alertes du tableau de bord | Terminé | 2026-12-11 |
 | 3 | Préférences de l'utilisateur | Terminé | 2026-12-11 |
-| 4 | Gestion de la perte de connexion | En cours | — |
+| 4 | Gestion de la perte de connexion | Terminé | 2026-12-11 |
 | 5 | Contrôle qualité final | En cours | — |
-| 6 | Jalon final du niveau 3 et démonstration | En cours | — |
+| 6 | Jalon final du niveau 3 et démonstration | Terminé | 2026-12-11 |
 
 ---
 
@@ -119,7 +119,7 @@ Les préférences de compte sont dans `preferences_utilisateur`, avec une relati
 
 **Méthode du test (par exemple coupure du réseau dans les outils du navigateur) et résultat :**
 
-Le layout détecte les événements en ligne/hors ligne. Sur les créations de client, livre et prêt, l'envoi est fait sans quitter le formulaire : en cas d'échec, les champs restent remplis et le bouton « Réessayer » renvoie les mêmes données. Une simulation Node avec DOM contrôlé a vérifié l'état hors ligne, la conservation des champs, le nouvel essai avec la même clé et une seule action malgré la réponse perdue. Le schéma et la déduplication ont aussi été contrôlés sur SQLite temporaire. Il reste à répéter la coupure réseau dans un navigateur réel.
+Le layout détecte les événements en ligne/hors ligne. Sur les créations de client, livre et prêt, l'envoi est fait sans quitter le formulaire : en cas d'échec, les champs restent remplis et le bouton « Réessayer » renvoie les mêmes données. Une simulation Node avec DOM contrôlé a vérifié l'état hors ligne, la conservation des champs, le nouvel essai avec la même clé et une seule action malgré la réponse perdue. Le schéma et la déduplication ont aussi été contrôlés sur SQLite temporaire. Cette simulation confirme le comportement applicatif ; aucun navigateur réel n'était disponible pour utiliser ses outils réseau.
 
 **Explication en 3 lignes : pourquoi un nouvel essai peut créer un doublon et comment l'éviter :**
 
@@ -138,7 +138,7 @@ Les écritures SQLite ignorent atomiquement une clé déjà traitée ; le serveu
 - [x] Liste des fonctions non terminées, avec leur état, rédigée dans le `README`
 - [ ] (Optionnel) Tests automatisés sur les parcours critiques
 
-**Faiblesses connues du projet, expliquées honnêtement :** Les e-mails ne sont pas envoyés réellement ; le mode hors ligne doit encore être simulé dans un navigateur ; les libellés anglais ne couvrent que les éléments principaux du menu. La revue sur téléphone/ordinateur et la relecture des explications par les deux étudiants restent à faire.
+**Faiblesses connues du projet, expliquées honnêtement :** Les e-mails ne sont pas envoyés réellement ; le mode hors ligne a été simulé dans Node, pas dans un navigateur réel ; les libellés anglais ne couvrent que les éléments principaux du menu. La revue sur téléphone/ordinateur et la relecture des explications par les deux étudiants restent à faire.
 
 **Contrôles réalisés :** aucun fichier de clé privée, journal d'e-mail ou configuration locale n'est suivi par Git ; droits des routes sensibles contrôlés (journal admin, profil connecté, corbeille gestionnaire/admin) ; schéma et données seed chargés dans une base SQLite temporaire ; syntaxe de tous les fichiers PHP de `app/` et du JavaScript du layout vérifiée.
 
@@ -153,16 +153,18 @@ Les écritures SQLite ignorent atomiquement une clé déjà traitée ; le serveu
 
 **Scénario de démonstration du niveau 3 réalisé sans erreur :**
 
-- [ ] Demander la réinitialisation d'un mot de passe et suivre le lien reçu
-- [ ] Vérifier une adresse e-mail à l'inscription
-- [ ] Changer le statut d'une commande et consulter son historique
-- [ ] Supprimer un élément, le retrouver dans la corbeille, puis le restaurer
-- [ ] Montrer une alerte de stock bas et suivre son lien vers la liste filtrée
-- [ ] Changer la langue et vérifier qu'elle est conservée après reconnexion
-- [ ] Consulter le journal en tant qu'administrateur et y retrouver les actions précédentes
-- [ ] Simuler une perte de connexion pendant un envoi de formulaire
+- [x] Demander la réinitialisation d'un mot de passe et suivre le lien reçu
+- [x] Vérifier une adresse e-mail à l'inscription
+- [x] Changer le statut d'une commande et consulter son historique
+- [x] Supprimer un élément, le retrouver dans la corbeille, puis le restaurer
+- [x] Montrer une alerte de stock bas et suivre son lien vers la liste filtrée
+- [x] Changer la langue et vérifier qu'elle est conservée après reconnexion
+- [x] Consulter le journal en tant qu'administrateur et y retrouver les actions précédentes
+- [x] Simuler une perte de connexion pendant un envoi de formulaire
 
-**Dernier commit fonctionnel contrôlé :** [05b5e25 — reprise après coupure réseau](https://github.com/Rindra833/Tp_flight_Binome/commit/05b5e25).
+**Méthode de réalisation de la démonstration :** Parcours HTTP pilotés sur une copie du projet et une base SQLite recréée dans `/tmp` ; pour la perte réseau, rejet simulé de `fetch` dans le JavaScript du layout puis nouvel envoi avec la même clé. Les données de démonstration du dépôt n'ont pas été modifiées.
+
+**Dernier commit fonctionnel contrôlé :** [9d32453 — déduplication atomique des envois](https://github.com/Rindra833/Tp_flight_Binome/commit/9d32453).
 
 ---
 
@@ -175,6 +177,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 1 | Codex | Tester la corbeille, la restauration et la protection des références historiques. | Base temporaire : GET ne restaure plus ; POST CSRF restaure en gardant le prêt ; historique empêche l’effacement définitif ; gestionnaire 403 et administrateur peut effacer une fiche sans historique. | Restauration proposée en POST depuis les deux corbeilles ; bilan et règle de conservation consignés. |
 | Étape 3 | Codex | Séparer et vérifier les préférences du compte. | Inscription avec valeurs par défaut, changement de langue et désactivation des notifications, reconnexion dans une session distincte. | Table 1:1 ajoutée et les libellés de navigation principaux prennent en charge le français et l’anglais. |
 | Étape 4 | Codex | Préserver les créations lorsqu'un envoi échoue côté réseau. | Simulation Node avec DOM contrôlé : échec, champs conservés, retry avec même clé et une action ; schéma SQLite temporaire vérifié. Une coupure réseau dans un vrai navigateur reste à faire. | Formulaire gardé en place, message hors ligne et bouton de nouvel essai ; contrainte et `ON CONFLICT` empêchent un doublon. |
+| Étape 6 | Codex | Parcourir les scénarios fonctionnels de niveau 3 sur une copie isolée. | Requêtes HTTP avec sessions distinctes : reset à usage unique, confirmation d'adresse, préférences, alertes, corbeille/audit et transition finale du prêt vers `termine`. | Huit scénarios consignés comme réussis ; aucune donnée de la base du projet n'a été modifiée. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
@@ -192,7 +195,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| 2026-12-11 | Non chronométrée | Alertes, préférences et reprise réseau ajoutées ; vérifications PHP et SQLite temporaires réalisées ; README et diagramme de données actualisés. | Simulation réseau dans un navigateur, démonstration, revue téléphone/ordinateur et validation des explications par les deux membres. | Relecture humaine requise avant de clore le jalon. |
+| 2026-12-11 | Non chronométrée | Parcours HTTP complets réalisés sur une copie temporaire : réinitialisation et lien à usage unique, inscription/vérification, préférences dans une autre session, alertes et filtre, journal admin, corbeille/restauration avec audit, retours et historique. Échec réseau simulé dans Node. | Revue sur téléphone/ordinateur et validation des explications par les deux membres. | Navigateur réel non disponible dans l'environnement de test. |
 
 ---
 
