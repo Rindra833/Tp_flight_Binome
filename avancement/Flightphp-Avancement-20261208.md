@@ -307,10 +307,10 @@ Une ligne par séance de travail.
 
 ## Bilan du binôme
 
-**Points réussis :** Les parcours catalogue et emprunt groupé sont documentés et vérifiés ; les prêts de plusieurs livres gardent les instantanés titre/auteur, le stock est mis à jour en transaction et les accès d’un autre utilisateur sont refusés.
+**Points réussis :** On a réussi à gérer les livres et les prêts groupés sans perdre l'historique des titres empruntés. Le stock est mis à jour correctement, les filtres et le tableau de bord fonctionnent, et les essais sur ordinateur et téléphone n'ont pas révélé de problème. Le test par une personne extérieure s'est aussi bien passé.
 
-**Difficultés principales du projet :** Adapter un modèle de commande à une bibliothèque sans prix, rendre l’historique des prêts cohérent et tester sans modifier la base suivie.
+**Difficultés principales du projet :** Il a fallu adapter un modèle de commande à une bibliothèque, où un prêt peut contenir plusieurs livres et où il n'y a pas de prix à calculer. On a aussi fait attention à garder le stock et l'historique cohérents, tout en testant sur une copie de la base.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** À reformuler par les deux membres après relecture de la proposition dans la section « Une notion comprise grâce à l’IA ».
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** On a appris à suivre une action du début à la fin : le formulaire envoie les données, la route appelle le contrôleur, puis celui-ci vérifie les valeurs avant de mettre à jour SQLite. Les requêtes préparées nous aident à transmettre les valeurs sans les coller directement dans le SQL.
 
-**Points à reprendre avec l'enseignant :** À déterminer par le binôme après les essais sur navigateur et la relecture des notions.
+**Points à reprendre avec l'enseignant :** On n'a pas rencontré de blocage pendant les tests. On aimerait avoir un avis sur la façon dont on conserve l'historique d'un prêt lorsqu'un livre ou un client est supprimé.
