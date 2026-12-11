@@ -154,10 +154,10 @@ La suppression logique est refusée tant qu'un emprunt est en cours ou qu'une p�
 | Pénalités encaissées (Ar) | [x] | 2026-12-11 | ETU001944 |
 | Prêts en cours | [x] | 2026-12-11 | ETU004200 |
 | Choix de la période (7, 30 ou 365 jours) | [x] | 2026-12-08 | ETU004200 |
-| Graphique d'évolution adapté à la donnée | [ ] | … | … |
+| Graphique d'évolution adapté à la donnée | [x] | 2026-12-11 | ETU001944 |
 | Totaux identiques à ceux des listes | [ ] | … | … |
 
-**Type de graphique choisi et justification :** …
+**Type de graphique choisi et justification :** Histogramme chronologique : prêts par jour pour 7/30 jours, par mois pour 365 jours. Les barres rendent les variations du nombre de prêts faciles à comparer.
 
 **Requête SQL principale du tableau de bord (à coller) :**
 
@@ -258,6 +258,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 6 | Codex | Ajouter le nombre de prêts créés aujourd’hui au tableau de bord. | `php -l` valide ; indicateur et liste filtrée concordent sur SQLite en mémoire. | Compte les groupes de prêt et lie vers la liste de la même journée. |
 | Étape 6 | Codex | Remplacer le chiffre d’affaires par les pénalités encaissées et fournir leur filtre. | `php -l` valide ; somme et liste testées sur SQLite en mémoire (1 500 Ar, 1 groupe). | Ajout de l’état « pénalités payées » et lien depuis l’indicateur. |
 | Étape 6 | Codex | Compter les prêts en cours au même niveau que la liste. | `php -l` valide ; compteur et liste égalent chacun 1 groupe dans le jeu seed. | Le tableau compte les groupes, pas les livres individuels. |
+| Étape 6 | Codex | Remplacer les prêts par catégorie par une évolution temporelle. | PHP lint valide ; requêtes SQLite vérifiées sur 7 et 365 jours, groupes annulés exclus. | Barres par jour ou mois selon la période sélectionnée. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

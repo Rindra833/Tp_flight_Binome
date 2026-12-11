@@ -13,9 +13,12 @@ Flight::route('GET /tableau-de-bord', function () {
         'Retards' => [$un("SELECT COUNT(*) FROM emprunts WHERE date_retour IS NULL AND date_retour_prevue < date('now')"), '/emprunts?etat=retard'],
         'Pénalités encaissées (Ar)' => [$un('SELECT COALESCE(SUM(montant), 0) FROM penalites WHERE payee_le IS NOT NULL'), '/emprunts?etat=payee'],
     ];
-    $graphique = q('SELECT c.nom, COUNT(*) AS total FROM emprunts e JOIN livres l ON l.id = e.livre_id
-        JOIN categories c ON c.id = l.categorie_id WHERE e.date_emprunt >= ? GROUP BY c.id ORDER BY total DESC', [$depuis])->fetchAll();
-    vue('tableau', 'Tableau de bord', compact('indicateurs', 'graphique', 'jours'));
+    $formatPeriode = $jours === 365 ? '%Y-%m' : '%Y-%m-%d';
+    $uniteGraphique = $jours === 365 ? 'mois' : 'jour';
+    $graphique = q("SELECT strftime('$formatPeriode', date_emprunt) AS periode, COUNT(*) AS total
+        FROM emprunts_groupes WHERE date(date_emprunt) >= date(?) AND statut <> 'annule'
+        GROUP BY periode ORDER BY periode", [$depuis])->fetchAll();
+    vue('tableau', 'Tableau de bord', compact('indicateurs', 'graphique', 'jours', 'uniteGraphique'));
 });
 
 Flight::route('GET|POST /profil', function () {
