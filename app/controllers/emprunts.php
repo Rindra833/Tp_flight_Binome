@@ -1,25 +1,64 @@
 <?php
+function creer_emprunt_groupe(int $client, array $livres): ?string
+{
+    if (!$livres || count(array_unique($livres)) !== count($livres)) {
+        return 'Sélectionnez au moins un livre, sans doublon.';
+    }
+    if (!q('SELECT 1 FROM clients WHERE id = ? AND supprime_le IS NULL', [$client])->fetch()) {
+        return 'Aucune fiche client active.';
+    }
+    if (q('SELECT 1 FROM penalites p JOIN emprunts e ON e.id = p.emprunt_id WHERE e.client_id = ? AND p.payee_le IS NULL', [$client])->fetch()) {
+        return 'Emprunt bloqué : une pénalité est impayée.';
+    }
+
+    $db = Flight::db();
+    $db->beginTransaction();
+    try {
+        q('INSERT INTO emprunts_groupes (client_id) VALUES (?)', [$client]);
+        $groupe = (int) $db->lastInsertId();
+        foreach ($livres as $livre) {
+            if (q('UPDATE livres SET stock = stock - 1 WHERE id = ? AND stock > 0 AND supprime_le IS NULL', [$livre])->rowCount() !== 1) {
+                $db->rollBack();
+                return 'Un livre sélectionné est indisponible.';
+            }
+            q("INSERT INTO emprunts (groupe_id, client_id, livre_id, date_retour_prevue)
+               VALUES (?, ?, ?, date('now', '+" . DUREE_EMPRUNT . " days'))", [$groupe, $client, $livre]);
+        }
+        $db->commit();
+    } catch (Throwable $e) {
+        if ($db->inTransaction()) $db->rollBack();
+        throw $e;
+    }
+    return null;
+}
+
 Flight::route('POST /livres/@id:[0-9]+/emprunter', function ($id) {
     $u = exiger();
     calculer_penalites();
     // Un utilisateur n'emprunte que pour lui-même
     $client = est_gestion() ? (int) post('client_id') : (int) $u['client_id'];
-    $retour = "/livres/$id";
-    if (!q('SELECT 1 FROM clients WHERE id = ? AND supprime_le IS NULL', [$client])->fetch()) {
-        aller($retour, 'Aucune fiche client active.', 'erreur');
+    $erreur = creer_emprunt_groupe($client, [(int) $id]);
+    $erreur
+        ? aller("/livres/$id", $erreur, 'erreur')
+        : aller("/livres/$id", 'Emprunt enregistré, retour prévu dans ' . DUREE_EMPRUNT . ' jours.');
+});
+
+Flight::route('POST /emprunts/groupes', function () {
+    $u = exiger();
+    calculer_penalites();
+    $client = est_gestion() ? (int) post('client_id') : (int) $u['client_id'];
+    $valeurs = $_POST['livres'] ?? [];
+    if (!is_array($valeurs) || !$valeurs) aller('/emprunts', 'Sélectionnez au moins un livre.', 'erreur');
+    $livres = [];
+    foreach ($valeurs as $valeur) {
+        $livre = filter_var($valeur, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($livre === false) aller('/emprunts', 'Sélection de livres invalide.', 'erreur');
+        $livres[] = $livre;
     }
-    if (q('SELECT 1 FROM penalites p JOIN emprunts e ON e.id = p.emprunt_id WHERE e.client_id = ? AND p.payee_le IS NULL', [$client])->fetch()) {
-        aller($retour, 'Emprunt bloqué : une pénalité est impayée.', 'erreur');
-    }
-    $db = Flight::db();
-    $db->beginTransaction();
-    if (q('UPDATE livres SET stock = stock - 1 WHERE id = ? AND stock > 0 AND supprime_le IS NULL', [$id])->rowCount() !== 1) {
-        $db->rollBack();
-        aller($retour, 'Livre indisponible.', 'erreur');
-    }
-    q("INSERT INTO emprunts (client_id, livre_id, date_retour_prevue) VALUES (?, ?, date('now', '+" . DUREE_EMPRUNT . " days'))", [$client, $id]);
-    $db->commit();
-    aller($retour, 'Emprunt enregistré, retour prévu dans ' . DUREE_EMPRUNT . ' jours.');
+    $erreur = creer_emprunt_groupe($client, $livres);
+    $erreur
+        ? aller('/emprunts', $erreur, 'erreur')
+        : aller('/emprunts', count($livres) . ' livre(s) emprunté(s). Retour prévu dans ' . DUREE_EMPRUNT . ' jours.');
 });
 
 Flight::route('GET /emprunts', function () {

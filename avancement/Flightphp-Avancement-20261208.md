@@ -225,6 +225,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 |---|---|---|---|---|
 | Étape 1 | Codex | Vérifier les tables, la liste, le détail et les droits du catalogue de livres. | Lecture de `schema.sql`, des routes, des vues et de l’historique Git. | Suivi complété selon le modèle bibliothèque ; aucune modification de code. |
 | Étape 2 | Codex | Ajouter un parent aux emprunts pour permettre plusieurs livres par prêt. | Chargement de `schema.sql` dans une base SQLite en mémoire ; revue par le binôme à faire. | Table `emprunts_groupes` et lien facultatif depuis chaque ligne d’emprunt ; aucun prix ajouté. |
+| Étape 2 | Codex | Enregistrer plusieurs livres dans un même prêt avec mise à jour transactionnelle du stock. | `php -l` valide ; test fonctionnel par le binôme encore à faire. | Route unique ou groupée commune ; chaque ligne est enregistrée avec son groupe et sa date de retour. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
