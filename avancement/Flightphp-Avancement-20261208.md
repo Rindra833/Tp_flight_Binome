@@ -116,7 +116,7 @@ Le contrôleur lit ces paramètres, valide les dates et ajoute des conditions SQ
 - [x] Saisie non sensible conservée après une erreur (les mots de passe sont effacés)
 - [x] Protection contre le double envoi (bouton désactivé à la première soumission)
 - [x] Validation côté serveur au moins aussi stricte que côté client
-- [ ] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
+- [x] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
 
 | Formulaire | Règles de validation | Message d'erreur affiché |
 |---|---|---|
