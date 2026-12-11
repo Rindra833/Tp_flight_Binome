@@ -159,7 +159,7 @@ Un compte utilisateur a tenté d’ouvrir le détail d’un prêt appartenant à
 - [x] État « liste vide » présent
 - [x] Indicateur de chargement ou retour après une action
 
-**Décisions de design prises (couleurs, polices, composants) :** #4e2f1d et #c9a227 (css)
+**Décisions de design prises (couleurs, polices, composants) :** Brun `#4e2f1d`, accent or `#c9a227`, fond crème et police Georgia ; boutons, champs, messages et tableaux partagent les styles de `public/style.css`.
 
 ---
 
@@ -180,7 +180,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 2026-12-11 | Non chronométrée | Accès Git vérifié avec les deux clés, environnement, modèle, sources et scénario de sécurité contrôlés ; avancement niveau 1 complété et poussé. | Confirmation de lecture et de compréhension par les deux membres. | Relecture humaine à obtenir. |
 
 ---
 
@@ -188,17 +188,17 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 | … |
-| Membre 2 | … |
+| Rindra833 (ETU004200) | Catalogue de livres et catégories, règles de suppression logique, tableau de bord, profil et configuration du projet. |
+| hasner-john (ETU001944) | Emprunts groupés, formulaires, recherche/filtres, navigation, documentation et tests de scénarios. |
 
 ---
 
 ## Bilan du binôme
 
-**Points réussis :** …
+**Points réussis :** Le dépôt est accessible avec les deux comptes, l’environnement du poste est prêt, et les parcours clients, catalogue, authentification et emprunts sont reliés à SQLite.
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** Le modèle de commerce devait être adapté aux prêts sans prix ; la base de démonstration ne doit pas être réinitialisée en production. Les deux membres doivent encore confirmer leur lecture et compréhension des consignes.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** Proposition à reformuler par le binôme : la route reçoit l’adresse et la méthode HTTP ; le contrôleur valide les données et vérifie les droits ; PDO exécute les requêtes préparées, puis Flight affiche une vue.
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** À déterminer par les deux membres après relecture des consignes et validation de la maquette.
