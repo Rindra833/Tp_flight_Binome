@@ -10,7 +10,10 @@ Flight::route('GET /livres', function () {
     $r = paginer('SELECT l.*, c.nom AS categorie', $from, $p,
         ['titre' => 'l.titre', 'auteur' => 'l.auteur', 'categorie' => 'c.nom', 'stock' => 'l.stock'], 'titre');
     $categories = q('SELECT * FROM categories ORDER BY nom')->fetchAll();
-    vue('livres/liste', $corbeille ? 'Corbeille des livres' : 'Livres', compact('r', 'categories', 'corbeille'), ['Livres' => '/livres']);
+    $erreurCategorie = $_SESSION['erreur_categorie'] ?? null;
+    $ancienneCategorie = $_SESSION['ancienne_categorie'] ?? '';
+    unset($_SESSION['erreur_categorie'], $_SESSION['ancienne_categorie']);
+    vue('livres/liste', $corbeille ? 'Corbeille des livres' : 'Livres', compact('r', 'categories', 'corbeille', 'erreurCategorie', 'ancienneCategorie'), ['Livres' => '/livres']);
 });
 
 Flight::route('GET /classement', function () {
@@ -72,7 +75,9 @@ Flight::route('POST /categories', function () {
     exiger_gestion();
     $nom = post('nom');
     if ($nom === '' || q('SELECT 1 FROM categories WHERE nom = ?', [$nom])->fetch()) {
-        aller('/livres', 'Nom de catégorie vide ou déjà utilisé.', 'erreur');
+        $_SESSION['erreur_categorie'] = 'Saisissez un nom non vide et non déjà utilisé.';
+        $_SESSION['ancienne_categorie'] = $nom;
+        aller('/livres');
     }
     q('INSERT INTO categories (nom) VALUES (?)', [$nom]);
     aller('/livres', 'Catégorie ajoutée.');

@@ -1,7 +1,10 @@
 <h1><?= $corbeille ? 'Corbeille des livres' : 'Livres' ?></h1>
 <?php if (est_gestion()): ?>
 <p><a href="/livres/nouveau">Ajouter un livre</a> | <a href="/livres<?= $corbeille ? '' : '?corbeille=1' ?>"><?= $corbeille ? 'Retour à la liste' : 'Corbeille' ?></a></p>
-<form method="post" action="/categories"><?= champ_csrf() ?><input name="nom" placeholder="Nouvelle catégorie" required> <button>Ajouter</button></form>
+<form method="post" action="/categories"><?= champ_csrf() ?><label for="nouvelle-categorie">Nouvelle catégorie</label>
+<input id="nouvelle-categorie" name="nom" required <?= $erreurCategorie ? 'aria-invalid="true" aria-describedby="erreur-categorie"' : '' ?> value="<?= e($ancienneCategorie) ?>">
+<?php if ($erreurCategorie): ?><small id="erreur-categorie" class="erreur-champ" role="alert"><?= e($erreurCategorie) ?></small><?php endif ?>
+<button>Ajouter</button></form>
 <?php endif ?>
 <form data-recherche-debounce><?php if ($corbeille): ?><input type="hidden" name="corbeille" value="1"><?php endif ?>
 <input name="recherche" placeholder="Titre ou auteur" value="<?= e(get('recherche')) ?>">
