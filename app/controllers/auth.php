@@ -68,12 +68,18 @@ Flight::route('POST /deconnexion', function () {
 });
 
 Flight::route('GET|POST /oubli', function () {
+    $erreurs = [];
     if (Flight::request()->method === 'POST') {
-        $u = q('SELECT * FROM utilisateurs WHERE email = ?', [strtolower(post('email'))])->fetch();
-        if ($u) envoyer_lien((int) $u['id'], $u['email'], '/reinitialiser');
-        aller('/connexion', 'Si ce compte existe, un lien a été envoyé.');
+        $email = strtolower(post('email'));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erreurs['email'] = 'Adresse e-mail invalide.';
+        } else {
+            $u = q('SELECT * FROM utilisateurs WHERE email = ?', [$email])->fetch();
+            if ($u) envoyer_lien((int) $u['id'], $u['email'], '/reinitialiser');
+            aller('/connexion', 'Si ce compte existe, un lien a été envoyé.');
+        }
     }
-    vue('auth/oubli', 'Mot de passe oublié');
+    vue('auth/oubli', 'Mot de passe oublié', compact('erreurs'));
 });
 
 Flight::route('GET|POST /reinitialiser', function () {
