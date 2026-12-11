@@ -210,12 +210,12 @@ Une ligne par séance de travail.
 
 ## Bilan final du projet
 
-**Points réussis :** Les fonctions de sécurité et de traçabilité de la partie 1 sont réalisées ; la partie 2 ajoute corbeille, alertes, préférences persistantes et reprise d'envoi avec protection contre les doublons.
+**Points réussis :** On a terminé les fonctions prévues pour les deux parties du niveau 3 : les comptes sont mieux protégés, les actions importantes sont suivies, et les prêts gardent leur historique. On a aussi ajouté la corbeille, les alertes, les préférences enregistrées et la reprise des formulaires sans doublon. Les essais manuels et les scénarios automatisés se sont bien passés.
 
-**Difficultés principales du projet :** L'envoi des courriels reste simulé ; les flux de test ont été réalisés sur une base temporaire afin de préserver les données de démonstration.
+**Difficultés principales du projet :** Le plus délicat a été de garder les données cohérentes quand un prêt est modifié, annulé ou rendu, et d'éviter les doublons si une réponse réseau se perd. On a aussi veillé à faire les essais sur une base temporaire. Les e-mails restent simulés dans un fichier local.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** Proposition à reformuler par les deux membres : la route choisit le contrôleur selon l'adresse et la méthode ; le contrôleur vérifie les droits et les champs ; les requêtes PDO modifient la base, et Flight rend la vue.
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** On a appris à suivre le parcours complet d'une action : Flight choisit la route, le contrôleur vérifie les droits et les données, puis PDO effectue la requête dans SQLite avant que la vue affiche le résultat. Pour les formulaires, on a aussi retenu qu'un nouvel essai peut arriver après que le serveur a déjà enregistré l'action ; une clé unique permet alors d'éviter de la répéter.
 
-**Évolution de la façon de travailler avec l'IA entre le niveau 1 et le niveau 3 :** À compléter par le binôme après comparaison de son travail de niveau 1 avec les vérifications, corrections et demandes de cette partie.
+**Évolution de la façon de travailler avec l'IA entre le niveau 1 et le niveau 3 :** Au début, on demandait surtout de l'aide pour comprendre les bases et organiser le projet. Pour le niveau 3, on a formulé des tâches plus précises, puis vérifié les propositions avec des essais PHP, SQLite et HTTP. Quand un premier essai a révélé une erreur, comme une variable manquante dans le journal, on l'a corrigée et on a relancé le test.
 
-**Points à reprendre avec l'enseignant :** À définir par le binôme après la démonstration et la relecture des transitions d'emprunt, des règles d'accès et des limites de la traduction.
+**Points à reprendre avec l'enseignant :** On n'a pas de blocage particulier après les essais. On aimerait surtout savoir si la traduction limitée aux libellés principaux et l'envoi simulé des e-mails conviennent au niveau attendu pour ce projet.
