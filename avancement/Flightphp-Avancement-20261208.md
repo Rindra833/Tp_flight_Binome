@@ -162,7 +162,11 @@ La suppression logique est refusée tant qu'un emprunt est en cours ou qu'une p�
 **Requête SQL principale du tableau de bord (à coller) :**
 
 ```sql
-…
+SELECT strftime(?, date_emprunt) AS periode, COUNT(*) AS total
+FROM emprunts_groupes
+WHERE date(date_emprunt) >= date(?) AND statut <> 'annule'
+GROUP BY periode
+ORDER BY periode;
 ```
 
 ---
