@@ -65,11 +65,11 @@ Dans ce projet, `Product` correspond à `livres` et `Category` à `categories`. 
 
 ---
 
-## Étape 2 : Commandes et lignes de commande
+## Étape 2 : Emprunts groupés et lignes d'emprunt
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Order` et `OrderLine` ajoutées au schéma | [ ] | … | … |
+| Tables `emprunts_groupes` et `emprunts` reliées dans le schéma | [x] | 2026-12-11 | ETU001944 |
 | Création d'une commande avec plusieurs lignes | [ ] | … | … |
 | Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
 | Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
