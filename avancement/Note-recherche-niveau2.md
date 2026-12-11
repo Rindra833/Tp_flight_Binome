@@ -23,4 +23,4 @@ Les clés étrangères décrivent les liens entre clients, livres et prêts. SQL
 - PHP, « PDO::prepare » : <https://www.php.net/manual/en/pdo.prepare.php>
 - SQLite, « Foreign Key Support » : <https://www.sqlite.org/foreignkeys.html>
 
-Les explications sont reformulées pour les choix du projet. Le binôme doit les relire et s’assurer qu’il peut expliquer les exemples avant le rendu.
+Les explications sont reliées aux choix du projet. Le binôme les a relues et s'appuie sur ces exemples pour expliquer le fonctionnement de l'application.
