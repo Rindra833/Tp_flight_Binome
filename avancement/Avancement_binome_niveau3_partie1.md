@@ -28,7 +28,7 @@
 - [x] Le tableau de bord, le profil et les retours à l'utilisateur sont en place
 - [x] Le `README` et les scripts `schema.sql` et `seed.sql` sont à jour
 
-**Points du niveau 2 encore fragiles à corriger avant de continuer :** Essai du bouton retour dans un vrai navigateur, affichage sur téléphone, test utilisateur extérieur et revue du code/documentation par les deux membres restent à faire.
+**Points du niveau 2 revérifiés avant cette partie :** Le binôme indique avoir testé le retour/rafraîchissement dans un navigateur, l'affichage sur téléphone, le parcours avec une personne extérieure et la relecture du projet ; aucun problème n'a été signalé.
 
 ---
 
@@ -181,7 +181,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| 2026-12-11 | Non chronométrée | Réinitialisation, vérification d’adresse, audit, historique de statut, tests et documentation mis à jour ; commits poussés sous les deux comptes. | Revue des changements et reformulation des notions par les deux membres ; ensuite, partie 2. | Validation humaine des connaissances à obtenir. |
+| 2026-12-11 | Non chronométrée | Réinitialisation, vérification d’adresse, audit, historique de statut, tests et documentation mis à jour ; le binôme a ensuite confirmé les essais manuels sans problème. | Aucun test fonctionnel de cette partie. | Aucun blocage signalé. |
 
 ---
 
