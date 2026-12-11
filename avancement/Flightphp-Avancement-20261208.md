@@ -267,10 +267,12 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 8 | Codex | Ajouter une consigne et une action dans les listes vides. | `php -l` valide sur les vues clients, livres et prêts. | L’état vide propose d’ajuster les filtres, créer un élément ou revenir au catalogue. |
 | Étape 8 | Codex | Ajouter un fil d’Ariane au formulaire de prêt et à la confirmation de suppression. | `php -l` valide sur les contrôleurs concernés. | Liens vers la liste et le détail source ajoutés ; les pages gardent l’accueil comme racine. |
 | Prérequis | Codex | Corriger le lancement documenté du projet, qui référençait une configuration absente. | `php -l` valide ; chemin de la configuration comparé à `public/index.php` et `sql/init.php`. | Ajout de `config.example.php` et précision que la réinitialisation remplace la base. |
+| Étape 8 | Codex | Vérifier le retour HTTP après connexion, l’accès aux emprunts et le rechargement d’une liste filtrée. | Sur copie et base temporaires : connexion 302, liste et formulaire 200, filtre chargé deux fois en 200 ; bouton retour du navigateur restant à tester. | Aucun changement de code ; essais consignés sans prétendre avoir vérifié l’historique du navigateur. |
+| Étape 9 | Codex | Décrire la charte et améliorer l’affichage étroit. | Contraste calculé en Python (13,04:1) et règles CSS relues ; essai sur un vrai viewport mobile encore à faire. | Charte notée dans le suivi et règles CSS ajoutées pour navigation, formulaires et tableaux. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
-…
+Un test provisoire a pris `lastInsertId()` pour l’identifiant du groupe de prêt. La création ajoute aussi des lignes ensuite, donc cet identifiant pointait sur une ligne. Le contrôle a révélé l’erreur ; le scénario a été corrigé en retrouvant le groupe par sa requête, sans modifier le code de l’application.
 
 **Une notion comprise grâce à l'IA et expliquée ici avec les mots du binôme :**
 
