@@ -112,12 +112,17 @@ Flight::route('POST /emprunts/@id:[0-9]+/retour', function ($id) {
     exiger_gestion();
     $db = Flight::db();
     $db->beginTransaction();
+    $groupe = q('SELECT groupe_id FROM emprunts WHERE id = ?', [$id])->fetchColumn();
     if (q("UPDATE emprunts SET date_retour = date('now') WHERE id = ? AND date_retour IS NULL", [$id])->rowCount() === 1) {
         q('UPDATE livres SET stock = stock + 1 WHERE id = (SELECT livre_id FROM emprunts WHERE id = ?)', [$id]);
+        if ($groupe) {
+            q("UPDATE emprunts_groupes SET statut = 'termine' WHERE id = ? AND statut = 'en_cours'
+               AND NOT EXISTS (SELECT 1 FROM emprunts WHERE groupe_id = ? AND date_retour IS NULL)", [$groupe, $groupe]);
+        }
     }
     $db->commit();
     calculer_penalites();
-    aller('/emprunts', 'Retour enregistré.');
+    aller($groupe ? '/emprunts/' . $groupe : '/emprunts', 'Retour enregistré.');
 });
 
 Flight::route('POST /penalites/@id:[0-9]+/payer', function ($id) {

@@ -230,6 +230,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 2 | Codex | Conserver les informations du livre au moment du prêt. | `php -l` et chargement du schéma SQLite valides ; test fonctionnel à faire. | Ajout des instantanés titre/auteur sur la ligne d’emprunt ; aucun prix monétaire. |
 | Étape 2 | Codex | Adapter les données de démonstration aux prêts groupés. | `schema.sql` et `seed.sql` chargés dans SQLite en mémoire ; le groupe de démonstration contient deux livres. | Un groupe de prêt et deux lignes d’emprunt initialisés ensemble. |
 | Étape 2 | Codex | Afficher la liste des prêts groupés et leur détail avec les livres. | `php -l` valide sur les routes et vues ; vérification des droits dans le navigateur à faire. | Liste regroupée par client, détail protégé par propriétaire et instantanés titre/auteur affichés. |
+| Étape 2 | Codex | Terminer le groupe au dernier retour de livre. | `php -l` valide ; requête testée sur le jeu seed en SQLite en mémoire. | Le groupe reste en cours tant qu'une ligne n'est pas rendue, puis passe à `termine`. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
