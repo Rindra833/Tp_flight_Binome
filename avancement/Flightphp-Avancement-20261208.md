@@ -135,7 +135,7 @@ Le contrôleur lit ces paramètres, valide les dates et ajoute des conditions SQ
 ## Étape 5 : Suppression logique et suppression définitive
 
 - [x] Champ `supprime_le` présent sur les livres et les clients
-- [ ] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
+- [x] La suppression normale remplit `supprime_le` au lieu d'effacer la ligne
 - [ ] Les listes et les recherches ignorent les lignes supprimées
 - [ ] Suppression définitive réservée à l'administrateur
 - [ ] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
