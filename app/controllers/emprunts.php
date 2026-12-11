@@ -1,4 +1,19 @@
 <?php
+function changer_statut_emprunt_groupe(int $groupe, string $nouveau): bool
+{
+    $ancien = q('SELECT statut FROM emprunts_groupes WHERE id = ?', [$groupe])->fetchColumn();
+    $transitions = ['en_cours' => ['termine', 'annule'], 'termine' => [], 'annule' => []];
+    if ($ancien === false || !in_array($nouveau, $transitions[$ancien] ?? [], true)) return false;
+    if ($nouveau === 'annule' && !est_gestion()) return false;
+    if ($nouveau === 'termine' && q('SELECT 1 FROM emprunts WHERE groupe_id = ? AND date_retour IS NULL', [$groupe])->fetch()) return false;
+    $n = q('UPDATE emprunts_groupes SET statut = ? WHERE id = ? AND statut = ?', [$nouveau, $groupe, $ancien])->rowCount();
+    if ($n !== 1) return false;
+    q('INSERT INTO historique_statuts_emprunts (groupe_id, ancien_statut, nouveau_statut, utilisateur_id) VALUES (?, ?, ?, ?)',
+        [$groupe, $ancien, $nouveau, $_SESSION['id'] ?? null]);
+    journal_audit('statut du prêt : ' . $ancien . ' → ' . $nouveau, 'emprunt_groupe', $groupe);
+    return true;
+}
+
 function creer_emprunt_groupe(int $client, array $livres): ?string
 {
     if (!$livres || count(array_unique($livres)) !== count($livres)) {
@@ -16,6 +31,8 @@ function creer_emprunt_groupe(int $client, array $livres): ?string
     try {
         q('INSERT INTO emprunts_groupes (client_id) VALUES (?)', [$client]);
         $groupe = (int) $db->lastInsertId();
+        q("INSERT INTO historique_statuts_emprunts (groupe_id, ancien_statut, nouveau_statut, utilisateur_id)
+           VALUES (?, NULL, 'en_cours', ?)", [$groupe, $_SESSION['id'] ?? null]);
         foreach ($livres as $livre) {
             if (q('UPDATE livres SET stock = stock - 1 WHERE id = ? AND stock > 0 AND supprime_le IS NULL', [$livre])->rowCount() !== 1) {
                 $db->rollBack();
@@ -147,7 +164,9 @@ Flight::route('GET /emprunts/@id:[0-9]+', function ($id) {
         COALESCE(e.auteur_livre, l.auteur) AS auteur, p.montant, p.payee_le, p.id AS penalite_id
         FROM emprunts e JOIN livres l ON l.id = e.livre_id
         LEFT JOIN penalites p ON p.emprunt_id = e.id WHERE e.groupe_id = ? ORDER BY e.id', [(int) $id])->fetchAll();
-    vue('emprunts/detail', 'Détail du prêt', compact('groupe', 'lignes'), ['Emprunts' => '/emprunts']);
+    $historique = q('SELECT h.*, u.email FROM historique_statuts_emprunts h
+        LEFT JOIN utilisateurs u ON u.id = h.utilisateur_id WHERE h.groupe_id = ? ORDER BY h.id', [(int) $id])->fetchAll();
+    vue('emprunts/detail', 'Détail du prêt', compact('groupe', 'lignes', 'historique'), ['Emprunts' => '/emprunts']);
 });
 
 Flight::route('POST /emprunts/@id:[0-9]+/annuler', function ($id) {
@@ -168,7 +187,10 @@ Flight::route('POST /emprunts/@id:[0-9]+/annuler', function ($id) {
         q('UPDATE livres SET stock = stock + 1 WHERE id = ?', [$ligne['livre_id']]);
     }
     q("UPDATE emprunts SET date_retour = date('now') WHERE groupe_id = ? AND date_retour IS NULL", [$id]);
-    q("UPDATE emprunts_groupes SET statut = 'annule' WHERE id = ? AND statut = 'en_cours'", [$id]);
+    if (!changer_statut_emprunt_groupe((int) $id, 'annule')) {
+        $db->rollBack();
+        aller('/emprunts/' . $id, 'Le changement de statut a été refusé.', 'erreur');
+    }
     $db->commit();
     calculer_penalites();
     journal('annulation du prêt groupé', 'emprunt_groupe', (int) $id);
@@ -182,9 +204,11 @@ Flight::route('POST /emprunts/@id:[0-9]+/retour', function ($id) {
     $groupe = q('SELECT groupe_id FROM emprunts WHERE id = ?', [$id])->fetchColumn();
     if (q("UPDATE emprunts SET date_retour = date('now') WHERE id = ? AND date_retour IS NULL", [$id])->rowCount() === 1) {
         q('UPDATE livres SET stock = stock + 1 WHERE id = (SELECT livre_id FROM emprunts WHERE id = ?)', [$id]);
-        if ($groupe) {
-            q("UPDATE emprunts_groupes SET statut = 'termine' WHERE id = ? AND statut = 'en_cours'
-               AND NOT EXISTS (SELECT 1 FROM emprunts WHERE groupe_id = ? AND date_retour IS NULL)", [$groupe, $groupe]);
+        if ($groupe && !q('SELECT 1 FROM emprunts WHERE groupe_id = ? AND date_retour IS NULL', [$groupe])->fetch()) {
+            if (!changer_statut_emprunt_groupe((int) $groupe, 'termine')) {
+                $db->rollBack();
+                aller('/emprunts/' . $groupe, 'Le changement de statut a été refusé.', 'erreur');
+            }
         }
     }
     $db->commit();

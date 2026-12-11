@@ -22,3 +22,10 @@
 <?php endforeach ?></table>
 <?php endif ?>
 <p><a href="/emprunts">Retour à la liste</a></p>
+
+<h2>Historique des statuts</h2>
+<?php if (!$historique): ?><p>Aucun changement enregistré.</p><?php else: ?>
+<ol><?php foreach ($historique as $changement): ?>
+<li><?= e($changement['cree_le']) ?> — <?= e($changement['ancien_statut'] ?? 'création') ?> → <?= e($changement['nouveau_statut']) ?><?php if ($changement['email']): ?> (<?= e($changement['email']) ?>)<?php else: ?> (système)<?php endif ?></li>
+<?php endforeach ?></ol>
+<?php endif ?>

@@ -24,3 +24,6 @@ INSERT INTO emprunts (groupe_id, client_id, livre_id, titre_livre, auteur_livre,
 SELECT 1, 1, id, titre, auteur, date('now', '-20 days'), date('now', '-6 days')
 FROM livres WHERE id IN (1, 2);
 UPDATE livres SET stock = stock - 1 WHERE id IN (1, 2);
+
+INSERT INTO historique_statuts_emprunts (groupe_id, ancien_statut, nouveau_statut, utilisateur_id)
+VALUES (1, NULL, 'en_cours', NULL);

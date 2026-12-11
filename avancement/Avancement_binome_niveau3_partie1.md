@@ -39,7 +39,7 @@
 | 1 | Mot de passe oublié | Terminé | 2026-12-11 |
 | 2 | Vérification de l'adresse e-mail | Terminé | 2026-12-11 |
 | 3 | Journal des actions sensibles | Terminé | 2026-12-11 |
-| 4 | Historique des changements de statut des commandes | À faire | … |
+| 4 | Historique des changements de statut des prêts | Terminé | 2026-12-11 |
 | 5 | Tests de sécurité de la partie 1 | À faire | … |
 | 6 | Jalon de la partie 1 | À faire | … |
 
@@ -116,16 +116,19 @@ Les visiteurs peuvent consulter les pages publiques, mais un compte non vérifi�
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [ ] | … | … |
-| Enregistrement automatique à chaque changement de statut | [ ] | … | … |
-| Affichage chronologique dans le détail d'une commande | [ ] | … | … |
-| Transitions de statut autorisées définies et contrôlées côté serveur | [ ] | … | … |
+| Table d’historique (groupe de prêt, ancien statut, nouveau statut, utilisateur, date) | [x] | 2026-12-11 | ETU001944 |
+| Enregistrement automatique à chaque changement de statut | [x] | 2026-12-11 | ETU001944 |
+| Affichage chronologique dans le détail d'un prêt | [x] | 2026-12-11 | ETU001944 |
+| Transitions de statut autorisées définies et contrôlées côté serveur | [x] | 2026-12-11 | ETU001944 |
 
 **Transitions autorisées (à compléter) :**
 
 | Statut de départ | Statuts possibles ensuite | Rôle autorisé |
 |---|---|---|
-| … | … | … |
+| null (création) | en_cours | création du prêt, utilisateur connecté |
+| en_cours | termine | gestionnaire ou administrateur, uniquement au dernier retour |
+| en_cours | annule | gestionnaire ou administrateur |
+| termine, annule | aucune | aucun changement ultérieur permis |
 
 ---
 
@@ -163,6 +166,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 |---|---|---|---|---|
 | Étape 1 | Codex | Limiter les demandes de réinitialisation et vérifier le cycle du jeton. | SQLite temporaire et requêtes HTTP : 3 envois maximum, réponses identiques, jeton expiré refusé et jeton utilisé une seule fois. | Limite de 3 demandes/heure par empreinte e-mail, transaction SQLite et exclusion du journal d’e-mail dans Git. |
 | Étape 3 | Codex | Ajouter le journal d’audit paginé et filtrable. | Base temporaire : échecs, rôles et suppressions enregistrés ; filtres action/utilisateur/date, pagination 1/2, admin 200 et utilisateur 403 ; aucun secret dans les événements. | Table `audit_logs`, helper central et écran `/admin/journal`; seules les valeurs d’action et les références de cible sont stockées. |
+| Étape 4 | Codex | Tracer chaque changement de statut d’un prêt et l’afficher sur son détail. | Base temporaire : création `null → en_cours`, retour partiel sans changement, dernier retour `en_cours → termine`, annulation `en_cours → annule`; utilisateur sur annulation refusé 403. | Table `historique_statuts_emprunts`, transition dans la transaction stock/prêt et affichage chronologique.
 | Étape 2 | Codex | Conserver l’ancienne adresse jusqu’à validation de la nouvelle et permettre le renvoi du lien. | Profil HTTP temporaire : ancienne adresse inchangée jusqu’au lien ; ancien jeton invalidé après renvoi ; nouveau jeton accepté une seule fois. | Ajout de `email_en_attente`, index d’unicité, route de confirmation et bouton de renvoi.
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**

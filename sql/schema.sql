@@ -48,6 +48,17 @@ CREATE TABLE emprunts_groupes (
         CHECK (statut IN ('en_cours', 'termine', 'annule'))
 );
 
+CREATE TABLE historique_statuts_emprunts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    groupe_id INTEGER NOT NULL REFERENCES emprunts_groupes(id),
+    ancien_statut TEXT,
+    nouveau_statut TEXT NOT NULL CHECK (nouveau_statut IN ('en_cours', 'termine', 'annule')),
+    utilisateur_id INTEGER REFERENCES utilisateurs(id) ON DELETE SET NULL,
+    cree_le TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX idx_historique_statuts_groupe_date
+    ON historique_statuts_emprunts (groupe_id, cree_le, id);
+
 CREATE TABLE emprunts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     groupe_id INTEGER REFERENCES emprunts_groupes(id),
