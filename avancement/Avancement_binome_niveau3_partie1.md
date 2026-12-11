@@ -36,7 +36,7 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Mot de passe oublié | À faire | … |
+| 1 | Mot de passe oublié | Terminé | 2026-12-11 |
 | 2 | Vérification de l'adresse e-mail | À faire | … |
 | 3 | Journal des actions sensibles | À faire | … |
 | 4 | Historique des changements de statut des commandes | À faire | … |
@@ -49,23 +49,25 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Page de demande de réinitialisation | [ ] | … | … |
-| Jeton aléatoire stocké avec une date d'expiration | [ ] | … | … |
-| Lien de réinitialisation envoyé (envoi réel ou simulé) | [ ] | … | … |
-| Page de saisie du nouveau mot de passe | [ ] | … | … |
-| Jeton à usage unique, invalidé après emploi | [ ] | … | … |
-| Message identique que le compte existe ou non | [ ] | … | … |
-| Limite du nombre de demandes par adresse ou par période | [ ] | … | … |
+| Page de demande de réinitialisation | [x] | 2026-12-11 | les deux |
+| Jeton aléatoire stocké avec une date d'expiration | [x] | 2026-12-11 | les deux |
+| Lien de réinitialisation envoyé (envoi réel ou simulé) | [x] | 2026-12-11 | les deux |
+| Page de saisie du nouveau mot de passe | [x] | 2026-12-11 | les deux |
+| Jeton à usage unique, invalidé après emploi | [x] | 2026-12-11 | les deux |
+| Message identique que le compte existe ou non | [x] | 2026-12-11 | les deux |
+| Limite du nombre de demandes par adresse ou par période | [x] | 2026-12-11 | ETU001944 |
 
 **Choix à justifier :**
 
-- Durée de validité du jeton et raison de ce choix : …
-- Jeton stocké en clair ou haché, avec la raison : …
-- Envoi réel d'e-mail ou envoi simulé (fichier de log, outil de test) : …
+- Durée de validité du jeton et raison de ce choix : 1 heure, pour permettre de consulter le journal e-mail tout en limitant la durée d’exposition d’un lien intercepté.
+- Jeton stocké en clair ou haché, avec la raison : haché en SHA-256 dans SQLite ; le lien brut n’existe que dans le journal local simulant l’e-mail.
+- Envoi réel d'e-mail ou envoi simulé (fichier de log, outil de test) : simulé dans `storage/emails.log`, désormais ignoré par Git.
 
 **Explication en 3 lignes : pourquoi le jeton doit expirer et ne servir qu'une fois :**
 
-…
+Le jeton expire pour réduire le temps pendant lequel un lien divulgué peut être utilisé.
+Une fois le mot de passe changé, le jeton est effacé et sa réutilisation échoue.
+Trois demandes par adresse sur une heure sont autorisées ; les suivantes gardent la même réponse générique.
 
 ---
 
@@ -155,7 +157,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Étape 1 | Codex | Limiter les demandes de réinitialisation et vérifier le cycle du jeton. | SQLite temporaire et requêtes HTTP : 3 envois maximum, réponses identiques, jeton expiré refusé et jeton utilisé une seule fois. | Limite de 3 demandes/heure par empreinte e-mail, transaction SQLite et exclusion du journal d’e-mail dans Git. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

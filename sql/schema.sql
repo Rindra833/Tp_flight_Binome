@@ -74,3 +74,11 @@ CREATE TABLE tentatives (
     email TEXT NOT NULL,
     cree_le INTEGER NOT NULL
 );
+
+CREATE TABLE demandes_reinitialisation (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email_hash TEXT NOT NULL,
+    demande_le INTEGER NOT NULL
+);
+CREATE INDEX idx_demandes_reinitialisation_email_temps
+    ON demandes_reinitialisation (email_hash, demande_le);

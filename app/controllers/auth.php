@@ -74,8 +74,24 @@ Flight::route('GET|POST /oubli', function () {
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $erreurs['email'] = 'Adresse e-mail invalide.';
         } else {
-            $u = q('SELECT * FROM utilisateurs WHERE email = ?', [$email])->fetch();
-            if ($u) envoyer_lien((int) $u['id'], $u['email'], '/reinitialiser');
+            $maintenant = time();
+            $empreinteEmail = hash('sha256', $email);
+            $db = Flight::db();
+            $db->beginTransaction();
+            try {
+                q('DELETE FROM demandes_reinitialisation WHERE demande_le < ?', [$maintenant - 3600]);
+                q('INSERT INTO demandes_reinitialisation (email_hash, demande_le) VALUES (?, ?)', [$empreinteEmail, $maintenant]);
+                $demandes = (int) q('SELECT COUNT(*) FROM demandes_reinitialisation WHERE email_hash = ? AND demande_le >= ?',
+                    [$empreinteEmail, $maintenant - 3600])->fetchColumn();
+                $db->commit();
+            } catch (Throwable $e) {
+                if ($db->inTransaction()) $db->rollBack();
+                throw $e;
+            }
+            if ($demandes <= 3) {
+                $u = q('SELECT * FROM utilisateurs WHERE email = ?', [$email])->fetch();
+                if ($u) envoyer_lien((int) $u['id'], $u['email'], '/reinitialiser');
+            }
             aller('/connexion', 'Si ce compte existe, un lien a été envoyé.');
         }
     }
