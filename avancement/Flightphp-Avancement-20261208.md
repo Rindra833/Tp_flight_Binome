@@ -75,7 +75,7 @@ Dans ce projet, `Product` correspond à `livres` et `Category` à `categories`. 
 | Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
 | Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
 | Liste et détail d'une commande avec le client et les lignes | [ ] | … | … |
-| Un utilisateur ne modifie que ses propres commandes | [ ] | … | … |
+| Un utilisateur ne consulte et ne crée que ses propres emprunts | [x] | 2026-12-11 | ETU001944 |
 | Annulation d'une commande par le gestionnaire | [ ] | … | … |
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
@@ -84,7 +84,7 @@ Dans ce projet, `Product` correspond à `livres` et `Category` à `categories`. 
 
 **Test réalisé pour vérifier la règle des droits (exemple : un utilisateur ouvre la commande d'un autre) et résultat :**
 
-…
+Sur une base SQLite de test en mémoire, le compte propriétaire obtient le prêt et un autre compte n'obtient aucun résultat. La route du détail applique ce filtre et répond en 404 si le prêt n'appartient pas à l'utilisateur.
 
 ---
 
@@ -229,7 +229,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 2 | Codex | Ajouter l’écran de sélection de plusieurs livres pour un emprunt. | `php -l` valide sur le contrôleur et les vues ; test dans le navigateur à faire. | Formulaire avec choix du client pour le gestionnaire et cases à cocher pour les livres. |
 | Étape 2 | Codex | Conserver les informations du livre au moment du prêt. | `php -l` et chargement du schéma SQLite valides ; test fonctionnel à faire. | Ajout des instantanés titre/auteur sur la ligne d’emprunt ; aucun prix monétaire. |
 | Étape 2 | Codex | Adapter les données de démonstration aux prêts groupés. | `schema.sql` et `seed.sql` chargés dans SQLite en mémoire ; le groupe de démonstration contient deux livres. | Un groupe de prêt et deux lignes d’emprunt initialisés ensemble. |
-| Étape 2 | Codex | Afficher la liste des prêts groupés et leur détail avec les livres. | `php -l` valide sur les routes et vues ; vérification des droits dans le navigateur à faire. | Liste regroupée par client, détail protégé par propriétaire et instantanés titre/auteur affichés. |
+| Étape 2 | Codex | Afficher la liste des prêts groupés et leur détail avec les livres. | `php -l` valide ; test SQL en mémoire : le propriétaire voit 1 prêt, un autre compte n'en voit aucun. | Liste regroupée par client, détail protégé par propriétaire et instantanés titre/auteur affichés. |
 | Étape 2 | Codex | Terminer le groupe au dernier retour de livre. | `php -l` valide ; requête testée sur le jeu seed en SQLite en mémoire. | Le groupe reste en cours tant qu'une ligne n'est pas rendue, puis passe à `termine`. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
