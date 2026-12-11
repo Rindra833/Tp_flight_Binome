@@ -36,8 +36,17 @@ CREATE TABLE livres (
     supprime_le TEXT
 );
 
+CREATE TABLE emprunts_groupes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_id INTEGER NOT NULL REFERENCES clients(id),
+    date_emprunt TEXT NOT NULL DEFAULT (date('now')),
+    statut TEXT NOT NULL DEFAULT 'en_cours'
+        CHECK (statut IN ('en_cours', 'termine', 'annule'))
+);
+
 CREATE TABLE emprunts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    groupe_id INTEGER REFERENCES emprunts_groupes(id),
     client_id INTEGER NOT NULL REFERENCES clients(id),
     livre_id INTEGER NOT NULL REFERENCES livres(id),
     date_emprunt TEXT NOT NULL DEFAULT (date('now')),
