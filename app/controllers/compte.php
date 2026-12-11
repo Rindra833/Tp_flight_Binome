@@ -5,7 +5,10 @@ Flight::route('GET /tableau-de-bord', function () {
     $jours = in_array(get('jours'), ['7', '30', '365'], true) ? (int) get('jours') : 30;
     $depuis = date('Y-m-d', strtotime("-$jours days"));
     $un = fn(string $sql, array $p = []) => (int) q($sql, $p)->fetchColumn();
+    $aujourdhui = (string) q("SELECT date('now')")->fetchColumn();
+    $urlAujourdhui = '/emprunts?' . http_build_query(['debut' => $aujourdhui, 'fin' => $aujourdhui]);
     $indicateurs = [
+        'Prêts créés aujourd’hui' => [$un("SELECT COUNT(*) FROM emprunts_groupes WHERE date(date_emprunt) = date('now')"), $urlAujourdhui],
         'Livres empruntés actuellement' => [$un('SELECT COUNT(*) FROM emprunts WHERE date_retour IS NULL'), '/emprunts?etat=en_cours'],
         'Retards' => [$un("SELECT COUNT(*) FROM emprunts WHERE date_retour IS NULL AND date_retour_prevue < date('now')"), '/emprunts?etat=retard'],
         'Pénalités impayées (Ar)' => [$un('SELECT COALESCE(SUM(montant), 0) FROM penalites WHERE payee_le IS NULL'), '/emprunts?etat=impaye'],
