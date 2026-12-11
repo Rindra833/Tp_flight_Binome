@@ -73,7 +73,7 @@ Dans ce projet, `Product` correspond à `livres` et `Category` à `categories`. 
 | Création d'un prêt groupé avec plusieurs livres | [x] | 2026-12-11 | ETU001944 |
 | Titre et auteur copiés dans la ligne du prêt (pas de prix en bibliothèque) | [x] | 2026-12-11 | ETU001944 |
 | Nombre de livres calculé à partir des lignes du prêt (pas de total financier) | [x] | 2026-12-11 | ETU001944 |
-| Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
+| Statuts de prêt (`en_cours`, `termine`, `annule`) et transitions contrôlées | [x] | 2026-12-11 | ETU001944 |
 | Liste et détail d'une commande avec le client et les lignes | [ ] | … | … |
 | Un utilisateur ne consulte et ne crée que ses propres emprunts | [x] | 2026-12-11 | ETU001944 |
 | Annulation d'une commande par le gestionnaire | [ ] | … | … |
