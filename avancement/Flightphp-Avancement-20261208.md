@@ -76,7 +76,7 @@ Dans ce projet, `Product` correspond à `livres` et `Category` à `categories`. 
 | Statuts de prêt (`en_cours`, `termine`, `annule`) et transitions contrôlées | [x] | 2026-12-11 | ETU001944 |
 | Liste et détail d'un prêt avec le client et les livres empruntés | [x] | 2026-12-11 | ETU001944 |
 | Un utilisateur ne consulte et ne crée que ses propres emprunts | [x] | 2026-12-11 | ETU001944 |
-| Annulation d'une commande par le gestionnaire | [ ] | … | … |
+| Annulation d'un prêt par le gestionnaire (livres remis en stock) | [x] | 2026-12-11 | ETU001944 |
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
 
