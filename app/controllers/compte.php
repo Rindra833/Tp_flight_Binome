@@ -24,11 +24,15 @@ Flight::route('GET|POST /profil', function () {
         $email = strtolower(post('email'));
         $nouveau = (string) ($_POST['nouveau'] ?? '');
         $sensible = $email !== $u['email'] || $nouveau !== '';
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs[] = 'Adresse e-mail invalide.';
-        elseif (q('SELECT 1 FROM utilisateurs WHERE email = ? AND id <> ?', [$email, $u['id']])->fetch()) $erreurs[] = 'Cette adresse ne peut pas être utilisée.';
-        if ($sensible && !password_verify($actuel, $u['mot_de_passe'])) $erreurs[] = 'Mot de passe actuel incorrect.';
-        if ($nouveau !== '') $erreurs = array_merge($erreurs, erreurs_mot_de_passe($nouveau));
-        if ($client && (post('nom') === '' || post('prenom') === '')) $erreurs[] = 'Nom et prénom obligatoires.';
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs['email'] = 'Adresse e-mail invalide.';
+        elseif (q('SELECT 1 FROM utilisateurs WHERE email = ? AND id <> ?', [$email, $u['id']])->fetch()) $erreurs['email'] = 'Cette adresse ne peut pas être utilisée.';
+        if ($sensible && !password_verify($actuel, $u['mot_de_passe'])) $erreurs['actuel'] = 'Mot de passe actuel incorrect.';
+        if ($nouveau !== '') foreach (erreurs_mot_de_passe($nouveau) as $message) $erreurs['nouveau'] = $message;
+        if ($client && post('nom') === '') $erreurs['nom'] = 'Le nom est obligatoire.';
+        if ($client && post('prenom') === '') $erreurs['prenom'] = 'Le prénom est obligatoire.';
+        if ($client && post('telephone') !== '' && !preg_match('/^[0-9 +]{8,20}$/', post('telephone'))) {
+            $erreurs['telephone'] = 'Saisissez 8 à 20 chiffres, espaces ou signes +.';
+        }
         if (!$erreurs) {
             q('UPDATE utilisateurs SET langue = ?, notifications = ? WHERE id = ?',
                 [post('langue') === 'en' ? 'en' : 'fr', isset($_POST['notifications']) ? 1 : 0, $u['id']]);

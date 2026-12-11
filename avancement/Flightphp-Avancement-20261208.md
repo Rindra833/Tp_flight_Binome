@@ -240,6 +240,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 3 | Codex | Ajouter un filtre de dates aux prêts et conserver l’état sélectionné. | `php -l` valide ; requête de plage testée sur SQLite en mémoire. | Dates validées côté serveur, période appliquée à la liste et état gardé dans l’URL. |
 | Étape 4 | Codex | Afficher les erreurs client près du champ concerné. | Erreurs nom/téléphone vérifiées avec une soumission invalide simulée ; saisie du prénom conservée. | Messages associés aux champs et téléphone avec le même format HTML/serveur. |
 | Étape 4 | Codex | Afficher les erreurs du formulaire livre près du champ concerné. | Soumission invalide simulée : stock/catégorie signalés et titre réaffiché ; PHP lint valide. | Contrôles côté serveur associés aux champs et saisie non sensible conservée. |
+| Étape 4 | Codex | Afficher les erreurs du profil près des champs et valider le téléphone côté serveur. | Soumission invalide simulée : erreurs email/mot de passe/nom/téléphone associées ; nom et langue conservés. | Règles du profil alignées avec le formulaire ; aucun mot de passe conservé. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
