@@ -43,9 +43,9 @@
 | 5 | Suppression logique et suppression définitive | Terminé | 2026-12-08 |
 | 6 | Tableau de bord | Terminé | 2026-12-11 |
 | 7 | Profil et paramètres | Terminé | 2026-12-11 |
-| 8 | Navigation et retours à l'utilisateur | En cours | … |
-| 9 | Design finalisé | En cours | … |
-| 10 | Jalon final et démonstration | En cours | … |
+| 8 | Navigation et retours à l'utilisateur | En cours | — |
+| 9 | Design finalisé | En cours | — |
+| 10 | Jalon final et démonstration | En cours | — |
 
 ---
 
@@ -231,7 +231,7 @@ ORDER BY periode;
 
 **Résultat des essais :** Scénarios HTTP réalisés sur une copie et une base temporaires. Le compte de test s’est inscrit, a vérifié son adresse et s’est connecté ; le formulaire client a signalé les champs invalides avant la création ; un prêt de deux livres a été créé, filtré, trié et ouvert. Le compte d’un autre utilisateur a reçu une 404. La suppression du client lié à un prêt actif a été refusée comme prévu. Le tableau affiche 2 prêts en cours, comme la liste ; un changement de mot de passe a refusé l’ancien et accepté le nouveau.
 
-**Adresse du dernier commit :** `f8fccd1` (le dépôt sera propre après le commit de ce compte rendu).
+**Dernier commit fonctionnel contrôlé :** `a169171` ; le compte rendu est commité séparément.
 
 ---
 
@@ -282,7 +282,7 @@ Un test provisoire a pris `lastInsertId()` pour l’identifiant du groupe de pr�
 
 **Une notion comprise grâce à l'IA et expliquée ici avec les mots du binôme :**
 
-…
+Proposition à reformuler et valider par les deux membres : Flight associe l’adresse et la méthode HTTP à une route ; le contrôleur vérifie les droits et les données ; PDO transmet les valeurs aux requêtes SQL préparées ; la vue présente le résultat.
 
 ---
 
@@ -292,7 +292,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 2026-12-11 | Non chronométrée | Prérequis, retours visuels, maquettes, note de recherche et scénario HTTP temporaire vérifiés ; changements commités et poussés sous les deux comptes. | Retour navigateur, essai mobile, test extérieur et relecture du binôme. | Essais humains non disponibles pendant cette session. |
 
 ---
 
@@ -300,17 +300,17 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 (ETU 1) | … |
-| Membre 2 (ETU 2) | … |
+| Membre 1 (ETU004200, Rindra833) | Catalogue et suppression logique, indicateurs du tableau de bord, profil, configuration de démarrage, charte et maquettes. |
+| Membre 2 (ETU001944, hasner-john) | Emprunts groupés, recherche et filtres, formulaires, graphique du tableau de bord, listes vides, styles mobiles et note de recherche. |
 
 ---
 
 ## Bilan du binôme
 
-**Points réussis :** …
+**Points réussis :** Les parcours catalogue et emprunt groupé sont documentés et vérifiés ; les prêts de plusieurs livres gardent les instantanés titre/auteur, le stock est mis à jour en transaction et les accès d’un autre utilisateur sont refusés.
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** Adapter un modèle de commande à une bibliothèque sans prix, rendre l’historique des prêts cohérent et tester sans modifier la base suivie. Le test du retour navigateur, du téléphone et par une personne extérieure reste à faire.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** À reformuler par les deux membres après relecture de la proposition dans la section « Une notion comprise grâce à l’IA ».
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** À déterminer par le binôme après les essais sur navigateur et la relecture des notions.
