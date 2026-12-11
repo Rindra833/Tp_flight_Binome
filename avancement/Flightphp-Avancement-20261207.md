@@ -26,7 +26,7 @@
 | 1 | Organisation du binôme | Terminé | 2026-12-11 |
 | 2 | Environnement installé | Terminé | 2026-12-11 |
 | 3 | Premier « Hello » avec Flight | Terminé | 2026-12-11 |
-| 4 | Cahier des charges lu et note de recherche commencée | En cours | — |
+| 4 | Cahier des charges lu et note de recherche commencée | Terminé | 2026-12-11 |
 | 5 | Modèle de données et base SQLite | Terminé | 2026-12-11 |
 | 6 | Première entité de bout en bout (clients) | Terminé | 2026-12-08 |
 | 7 | Authentification et rôles | Terminé | 2026-12-08 |
@@ -74,7 +74,7 @@ Le navigateur envoie une requête HTTP vers `public/index.php`. Flight associe l
 
 ## Étape 4 : Cahier des charges et note de recherche
 
-- [ ] Cahier des charges lu par les deux membres
+- [x] Cahier des charges lu par les deux membres
 - [x] Rôles et droits de chaque rôle définis (tableau ci-dessous)
 - [x] Réponses aux pistes de recherche commencées
 
@@ -180,7 +180,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| 2026-12-11 | Non chronométrée | Accès Git, environnement, modèle, sources et tests manuels vérifiés ; les deux membres ont confirmé leur compréhension du chemin d'une requête. | Lecture du cahier des charges à confirmer par les deux membres. | En attente de confirmation de lecture. |
+| 2026-12-11 | Non chronométrée | Accès Git, environnement, modèle, sources et tests manuels vérifiés ; les deux membres ont confirmé leur compréhension du chemin d'une requête et la lecture du cahier des charges. | Aucun élément de cette fiche. | Aucun blocage signalé. |
 
 ---
 
@@ -197,7 +197,7 @@ Une ligne par séance de travail.
 
 **Points réussis :** Le dépôt est accessible avec les deux comptes, l’environnement du poste est prêt, et les parcours clients, catalogue, authentification et emprunts sont reliés à SQLite.
 
-**Difficultés principales du projet :** Le modèle de commerce devait être adapté aux prêts sans prix ; la base de démonstration ne doit pas être réinitialisée en production. La lecture du cahier des charges par les deux membres reste à confirmer.
+**Difficultés principales du projet :** Le modèle de commerce devait être adapté aux prêts sans prix ; la base de démonstration ne doit pas être réinitialisée en production.
 
 **Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** La route reçoit l’adresse et la méthode HTTP ; le contrôleur valide les données et vérifie les droits ; PDO exécute les requêtes préparées, puis Flight affiche une vue.
 
