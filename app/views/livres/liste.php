@@ -12,7 +12,9 @@
 <?php foreach ($categories as $c): ?><option value="<?= (int) $c['id'] ?>" <?= get('categorie') == $c['id'] ? 'selected' : '' ?>><?= e($c['nom']) ?></option><?php endforeach ?></select>
 <input type="checkbox" name="disponible" value="1" <?= get('disponible') ? 'checked' : '' ?>> Disponibles
 <button>Filtrer</button></form>
-<?php if (!$r['lignes']): ?><p>Aucun livre à afficher.</p><?php else: ?>
+<?php if (!$r['lignes']): ?><p>Aucun livre ne correspond. Modifiez la recherche ou le filtre de catégorie.
+<?php if (est_gestion() && !$corbeille): ?> <a href="/livres/nouveau">Ajoutez un livre</a>.<?php endif ?>
+<?php if ($corbeille): ?> <a href="/livres">Retournez au catalogue</a>.<?php endif ?></p><?php else: ?>
 <table><tr><?= entete_tri('titre', 'Titre') . entete_tri('auteur', 'Auteur') . entete_tri('categorie', 'Catégorie') . entete_tri('stock', 'Stock') ?><th>Actions</th></tr>
 <?php foreach ($r['lignes'] as $l): ?>
 <tr><td><?= e($l['titre']) ?></td><td><?= e($l['auteur']) ?></td><td><?= e($l['categorie']) ?></td><td><?= (int) $l['stock'] ?></td>

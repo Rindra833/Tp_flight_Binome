@@ -8,7 +8,7 @@
 <button>Filtrer par date</button>
 </form>
 <?php foreach ($erreurs as $erreur): ?><p class="message erreur">Erreur : <?= e($erreur) ?></p><?php endforeach ?>
-<?php if (!$r['lignes']): ?><p>Aucun emprunt à afficher.</p><?php else: ?>
+<?php if (!$r['lignes']): ?><p>Aucun prêt ne correspond. Modifiez les filtres ou <a href="/emprunts/nouveau">créez un prêt</a>.</p><?php else: ?>
 <table>
 <tr><?php if (est_gestion()): ?><?= entete_tri('client', 'Client') ?><?php endif ?><?= entete_tri('date', 'Date') . entete_tri('livres', 'Livres') . entete_tri('statut', 'Statut') ?><th>Action</th></tr>
 <?php foreach ($r['lignes'] as $g): ?>
