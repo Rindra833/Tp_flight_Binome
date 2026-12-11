@@ -15,6 +15,7 @@ form[method=post]:has(label) { max-width: 440px; padding: 20px; background: var(
 label { display: block; margin: 0 0 12px; font-weight: 600; font-size: .92rem; }
 input, select { padding: 8px 10px; font: inherit; border: 1px solid var(--bord); border-radius: 6px; background: var(--papier); }
 label input:not([type=checkbox]), label select { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
+label + input, label + select { display: block; width: 100%; margin: 4px 0 8px; }
 button { padding: 8px 16px; font: inherit; color: var(--papier); background: var(--brun); border: 0; border-radius: 6px; cursor: pointer; }
 button:hover { filter: brightness(1.2); }
 button:disabled { opacity: .6; cursor: wait; }

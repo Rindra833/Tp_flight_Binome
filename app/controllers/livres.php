@@ -31,9 +31,10 @@ function formulaire_livre(?array $livre): void
     $categories = q('SELECT * FROM categories ORDER BY nom')->fetchAll();
     if (Flight::request()->method === 'POST') {
         $stock = filter_var(post('stock'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 1000]]);
-        if (post('titre') === '' || post('auteur') === '') $erreurs[] = 'Titre et auteur obligatoires.';
-        if ($stock === false) $erreurs[] = 'Le stock doit être un entier entre 0 et 1000.';
-        if (!in_array((int) post('categorie_id'), array_map('intval', array_column($categories, 'id')), true)) $erreurs[] = 'Choisissez une catégorie.';
+        if (post('titre') === '') $erreurs['titre'] = 'Le titre est obligatoire.';
+        if (post('auteur') === '') $erreurs['auteur'] = 'L’auteur est obligatoire.';
+        if ($stock === false) $erreurs['stock'] = 'Le stock doit être un entier entre 0 et 1000.';
+        if (!in_array((int) post('categorie_id'), array_map('intval', array_column($categories, 'id')), true)) $erreurs['categorie_id'] = 'Choisissez une catégorie valide.';
         if (!$erreurs) {
             $v = [post('titre'), post('auteur'), (int) post('categorie_id'), $stock];
             if ($livre) {
