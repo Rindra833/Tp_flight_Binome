@@ -75,19 +75,37 @@ Flight::route('GET /emprunts/nouveau', function () {
 Flight::route('GET /emprunts', function () {
     $u = exiger();
     calculer_penalites();
-    $from = 'FROM emprunts e JOIN livres l ON l.id = e.livre_id JOIN clients c ON c.id = e.client_id
-             LEFT JOIN penalites p ON p.emprunt_id = e.id WHERE 1 = 1';
+    $from = 'FROM emprunts_groupes g JOIN clients c ON c.id = g.client_id WHERE 1 = 1';
     $p = [];
     if (!est_gestion()) { $from .= ' AND c.utilisateur_id = ?'; $p[] = $u['id']; }
     $filtres = [
-        'en_cours' => ' AND e.date_retour IS NULL',
-        'retard' => " AND e.date_retour IS NULL AND e.date_retour_prevue < date('now')",
-        'impaye' => ' AND p.id IS NOT NULL AND p.payee_le IS NULL',
+        'en_cours' => " AND g.statut = 'en_cours'",
+        'retard' => " AND EXISTS (SELECT 1 FROM emprunts e WHERE e.groupe_id = g.id AND e.date_retour IS NULL AND e.date_retour_prevue < date('now'))",
+        'impaye' => ' AND EXISTS (SELECT 1 FROM emprunts e JOIN penalites p ON p.emprunt_id = e.id WHERE e.groupe_id = g.id AND p.payee_le IS NULL)',
     ];
     $from .= $filtres[get('etat')] ?? '';
-    $r = paginer('SELECT e.*, l.titre, c.nom, c.prenom, p.montant, p.payee_le, p.id AS penalite_id', $from, $p,
-        ['date' => 'e.date_retour_prevue', 'titre' => 'l.titre', 'client' => 'c.nom'], 'date');
+    $select = "SELECT g.id, g.date_emprunt, g.statut, c.nom, c.prenom,
+        (SELECT COUNT(*) FROM emprunts e WHERE e.groupe_id = g.id) AS nb_livres";
+    $r = paginer($select, $from, $p,
+        ['date' => 'g.date_emprunt', 'client' => 'c.nom', 'statut' => 'g.statut', 'livres' => 'nb_livres'], 'date');
     vue('emprunts', 'Emprunts', compact('r'));
+});
+
+Flight::route('GET /emprunts/@id:[0-9]+', function ($id) {
+    $u = exiger();
+    calculer_penalites();
+    $from = 'FROM emprunts_groupes g JOIN clients c ON c.id = g.client_id WHERE g.id = ?';
+    $params = [(int) $id];
+    if (!est_gestion()) { $from .= ' AND c.utilisateur_id = ?'; $params[] = $u['id']; }
+    $groupe = q("SELECT g.*, c.nom, c.prenom,
+        CASE WHEN g.statut = 'annule' THEN 'annule'
+             WHEN EXISTS (SELECT 1 FROM emprunts e WHERE e.groupe_id = g.id AND e.date_retour IS NULL) THEN 'en_cours'
+             ELSE 'termine' END AS etat $from", $params)->fetch() ?: introuvable();
+    $lignes = q('SELECT e.*, COALESCE(e.titre_livre, l.titre) AS titre,
+        COALESCE(e.auteur_livre, l.auteur) AS auteur, p.montant, p.payee_le, p.id AS penalite_id
+        FROM emprunts e JOIN livres l ON l.id = e.livre_id
+        LEFT JOIN penalites p ON p.emprunt_id = e.id WHERE e.groupe_id = ? ORDER BY e.id', [(int) $id])->fetchAll();
+    vue('emprunts/detail', 'Détail du prêt', compact('groupe', 'lignes'), ['Emprunts' => '/emprunts']);
 });
 
 Flight::route('POST /emprunts/@id:[0-9]+/retour', function ($id) {

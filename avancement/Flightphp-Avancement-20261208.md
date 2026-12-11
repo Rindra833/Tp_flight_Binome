@@ -229,6 +229,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape 2 | Codex | Ajouter l’écran de sélection de plusieurs livres pour un emprunt. | `php -l` valide sur le contrôleur et les vues ; test dans le navigateur à faire. | Formulaire avec choix du client pour le gestionnaire et cases à cocher pour les livres. |
 | Étape 2 | Codex | Conserver les informations du livre au moment du prêt. | `php -l` et chargement du schéma SQLite valides ; test fonctionnel à faire. | Ajout des instantanés titre/auteur sur la ligne d’emprunt ; aucun prix monétaire. |
 | Étape 2 | Codex | Adapter les données de démonstration aux prêts groupés. | `schema.sql` et `seed.sql` chargés dans SQLite en mémoire ; le groupe de démonstration contient deux livres. | Un groupe de prêt et deux lignes d’emprunt initialisés ensemble. |
+| Étape 2 | Codex | Afficher la liste des prêts groupés et leur détail avec les livres. | `php -l` valide sur les routes et vues ; vérification des droits dans le navigateur à faire. | Liste regroupée par client, détail protégé par propriétaire et instantanés titre/auteur affichés. |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
