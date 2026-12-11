@@ -121,7 +121,7 @@ Les visiteurs peuvent consulter les pages publiques, mais un compte non vérifi�
 | Affichage chronologique dans le détail d'un prêt | [x] | 2026-12-11 | ETU001944 |
 | Transitions de statut autorisées définies et contrôlées côté serveur | [x] | 2026-12-11 | ETU001944 |
 
-**Transitions autorisées (à compléter) :**
+**Transitions autorisées retenues :**
 
 | Statut de départ | Statuts possibles ensuite | Rôle autorisé |
 |---|---|---|
