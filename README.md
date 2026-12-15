@@ -18,6 +18,7 @@ Les e-mails (vérification, mot de passe oublié) sont écrits dans storage/emai
 - Préférences de langue (français/anglais pour les libellés principaux) et d’alertes de retard.
 - Journal d’audit consultable par un administrateur.
 - Sur les créations de clients, livres et prêts, le formulaire peut être renvoyé après une perte de connexion sans créer de doublon.
+- API de lecture du catalogue en versions v1 et v2 ; voir [`docs/API.md`](docs/API.md).
 
 ## Vérifications et limites restantes
 

@@ -14,13 +14,13 @@
 | Partie | Intitulé | Statut | Temps passé (min) | Commit (hash court) |
 |--------|----------|--------|-------------------|---------------------|
 | 0 | Préparation | À faire | | |
-| 1 | Isoler le modèle | À faire | | |
-| 2 | Première route API v1 | À faire | | |
-| 3 | Codes HTTP et erreurs JSON | À faire | | |
+| 1 | Isoler le modèle | En cours | | |
+| 2 | Première route API v1 | En cours | | |
+| 3 | Codes HTTP et erreurs JSON | En cours | | |
 | 4 | POST, PUT, DELETE | À faire | | |
 | 5 | Validation et format d'erreur v1 | À faire | | |
 | 6 | Pourquoi versionner (exercice) | À faire | | |
-| 7 | Version 2 | À faire | | |
+| 7 | Version 2 | En cours | | |
 | 8 | Dépréciation de la v1 | À faire | | |
 | 9 | Documentation | À faire | | |
 | 10 | Facultatif | À faire | | |
@@ -131,7 +131,7 @@ L'IA est autorisée. Notez chaque usage significatif.
 
 | Partie | Outil utilisé | Demande formulée (résumé) | Réponse utilisée telle quelle, adaptée ou rejetée ? | Vérification faite (test, lecture, curl) |
 |--------|---------------|---------------------------|------------------------------------------------------|-------------------------------------------|
-| | | | | |
+| 1–3, 7 | Codex | Adapter le TP REST à l'application de bibliothèque et démarrer l'API versionnée du catalogue | Adaptée au schéma `livres`/`categories` | Relecture du code et vérification de syntaxe PHP ; aucun appel HTTP réalisé |
 | | | | | |
 | | | | | |
 

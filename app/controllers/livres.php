@@ -26,7 +26,7 @@ Flight::route('GET /classement', function () {
 
 function livre_ou_404($id): array
 {
-    return q('SELECT l.*, c.nom AS categorie FROM livres l JOIN categories c ON c.id = l.categorie_id WHERE l.id = ?', [$id])->fetch() ?: introuvable();
+    return LivreModel::trouver((int) $id, true) ?: introuvable();
 }
 
 function formulaire_livre(?array $livre): void
