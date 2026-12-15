@@ -1,0 +1,184 @@
+# Suivi — TP Webservices REST avec versions
+
+**Binôme** : ETU004200 & ETU001944
+**Classe / promotion** : 18 B
+**Dépôt Git** : [………………………………………………](https://github.com/Rindra833/Tp_flight_Binome.git)
+
+> Remplissez ce fichier au fil du TP, après chaque partie. Il sera récupéré en fin de séance.
+> Statuts possibles : `À faire` · `En cours` · `Fait` · `Bloqué`
+
+---
+
+## 1. Avancement
+
+| Partie | Intitulé | Statut | Temps passé (min) | Commit (hash court) |
+|--------|----------|--------|-------------------|---------------------|
+| 0 | Préparation | À faire | | |
+| 1 | Isoler le modèle | En cours | | |
+| 2 | Première route API v1 | Fait | | |
+| 3 | Codes HTTP et erreurs JSON | Fait | | |
+| 4 | POST, PUT, DELETE | Fait | | |
+| 5 | Validation et format d'erreur v1 | Fait | | |
+| 6 | Pourquoi versionner (exercice) | Fait | | |
+| 7 | Version 2 | En cours | | |
+| 8 | Dépréciation de la v1 | Fait | | |
+| 9 | Documentation | En cours | | |
+| 10 | Facultatif | À faire | | |
+
+---
+
+## 2. Preuves de fonctionnement
+
+Collez, pour chaque partie terminée, la commande `curl` utilisée et les premières lignes de la réponse (code de statut compris).
+
+### Partie 2 — `GET /api/v1/commandes`
+
+```
+curl -i http://127.0.0.1:8001/api/v1/livres
+HTTP/1.1 200 OK
+Content-Type: application/json
+Deprecation: true
+Corps : liste JSON de 3 livres
+```
+
+### Partie 3 — 404 JSON
+
+```
+curl -i http://127.0.0.1:8001/api/v1/livres/999999
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+{"erreur":"Livre introuvable"}
+```
+
+### Partie 4 — POST / PUT / DELETE
+
+```
+Base de test temporaire, avec session gestionnaire et jeton CSRF :
+POST v1 : 201 ; PUT v1 : 200 ; DELETE v1 : 204 (0 octet)
+POST v2 : 201 ; PUT v2 : 200 ; DELETE v2 : 204 (0 octet)
+Validation v1 et v2 : 400. Les livres créés ont été placés dans la corbeille de la copie de test.
+```
+
+### Partie 5 — Validation (400)
+
+```
+POST v1 avec titre vide et stock -2 : 400
+{"erreur":"titre : Le titre est obligatoire. stock : Le stock doit être un entier entre 0 et 1000."}
+POST v2 avec les mêmes données : 400, champs `titre` et `stock` détaillés dans `erreur.champs`.
+```
+
+### Partie 7 — Liste v2 avec pagination et filtre
+
+```
+curl -i 'http://127.0.0.1:8001/api/v2/livres?page=1&limite=2&categorie=1'
+HTTP/1.1 200 OK
+{"data":[{"id":1,"titre":"Les Misérables","auteur":"Victor Hugo","categorie":{"id":1,"nom":"Roman"},"stock":2}],"meta":{"page":1,"limite":2,"total":1}}
+```
+
+`GET /api/v2/livres/1` renvoie également `200` avec la catégorie imbriquée. Une pagination `page=0` renvoie `400` JSON. Les écritures avec un compte gestionnaire restent à vérifier.
+
+### Partie 8 — En-têtes de dépréciation sur la v1
+
+```
+curl -i http://127.0.0.1:8001/api/v1/livres
+Deprecation: true
+Sunset: Wed, 30 Jun 2027 23:59:59 GMT
+Link: </api/v2/livres>; rel="successor-version"
+```
+
+---
+
+## 3. Exercice de la partie 6 : classement des changements
+
+| # | Changement | Compatible ou cassant | Justification (1 phrase) |
+|---|------------|-----------------------|--------------------------|
+| 1 | Ajouter le champ `email` | Compatible | Un client qui ignore les champs inconnus continue à lire les champs qu'il utilise. |
+| 2 | Renommer `date_cmd` en `date_commande` | Cassant | Les clients qui lisent `date_cmd` ne trouvent plus cette propriété. |
+| 3 | Passer `montant` à un objet `{valeur, devise}` | Cassant | Le type et la structure du champ changent. |
+| 4 | Ajouter le paramètre facultatif `?statut=` | Compatible | Les appels existants sans ce paramètre gardent le même résultat. |
+| 5 | Entourer la liste d'un objet `{ "data": [...] }` | Cassant | Le corps racine n'est plus une liste et oblige les clients à changer leur décodage. |
+| 6 | Renvoyer 404 au lieu d'une liste vide | Cassant | Les clients qui attendent une liste et un statut 200 échouent sur une réponse 404. |
+
+---
+
+## 4. Questions de réflexion
+
+**Partie 2 — Que renvoie l'API quand la table est vide ? Est-ce du JSON valide ?**
+
+L'API renvoie `[]`, qui est un tableau JSON valide même lorsqu'aucun livre n'est enregistré.
+
+**Partie 7 — Pourquoi n'est-il pas nécessaire de dupliquer le SQL entre la v1 et la v2 ?**
+
+Les deux contrôleurs appellent `LivreModel` pour obtenir les mêmes lignes ; seuls les présentateurs transforment les données en formats v1 et v2. Le SQL reste donc dans le modèle commun.
+
+**Partie 7 — Où modifier le code si une nouvelle règle de validation apparaît ? Combien de fichiers sont concernés ?**
+
+La règle se modifie dans `LivreModel::valider`, qui est appelé par le formulaire web et les contrôleurs v1 et v2.
+
+**Partie 7 — Quel changement du cahier aurait pu être ajouté à la v1 sans la casser ? Pourquoi ne l'a-t-on pas fait ?**
+
+L'ajout d'un paramètre facultatif de filtre pouvait rester compatible avec la v1, car les appels sans ce paramètre gardent le même résultat. Le TP le place en v2 pour pratiquer le versionnement demandé et garder les évolutions prévues ensemble.
+
+---
+
+## 5. Test de non-régression de la v1
+
+| Appel testé | Réponse identique avant/après la v2 ? (oui/non) | Si non, correction apportée |
+|-------------|-----------------------------------------------|-----------------------------|
+| Liste | | |
+| Un élément | | |
+| Élément inexistant (404) | | |
+| Création | | |
+| Validation (400) | | |
+| Suppression | | |
+
+---
+
+## 6. Difficultés rencontrées
+
+| Partie | Difficulté | Solution trouvée (ou question restée ouverte) |
+|--------|------------|-----------------------------------------------|
+| 3, 7 | FlightPHP transmet les paramètres de route comme chaînes, ce qui provoquait une erreur avec une signature `int` stricte | Retirer le type imposé au paramètre de route et le convertir explicitement dans le contrôleur |
+| 4–5 | Les écritures nécessitent un compte gestionnaire et un jeton CSRF | Initialiser le schéma sur une copie temporaire a permis de tester CRUD et validation sans modifier la base du projet |
+| | | |
+
+---
+
+## 7. Usage de l'IA
+
+L'IA est autorisée. Notez chaque usage significatif.
+
+| Partie | Outil utilisé | Demande formulée (résumé) | Réponse utilisée telle quelle, adaptée ou rejetée ? | Vérification faite (test, lecture, curl) |
+|--------|---------------|---------------------------|------------------------------------------------------|-------------------------------------------|
+| 1–9 | Codex | Adapter le TP REST à l'application de bibliothèque et ajouter l'API versionnée du catalogue | Adaptée au schéma `livres`/`categories`, à la corbeille, aux rôles et à la protection CSRF existants | Vérification de syntaxe, appels HTTP et `bash -n` des scripts ; exécution des scripts non faite |
+| | | | | |
+| | | | | |
+
+Question : citez une proposition de l'IA que vous avez dû corriger, et expliquez l'erreur.
+
+Le premier contrôleur typait directement l'identifiant de route en `int`. FlightPHP le transmet comme chaîne ; les appels HTTP ont révélé une erreur, corrigée par une conversion explicite dans le contrôleur.
+
+---
+
+## 8. Répartition du travail dans le binôme
+
+| Membre | Parties principalement réalisées | Parties relues ou testées pour l'autre |
+|--------|----------------------------------|----------------------------------------|
+| | | |
+| | | |
+
+---
+
+## 9. Bilan
+
+**Trois notions retenues :**
+
+1. …
+2. …
+3. …
+
+**Une chose à améliorer dans votre API si vous aviez deux heures de plus :**
+
+…
+
+

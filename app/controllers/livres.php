@@ -2,15 +2,18 @@
 Flight::route('GET /livres', function () {
     $corbeille = get('corbeille') === '1';
     if ($corbeille) exiger_gestion();
-    $from = 'FROM livres l JOIN categories c ON c.id = l.categorie_id WHERE l.supprime_le IS '
-        . ($corbeille ? 'NOT NULL' : 'NULL') . " AND (l.titre || ' ' || l.auteur) LIKE ?";
-    $p = ['%' . get('recherche') . '%'];
-    if (get('categorie') !== '') { $from .= ' AND c.id = ?'; $p[] = (int) get('categorie'); }
-    if (get('disponible') === '1') $from .= ' AND l.stock > 0';
-    if (get('stock_bas') === '1') { $from .= ' AND l.stock <= ?'; $p[] = SEUIL_STOCK_BAS; }
-    $r = paginer('SELECT l.*, c.nom AS categorie', $from, $p,
-        ['titre' => 'l.titre', 'auteur' => 'l.auteur', 'categorie' => 'c.nom', 'stock' => 'l.stock'], 'titre');
-    $categories = q('SELECT * FROM categories ORDER BY nom')->fetchAll();
+    $recherche = get('recherche');
+    $categorie = get('categorie') === '' ? null : (int) get('categorie');
+    $disponible = get('disponible') === '1';
+    $stockBas = get('stock_bas') === '1';
+    $tri = in_array(get('tri'), ['titre', 'auteur', 'categorie', 'stock'], true) ? get('tri') : 'titre';
+    $sens = get('sens') === 'desc' ? 'desc' : 'asc';
+    $total = LivreModel::compterCatalogue($corbeille, $recherche, $categorie, $disponible, $stockBas);
+    $pages = max(1, (int) ceil($total / PAR_PAGE));
+    $page = min($pages, max(1, (int) get('page')));
+    $lignes = LivreModel::rechercherCatalogue($corbeille, $recherche, $categorie, $disponible, $stockBas, $tri, $sens, PAR_PAGE, ($page - 1) * PAR_PAGE);
+    $r = compact('lignes', 'total', 'pages', 'page');
+    $categories = LivreModel::categories();
     $erreurCategorie = $_SESSION['erreur_categorie'] ?? null;
     $ancienneCategorie = $_SESSION['ancienne_categorie'] ?? '';
     unset($_SESSION['erreur_categorie'], $_SESSION['ancienne_categorie']);
@@ -26,30 +29,28 @@ Flight::route('GET /classement', function () {
 
 function livre_ou_404($id): array
 {
-    return q('SELECT l.*, c.nom AS categorie FROM livres l JOIN categories c ON c.id = l.categorie_id WHERE l.id = ?', [$id])->fetch() ?: introuvable();
+    return LivreModel::trouver((int) $id, true) ?: introuvable();
 }
 
 function formulaire_livre(?array $livre): void
 {
     $erreurs = [];
     $requeteId = post('requete_id') ?: bin2hex(random_bytes(16));
-    $categories = q('SELECT * FROM categories ORDER BY nom')->fetchAll();
+    $categories = LivreModel::categories();
     if (Flight::request()->method === 'POST') {
-        $stock = filter_var(post('stock'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 1000]]);
-        if (post('titre') === '') $erreurs['titre'] = 'Le titre est obligatoire.';
-        if (post('auteur') === '') $erreurs['auteur'] = 'L’auteur est obligatoire.';
-        if ($stock === false) $erreurs['stock'] = 'Le stock doit être un entier entre 0 et 1000.';
-        if (!in_array((int) post('categorie_id'), array_map('intval', array_column($categories, 'id')), true)) $erreurs['categorie_id'] = 'Choisissez une catégorie valide.';
+        $donnees = [
+            'titre' => post('titre'), 'auteur' => post('auteur'),
+            'categorie_id' => post('categorie_id'), 'stock' => post('stock'),
+        ];
+        $erreurs = LivreModel::valider($donnees);
         if (!$erreurs) {
-            $v = [post('titre'), post('auteur'), (int) post('categorie_id'), $stock];
             if ($livre) {
-                q('UPDATE livres SET titre = ?, auteur = ?, categorie_id = ?, stock = ? WHERE id = ?', [...$v, $livre['id']]);
+                LivreModel::modifier((int) $livre['id'], $donnees);
                 aller('/livres/' . $livre['id'], 'Livre modifié.');
             }
-            $creation = q('INSERT INTO livres (requete_id, titre, auteur, categorie_id, stock) VALUES (?, ?, ?, ?, ?)
-                           ON CONFLICT(requete_id) DO NOTHING', [$requeteId, ...$v]);
-            $id = (int) q('SELECT id FROM livres WHERE requete_id = ?', [$requeteId])->fetchColumn();
-            aller('/livres/' . $id, $creation->rowCount() ? 'Livre ajouté.' : 'Livre déjà enregistré.');
+            $cree = false;
+            $id = LivreModel::creer($donnees, $requeteId, $cree);
+            aller('/livres/' . $id, $cree ? 'Livre ajouté.' : 'Livre déjà enregistré.');
         }
     }
     vue('livres/formulaire', $livre ? 'Modifier le livre' : 'Nouveau livre', compact('livre', 'categories', 'erreurs', 'requeteId'), ['Livres' => '/livres']);
