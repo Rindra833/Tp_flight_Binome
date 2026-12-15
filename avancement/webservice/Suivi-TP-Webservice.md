@@ -19,8 +19,8 @@
 | 3 | Codes HTTP et erreurs JSON | Fait | — | 7c07a4f |
 | 4 | POST, PUT, DELETE | Fait | — | 39d018f |
 | 5 | Validation et format d'erreur v1 | Fait | — | e9a32ce |
-| 6 | Pourquoi versionner (exercice) | Fait | — | |
-| 7 | Version 2 | En cours | | |
+| 6 | Pourquoi versionner (exercice) | Fait | — | 5e4a5ea |
+| 7 | Version 2 | Fait | — | |
 | 8 | Dépréciation de la v1 | Fait | | |
 | 9 | Documentation | En cours | | |
 | 10 | Facultatif | À faire | | |
@@ -71,12 +71,12 @@ Sur la copie temporaire (`127.0.0.1:18772`), POST v1 avec titre vide et stock -1
 ### Partie 7 — Liste v2 avec pagination et filtre
 
 ```
-curl -i 'http://127.0.0.1:8001/api/v2/livres?page=1&limite=2&categorie=1'
+curl -i 'http://127.0.0.1:18772/api/v2/livres?page=1&limite=2&categorie=1'
 HTTP/1.1 200 OK
-{"data":[{"id":1,"titre":"Les Misérables","auteur":"Victor Hugo","categorie":{"id":1,"nom":"Roman"},"stock":2}],"meta":{"page":1,"limite":2,"total":1}}
+{"data":[{"id":1,"titre":"Les Misérables","auteur":"Victor Hugo","categorie":{"id":1,"nom":"Roman"},"stock":1}],"meta":{"page":1,"limite":2,"total":1}}
 ```
 
-`GET /api/v2/livres/1` renvoie également `200` avec la catégorie imbriquée. Une pagination `page=0` renvoie `400` JSON. Les écritures avec un compte gestionnaire restent à vérifier.
+`GET /api/v2/livres/1` renvoie `200` avec la catégorie imbriquée ; `page=0` renvoie `400` JSON. Avec une session gestionnaire, POST invalide renvoie 400, POST valide 201, PUT 200 et DELETE 204. En comparant six réponses v1 avant et après les appels de lecture v2 (liste, détail, 404, validation, création et suppression), les codes et les corps sont restés identiques octet par octet. Les corps de référence sont dans `/tmp/tp-v1-regression`.
 
 ### Partie 8 — En-têtes de dépréciation sur la v1
 
@@ -126,12 +126,12 @@ L'ajout d'un paramètre facultatif de filtre pouvait rester compatible avec la v
 
 | Appel testé | Réponse identique avant/après la v2 ? (oui/non) | Si non, correction apportée |
 |-------------|-----------------------------------------------|-----------------------------|
-| Liste | | |
-| Un élément | | |
-| Élément inexistant (404) | | |
-| Création | | |
-| Validation (400) | | |
-| Suppression | | |
+| Liste | oui | |
+| Un élément | oui | |
+| Élément inexistant (404) | oui | |
+| Création | oui | |
+| Validation (400) | oui | |
+| Suppression | oui | |
 
 ---
 
