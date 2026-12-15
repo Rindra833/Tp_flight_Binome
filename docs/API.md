@@ -29,7 +29,7 @@ curl -i http://localhost:8000/api/v1/livres
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-[{"id":1,"titre":"Les Misérables","auteur":"Victor Hugo","categorie_id":1,"categorie":"Roman","stock":1}]
+[{"id":2,"titre":"Clean Code","auteur":"Robert C. Martin","categorie_id":2,"categorie":"Informatique","stock":0},{"id":1,"titre":"Les Misérables","auteur":"Victor Hugo","categorie_id":1,"categorie":"Roman","stock":1},{"id":3,"titre":"Sapiens","auteur":"Yuval Noah Harari","categorie_id":3,"categorie":"Histoire","stock":3}]
 ```
 
 ### Lire un livre

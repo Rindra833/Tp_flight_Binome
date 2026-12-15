@@ -22,8 +22,10 @@
 | 6 | Pourquoi versionner (exercice) | Fait | — | 5e4a5ea |
 | 7 | Version 2 | Fait | — | 0e9891c |
 | 8 | Dépréciation de la v1 | Fait | — | ddff9d7 |
-| 9 | Documentation | Fait | — | |
+| 9 | Documentation | Fait | — | 92ee2c6 |
 | 10 | Facultatif | Non retenu | — | — |
+
+La partie 10 est facultative ; les livrables obligatoires des parties 0 à 9 sont terminés.
 
 ---
 
