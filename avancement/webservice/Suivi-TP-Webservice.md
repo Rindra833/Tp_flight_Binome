@@ -14,10 +14,10 @@
 | Partie | Intitulé | Statut | Temps passé (min) | Commit (hash court) |
 |--------|----------|--------|-------------------|---------------------|
 | 0 | Préparation | Fait | — | v0 (`88d9c9c`) |
-| 1 | Isoler le modèle | Fait | — | |
+| 1 | Isoler le modèle | Fait | — | c3fed51 |
 | 2 | Première route API v1 | Fait | — | 57e692e |
-| 3 | Codes HTTP et erreurs JSON | Fait | — | |
-| 4 | POST, PUT, DELETE | Fait | | |
+| 3 | Codes HTTP et erreurs JSON | Fait | — | 7c07a4f |
+| 4 | POST, PUT, DELETE | Fait | — | |
 | 5 | Validation et format d'erreur v1 | Fait | | |
 | 6 | Pourquoi versionner (exercice) | Fait | | |
 | 7 | Version 2 | En cours | | |
@@ -59,10 +59,7 @@ HTTP 404, Content-Type application/json ; {"erreur":"Route API introuvable"}
 ### Partie 4 — POST / PUT / DELETE
 
 ```
-Base de test temporaire, avec session gestionnaire et jeton CSRF :
-POST v1 : 201 ; PUT v1 : 200 ; DELETE v1 : 204 (0 octet)
-POST v2 : 201 ; PUT v2 : 200 ; DELETE v2 : 204 (0 octet)
-Validation v1 et v2 : 400. Les livres créés ont été placés dans la corbeille de la copie de test.
+Base SQLite temporaire, session gestionnaire et jeton CSRF, serveur `127.0.0.1:18772` : POST v1/v2 invalide → 400 ; POST valide → 201 avec `Location: /api/vN/livres/{id}` ; PUT → 200 ; DELETE → 204 sans corps ; GET après suppression → 404. Les tests directs ont été faits avec une session HTTP persistante. Les scripts shell utilisant un cookie exporté ont échoué à conserver cette session PHP (401), ce point reste à corriger pour pouvoir les lancer tels quels.
 ```
 
 ### Partie 5 — Validation (400)
