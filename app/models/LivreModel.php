@@ -3,6 +3,29 @@
 /** Accès partagé aux livres visibles dans le catalogue. */
 class LivreModel
 {
+    public static function valider(array $donnees): array
+    {
+        $erreurs = [];
+        if (!isset($donnees['titre']) || !is_string($donnees['titre']) || trim($donnees['titre']) === '') {
+            $erreurs['titre'] = 'Le titre est obligatoire.';
+        }
+        if (!isset($donnees['auteur']) || !is_string($donnees['auteur']) || trim($donnees['auteur']) === '') {
+            $erreurs['auteur'] = 'L’auteur est obligatoire.';
+        }
+
+        $stock = filter_var($donnees['stock'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 1000]]);
+        if ($stock === false) {
+            $erreurs['stock'] = 'Le stock doit être un entier entre 0 et 1000.';
+        }
+
+        $categorieId = filter_var($donnees['categorie_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($categorieId === false || !q('SELECT 1 FROM categories WHERE id = ?', [$categorieId])->fetchColumn()) {
+            $erreurs['categorie_id'] = 'Choisissez une catégorie valide.';
+        }
+
+        return $erreurs;
+    }
+
     public static function lister(?int $categorieId = null, ?int $limite = null, int $decalage = 0): array
     {
         $sql = 'SELECT l.id, l.titre, l.auteur, l.categorie_id, c.nom AS categorie, l.stock
@@ -36,6 +59,44 @@ class LivreModel
         return (int) q($sql, $parametres)->fetchColumn();
     }
 
+    public static function rechercherCatalogue(bool $corbeille, string $recherche, ?int $categorieId, bool $disponible, bool $stockBas, string $tri, string $sens, int $limite, int $decalage): array
+    {
+        [$from, $parametres] = self::conditionsCatalogue($corbeille, $recherche, $categorieId, $disponible, $stockBas);
+        $tris = ['titre' => 'l.titre', 'auteur' => 'l.auteur', 'categorie' => 'c.nom', 'stock' => 'l.stock'];
+        $colonneTri = $tris[$tri] ?? $tris['titre'];
+        $ordre = strtolower($sens) === 'desc' ? 'DESC' : 'ASC';
+        return q("SELECT l.*, c.nom AS categorie $from ORDER BY $colonneTri $ordre LIMIT ? OFFSET ?",
+            [...$parametres, $limite, max(0, $decalage)])->fetchAll();
+    }
+
+    public static function compterCatalogue(bool $corbeille, string $recherche, ?int $categorieId, bool $disponible, bool $stockBas): int
+    {
+        [$from, $parametres] = self::conditionsCatalogue($corbeille, $recherche, $categorieId, $disponible, $stockBas);
+        return (int) q("SELECT COUNT(*) $from", $parametres)->fetchColumn();
+    }
+
+    public static function categories(): array
+    {
+        return q('SELECT * FROM categories ORDER BY nom')->fetchAll();
+    }
+
+    private static function conditionsCatalogue(bool $corbeille, string $recherche, ?int $categorieId, bool $disponible, bool $stockBas): array
+    {
+        $from = 'FROM livres l JOIN categories c ON c.id = l.categorie_id WHERE l.supprime_le IS '
+            . ($corbeille ? 'NOT NULL' : 'NULL') . " AND (l.titre || ' ' || l.auteur) LIKE ?";
+        $parametres = ['%' . $recherche . '%'];
+        if ($categorieId !== null) {
+            $from .= ' AND c.id = ?';
+            $parametres[] = $categorieId;
+        }
+        if ($disponible) $from .= ' AND l.stock > 0';
+        if ($stockBas) {
+            $from .= ' AND l.stock <= ?';
+            $parametres[] = SEUIL_STOCK_BAS;
+        }
+        return [$from, $parametres];
+    }
+
     public static function trouver(int $id, bool $inclureCorbeille = false): ?array
     {
         $sql = 'SELECT l.*, c.nom AS categorie
@@ -46,5 +107,31 @@ class LivreModel
         }
         $livre = q($sql, [$id])->fetch();
         return $livre ?: null;
+    }
+
+    public static function creer(array $donnees, ?string $requeteId = null, ?bool &$cree = null): int
+    {
+        $requeteId ??= bin2hex(random_bytes(16));
+        $resultat = q('INSERT INTO livres (requete_id, titre, auteur, categorie_id, stock) VALUES (?, ?, ?, ?, ?)
+                       ON CONFLICT(requete_id) DO NOTHING', [
+            $requeteId, trim($donnees['titre']), trim($donnees['auteur']),
+            (int) $donnees['categorie_id'], (int) $donnees['stock'],
+        ]);
+        $cree = $resultat->rowCount() === 1;
+        return (int) q('SELECT id FROM livres WHERE requete_id = ?', [$requeteId])->fetchColumn();
+    }
+
+    public static function modifier(int $id, array $donnees): bool
+    {
+        return q('UPDATE livres SET titre = ?, auteur = ?, categorie_id = ?, stock = ? WHERE id = ? AND supprime_le IS NULL', [
+            trim($donnees['titre']), trim($donnees['auteur']), (int) $donnees['categorie_id'],
+            (int) $donnees['stock'], $id,
+        ])->rowCount() > 0;
+    }
+
+    /** La suppression suit la corbeille de l'application pour préserver l'historique. */
+    public static function supprimer(int $id): bool
+    {
+        return q("UPDATE livres SET supprime_le = datetime('now') WHERE id = ? AND supprime_le IS NULL", [$id])->rowCount() > 0;
     }
 }

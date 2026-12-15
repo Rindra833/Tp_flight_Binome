@@ -17,12 +17,12 @@
 | 1 | Isoler le modèle | En cours | | |
 | 2 | Première route API v1 | En cours | | |
 | 3 | Codes HTTP et erreurs JSON | En cours | | |
-| 4 | POST, PUT, DELETE | À faire | | |
-| 5 | Validation et format d'erreur v1 | À faire | | |
-| 6 | Pourquoi versionner (exercice) | À faire | | |
+| 4 | POST, PUT, DELETE | En cours | | |
+| 5 | Validation et format d'erreur v1 | En cours | | |
+| 6 | Pourquoi versionner (exercice) | Fait | | |
 | 7 | Version 2 | En cours | | |
-| 8 | Dépréciation de la v1 | À faire | | |
-| 9 | Documentation | À faire | | |
+| 8 | Dépréciation de la v1 | En cours | | |
+| 9 | Documentation | En cours | | |
 | 10 | Facultatif | À faire | | |
 
 ---
@@ -73,12 +73,12 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 
 | # | Changement | Compatible ou cassant | Justification (1 phrase) |
 |---|------------|-----------------------|--------------------------|
-| 1 | Ajouter le champ `email` | | |
-| 2 | Renommer `date_cmd` en `date_commande` | | |
-| 3 | Passer `montant` à un objet `{valeur, devise}` | | |
-| 4 | Ajouter le paramètre facultatif `?statut=` | | |
-| 5 | Entourer la liste d'un objet `{ "data": [...] }` | | |
-| 6 | Renvoyer 404 au lieu d'une liste vide | | |
+| 1 | Ajouter le champ `email` | Compatible | Un client qui ignore les champs inconnus continue à lire les champs qu'il utilise. |
+| 2 | Renommer `date_cmd` en `date_commande` | Cassant | Les clients qui lisent `date_cmd` ne trouvent plus cette propriété. |
+| 3 | Passer `montant` à un objet `{valeur, devise}` | Cassant | Le type et la structure du champ changent. |
+| 4 | Ajouter le paramètre facultatif `?statut=` | Compatible | Les appels existants sans ce paramètre gardent le même résultat. |
+| 5 | Entourer la liste d'un objet `{ "data": [...] }` | Cassant | Le corps racine n'est plus une liste et oblige les clients à changer leur décodage. |
+| 6 | Renvoyer 404 au lieu d'une liste vide | Cassant | Les clients qui attendent une liste et un statut 200 échouent sur une réponse 404. |
 
 ---
 
@@ -86,19 +86,19 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 
 **Partie 2 — Que renvoie l'API quand la table est vide ? Est-ce du JSON valide ?**
 
-…
+L'API renvoie `[]`, qui est un tableau JSON valide même lorsqu'aucun livre n'est enregistré.
 
 **Partie 7 — Pourquoi n'est-il pas nécessaire de dupliquer le SQL entre la v1 et la v2 ?**
 
-…
+Les deux contrôleurs appellent `LivreModel` pour obtenir les mêmes lignes ; seuls les présentateurs transforment les données en formats v1 et v2. Le SQL reste donc dans le modèle commun.
 
 **Partie 7 — Où modifier le code si une nouvelle règle de validation apparaît ? Combien de fichiers sont concernés ?**
 
-…
+La règle se modifie dans `LivreModel::valider`, qui est appelé par le formulaire web et les contrôleurs v1 et v2.
 
 **Partie 7 — Quel changement du cahier aurait pu être ajouté à la v1 sans la casser ? Pourquoi ne l'a-t-on pas fait ?**
 
-…
+L'ajout d'un paramètre facultatif de filtre pouvait rester compatible avec la v1, car les appels sans ce paramètre gardent le même résultat. Le TP le place en v2 pour pratiquer le versionnement demandé et garder les évolutions prévues ensemble.
 
 ---
 
@@ -131,7 +131,7 @@ L'IA est autorisée. Notez chaque usage significatif.
 
 | Partie | Outil utilisé | Demande formulée (résumé) | Réponse utilisée telle quelle, adaptée ou rejetée ? | Vérification faite (test, lecture, curl) |
 |--------|---------------|---------------------------|------------------------------------------------------|-------------------------------------------|
-| 1–3, 7 | Codex | Adapter le TP REST à l'application de bibliothèque et démarrer l'API versionnée du catalogue | Adaptée au schéma `livres`/`categories` | Relecture du code et vérification de syntaxe PHP ; aucun appel HTTP réalisé |
+| 1–9 | Codex | Adapter le TP REST à l'application de bibliothèque et ajouter l'API versionnée du catalogue | Adaptée au schéma `livres`/`categories`, à la corbeille, aux rôles et à la protection CSRF existants | Relecture du code et vérification de syntaxe PHP ; aucun appel HTTP réalisé |
 | | | | | |
 | | | | | |
 
