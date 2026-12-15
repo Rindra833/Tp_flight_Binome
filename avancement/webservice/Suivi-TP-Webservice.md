@@ -13,7 +13,7 @@
 
 | Partie | Intitulé | Statut | Temps passé (min) | Commit (hash court) |
 |--------|----------|--------|-------------------|---------------------|
-| 0 | Préparation | À faire | | |
+| 0 | Préparation | Fait | — | v0 (`88d9c9c`) |
 | 1 | Isoler le modèle | En cours | | |
 | 2 | Première route API v1 | Fait | | |
 | 3 | Codes HTTP et erreurs JSON | Fait | | |
@@ -31,15 +31,16 @@
 
 Collez, pour chaque partie terminée, la commande `curl` utilisée et les premières lignes de la réponse (code de statut compris).
 
-### Partie 2 — `GET /api/v1/commandes`
+### Partie 2 — `GET /api/v1/livres`
 
 ```
-curl -i http://127.0.0.1:8001/api/v1/livres
+curl -i http://127.0.0.1:18770/api/v1/livres
 HTTP/1.1 200 OK
 Content-Type: application/json
-Deprecation: true
-Corps : liste JSON de 3 livres
+Corps : JSON valide, liste de 3 livres
 ```
+
+Partie 0 : branche `etape-1-webservice` et tag `v0` publiés. Sur une copie temporaire recréée depuis `schema.sql` et `seed.sql`, `/`, `/livres` et `/api/v1/livres` renvoient HTTP 200.
 
 ### Partie 3 — 404 JSON
 
