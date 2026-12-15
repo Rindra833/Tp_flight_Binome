@@ -21,9 +21,7 @@ Flight::route('GET /livres', function () {
 });
 
 Flight::route('GET /classement', function () {
-    $lignes = q('SELECT l.id, l.titre, c.nom AS categorie, COUNT(e.id) AS total FROM livres l
-        JOIN categories c ON c.id = l.categorie_id LEFT JOIN emprunts e ON e.livre_id = l.id
-        WHERE l.supprime_le IS NULL GROUP BY l.id ORDER BY total DESC, l.titre LIMIT 10')->fetchAll();
+    $lignes = LivreModel::classement();
     vue('livres/classement', 'Classement', compact('lignes'));
 });
 
@@ -70,9 +68,8 @@ Flight::route('GET /livres/@id:[0-9]+', function ($id) {
     $livre = livre_ou_404($id);
     if ($livre['supprime_le'] && !est_gestion()) introuvable();
     // L'historique contient des noms : réservé à la gestion
-    $historique = est_gestion() ? q('SELECT e.*, c.nom, c.prenom FROM emprunts e JOIN clients c ON c.id = e.client_id
-        WHERE e.livre_id = ? ORDER BY e.id DESC LIMIT 20', [$id])->fetchAll() : [];
-    $clients = est_gestion() ? q('SELECT * FROM clients WHERE supprime_le IS NULL ORDER BY nom')->fetchAll() : [];
+    $historique = est_gestion() ? LivreModel::historiqueEmprunts((int) $id) : [];
+    $clients = est_gestion() ? LivreModel::clientsActifs() : [];
     $requeteId = bin2hex(random_bytes(16));
     vue('livres/detail', $livre['titre'], compact('livre', 'historique', 'clients', 'requeteId'), ['Livres' => '/livres']);
 });
@@ -80,11 +77,10 @@ Flight::route('GET /livres/@id:[0-9]+', function ($id) {
 Flight::route('POST /categories', function () {
     exiger_gestion();
     $nom = post('nom');
-    if ($nom === '' || q('SELECT 1 FROM categories WHERE nom = ?', [$nom])->fetch()) {
+    if (!LivreModel::ajouterCategorie($nom)) {
         $_SESSION['erreur_categorie'] = 'Saisissez un nom non vide et non déjà utilisé.';
         $_SESSION['ancienne_categorie'] = $nom;
         aller('/livres');
     }
-    q('INSERT INTO categories (nom) VALUES (?)', [$nom]);
     aller('/livres', 'Catégorie ajoutée.');
 });

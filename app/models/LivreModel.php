@@ -80,6 +80,34 @@ class LivreModel
         return q('SELECT * FROM categories ORDER BY nom')->fetchAll();
     }
 
+    public static function classement(): array
+    {
+        return q('SELECT l.id, l.titre, c.nom AS categorie, COUNT(e.id) AS total FROM livres l
+            JOIN categories c ON c.id = l.categorie_id LEFT JOIN emprunts e ON e.livre_id = l.id
+            WHERE l.supprime_le IS NULL GROUP BY l.id ORDER BY total DESC, l.titre LIMIT 10')->fetchAll();
+    }
+
+    public static function historiqueEmprunts(int $livreId): array
+    {
+        return q('SELECT e.*, c.nom, c.prenom FROM emprunts e JOIN clients c ON c.id = e.client_id
+            WHERE e.livre_id = ? ORDER BY e.id DESC LIMIT 20', [$livreId])->fetchAll();
+    }
+
+    public static function clientsActifs(): array
+    {
+        return q('SELECT * FROM clients WHERE supprime_le IS NULL ORDER BY nom')->fetchAll();
+    }
+
+    public static function ajouterCategorie(string $nom): bool
+    {
+        $nom = trim($nom);
+        if ($nom === '' || q('SELECT 1 FROM categories WHERE nom = ?', [$nom])->fetch()) {
+            return false;
+        }
+        q('INSERT INTO categories (nom) VALUES (?)', [$nom]);
+        return true;
+    }
+
     private static function conditionsCatalogue(bool $corbeille, string $recherche, ?int $categorieId, bool $disponible, bool $stockBas): array
     {
         $from = 'FROM livres l JOIN categories c ON c.id = l.categorie_id WHERE l.supprime_le IS '

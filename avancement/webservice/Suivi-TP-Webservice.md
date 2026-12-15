@@ -14,7 +14,7 @@
 | Partie | Intitulé | Statut | Temps passé (min) | Commit (hash court) |
 |--------|----------|--------|-------------------|---------------------|
 | 0 | Préparation | Fait | — | v0 (`88d9c9c`) |
-| 1 | Isoler le modèle | En cours | | |
+| 1 | Isoler le modèle | Fait | — | |
 | 2 | Première route API v1 | Fait | | |
 | 3 | Codes HTTP et erreurs JSON | Fait | | |
 | 4 | POST, PUT, DELETE | Fait | | |
@@ -139,6 +139,7 @@ L'ajout d'un paramètre facultatif de filtre pouvait rester compatible avec la v
 
 | Partie | Difficulté | Solution trouvée (ou question restée ouverte) |
 |--------|------------|-----------------------------------------------|
+| 1 | Des requêtes du catalogue restaient dans les routes web. | Classement, historique, liste des clients actifs et création de catégorie ont été déplacés dans `LivreModel`. |
 | 3, 7 | FlightPHP transmet les paramètres de route comme chaînes, ce qui provoquait une erreur avec une signature `int` stricte | Retirer le type imposé au paramètre de route et le convertir explicitement dans le contrôleur |
 | 4–5 | Les écritures nécessitent un compte gestionnaire et un jeton CSRF | Initialiser le schéma sur une copie temporaire a permis de tester CRUD et validation sans modifier la base du projet |
 | | | |
@@ -151,7 +152,8 @@ L'IA est autorisée. Notez chaque usage significatif.
 
 | Partie | Outil utilisé | Demande formulée (résumé) | Réponse utilisée telle quelle, adaptée ou rejetée ? | Vérification faite (test, lecture, curl) |
 |--------|---------------|---------------------------|------------------------------------------------------|-------------------------------------------|
-| 1–9 | Codex | Adapter le TP REST à l'application de bibliothèque et ajouter l'API versionnée du catalogue | Adaptée au schéma `livres`/`categories`, à la corbeille, aux rôles et à la protection CSRF existants | Vérification de syntaxe, appels HTTP et `bash -n` des scripts ; exécution des scripts non faite |
+| 1 | Codex | Extraire les requêtes du contrôleur web de livres dans le modèle partagé. | Syntaxe PHP vérifiée ; aucun appel `q()` direct ne reste dans `app/controllers/livres.php` ; routes web et API GET testées avec HTTP 200 sur copie SQLite temporaire. | Ajout au modèle du classement, de l'historique, des clients actifs et de l'ajout de catégorie. |
+| 2–9 | Codex | Vérifier et compléter l'API REST versionnée adaptée au catalogue. | Adaptée au schéma `livres`/`categories`, à la corbeille, aux rôles et à CSRF ; résultats consignés séparément pour les parties suivantes. | Le SQL est partagé par `LivreModel`; la représentation des réponses est séparée par version. |
 | | | | | |
 | | | | | |
 
