@@ -15,8 +15,8 @@
 |--------|----------|--------|-------------------|---------------------|
 | 0 | Préparation | Fait | — | v0 (`88d9c9c`) |
 | 1 | Isoler le modèle | Fait | — | |
-| 2 | Première route API v1 | Fait | — | |
-| 3 | Codes HTTP et erreurs JSON | Fait | | |
+| 2 | Première route API v1 | Fait | — | 57e692e |
+| 3 | Codes HTTP et erreurs JSON | Fait | — | |
 | 4 | POST, PUT, DELETE | Fait | | |
 | 5 | Validation et format d'erreur v1 | Fait | | |
 | 6 | Pourquoi versionner (exercice) | Fait | | |
@@ -46,10 +46,14 @@ Partie 0 : branche `etape-1-webservice` et tag `v0` publiés. Sur une copie temp
 ### Partie 3 — 404 JSON
 
 ```
-curl -i http://127.0.0.1:8001/api/v1/livres/999999
+curl -i http://127.0.0.1:18772/api/v1/livres/999999
 HTTP/1.1 404 Not Found
 Content-Type: application/json
 {"erreur":"Livre introuvable"}
+curl -i http://127.0.0.1:18772/api/v1/inconnu
+HTTP 404, Content-Type application/json ; {"erreur":"Route API introuvable"}
+curl -i http://127.0.0.1:18772/api/v9/livres
+HTTP 404, Content-Type application/json ; {"erreur":"Route API introuvable"}
 ```
 
 ### Partie 4 — POST / PUT / DELETE
