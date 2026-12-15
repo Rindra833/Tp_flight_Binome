@@ -20,8 +20,8 @@
 | 4 | POST, PUT, DELETE | Fait | — | 39d018f |
 | 5 | Validation et format d'erreur v1 | Fait | — | e9a32ce |
 | 6 | Pourquoi versionner (exercice) | Fait | — | 5e4a5ea |
-| 7 | Version 2 | Fait | — | |
-| 8 | Dépréciation de la v1 | Fait | | |
+| 7 | Version 2 | Fait | — | 0e9891c |
+| 8 | Dépréciation de la v1 | Fait | — | |
 | 9 | Documentation | En cours | | |
 | 10 | Facultatif | À faire | | |
 
@@ -81,11 +81,13 @@ HTTP/1.1 200 OK
 ### Partie 8 — En-têtes de dépréciation sur la v1
 
 ```
-curl -i http://127.0.0.1:8001/api/v1/livres
+curl -i http://127.0.0.1:18772/api/v1/livres
 Deprecation: true
 Sunset: Wed, 30 Jun 2027 23:59:59 GMT
 Link: </api/v2/livres>; rel="successor-version"
 ```
+
+La requête `GET /api/v9/livres` renvoie également `404 Not Found` avec `Content-Type: application/json` et `{"erreur":"Route API introuvable"}`.
 
 ---
 
