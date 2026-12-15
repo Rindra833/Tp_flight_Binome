@@ -7,8 +7,9 @@ class LivreControllerV1
         Reponse::ok(array_map([LivrePresenterV1::class, 'presenter'], LivreModel::lister()));
     }
 
-    public static function lire(int $id): void
+    public static function lire($id): void
     {
+        $id = (int) $id;
         $livre = LivreModel::trouver($id);
         if ($livre === null) {
             Reponse::erreur('Livre introuvable', 404);
@@ -36,8 +37,9 @@ class LivreControllerV1
         Reponse::ok(LivrePresenterV1::presenter(LivreModel::trouver($id)), 201);
     }
 
-    public static function modifier(int $id): void
+    public static function modifier($id): void
     {
+        $id = (int) $id;
         if (!Reponse::autoriserGestion()) return;
         if (LivreModel::trouver($id) === null) {
             Reponse::erreur('Livre introuvable', 404);
@@ -58,8 +60,9 @@ class LivreControllerV1
         Reponse::ok(LivrePresenterV1::presenter(LivreModel::trouver($id)));
     }
 
-    public static function supprimer(int $id): void
+    public static function supprimer($id): void
     {
+        $id = (int) $id;
         if (!Reponse::autoriserGestion()) return;
         if (!LivreModel::supprimer($id)) {
             Reponse::erreur('Livre introuvable', 404);

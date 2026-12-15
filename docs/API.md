@@ -53,6 +53,15 @@ curl -i http://localhost:8000/api/v2/livres/1
 
 Pour les écritures, la v2 utilise les mêmes champs de requête et les mêmes règles de rôle et de CSRF que la v1 ; remplacez simplement `/api/v1/` par `/api/v2/` dans les exemples précédents. Les erreurs de validation, d'autorisation et de route inconnue sont structurées dans l'objet `erreur`.
 
+## Scripts de vérification
+
+Les scripts [tests/v1.sh](../tests/v1.sh) et [tests/v2.sh](../tests/v2.sh) vérifient les codes de réponse et enregistrent les corps dans `/tmp`. Ils créent puis placent un livre de test dans la corbeille : utilisez une base de test et un cookie de session gestionnaire.
+
+```sh
+API_BASE=http://localhost:8000 COOKIE_JAR=/tmp/gestionnaire.cookies tests/v1.sh
+API_BASE=http://localhost:8000 COOKIE_JAR=/tmp/gestionnaire.cookies tests/v2.sh
+```
+
 Exemple de liste v2 :
 
 ```json

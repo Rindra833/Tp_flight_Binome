@@ -11,7 +11,7 @@ class LivreControllerV2
         $categorieId = $categorie === null ? null : filter_var($categorie, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
         if ($page === false || $limite === false || ($categorie !== null && $categorieId === false)) {
-            Reponse::erreur('Paramètres de pagination ou de catégorie invalides', 400);
+            Reponse::erreurV2('PARAMETRES_INVALIDES', 'Paramètres de pagination ou de catégorie invalides', 400);
             return;
         }
 
@@ -23,11 +23,12 @@ class LivreControllerV2
         ]);
     }
 
-    public static function lire(int $id): void
+    public static function lire($id): void
     {
+        $id = (int) $id;
         $livre = LivreModel::trouver($id);
         if ($livre === null) {
-            Reponse::erreur('Livre introuvable', 404);
+            Reponse::erreurV2('INTROUVABLE', 'Livre introuvable', 404);
             return;
         }
         Reponse::ok(LivrePresenterV2::presenter($livre));
@@ -52,8 +53,9 @@ class LivreControllerV2
         Reponse::ok(LivrePresenterV2::presenter(LivreModel::trouver($id)), 201);
     }
 
-    public static function modifier(int $id): void
+    public static function modifier($id): void
     {
+        $id = (int) $id;
         if (!Reponse::autoriserGestion(true)) return;
         if (LivreModel::trouver($id) === null) {
             Reponse::erreurV2('INTROUVABLE', 'Livre introuvable', 404);
@@ -74,8 +76,9 @@ class LivreControllerV2
         Reponse::ok(LivrePresenterV2::presenter(LivreModel::trouver($id)));
     }
 
-    public static function supprimer(int $id): void
+    public static function supprimer($id): void
     {
+        $id = (int) $id;
         if (!Reponse::autoriserGestion(true)) return;
         if (!LivreModel::supprimer($id)) {
             Reponse::erreurV2('INTROUVABLE', 'Livre introuvable', 404);
