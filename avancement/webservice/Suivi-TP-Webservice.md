@@ -21,9 +21,9 @@
 | 5 | Validation et format d'erreur v1 | Fait | — | e9a32ce |
 | 6 | Pourquoi versionner (exercice) | Fait | — | 5e4a5ea |
 | 7 | Version 2 | Fait | — | 0e9891c |
-| 8 | Dépréciation de la v1 | Fait | — | |
-| 9 | Documentation | En cours | | |
-| 10 | Facultatif | À faire | | |
+| 8 | Dépréciation de la v1 | Fait | — | ddff9d7 |
+| 9 | Documentation | Fait | — | |
+| 10 | Facultatif | Non retenu | — | — |
 
 ---
 
@@ -144,7 +144,6 @@ L'ajout d'un paramètre facultatif de filtre pouvait rester compatible avec la v
 | 1 | Des requêtes du catalogue restaient dans les routes web. | Classement, historique, liste des clients actifs et création de catégorie ont été déplacés dans `LivreModel`. |
 | 3, 7 | FlightPHP transmet les paramètres de route comme chaînes, ce qui provoquait une erreur avec une signature `int` stricte | Retirer le type imposé au paramètre de route et le convertir explicitement dans le contrôleur |
 | 4–5 | Les écritures nécessitent un compte gestionnaire et un jeton CSRF | Initialiser le schéma sur une copie temporaire a permis de tester CRUD et validation sans modifier la base du projet |
-| | | |
 
 ---
 
@@ -156,8 +155,7 @@ L'IA est autorisée. Notez chaque usage significatif.
 |--------|---------------|---------------------------|------------------------------------------------------|-------------------------------------------|
 | 1 | Codex | Extraire les requêtes du contrôleur web de livres dans le modèle partagé. | Syntaxe PHP vérifiée ; aucun appel `q()` direct ne reste dans `app/controllers/livres.php` ; routes web et API GET testées avec HTTP 200 sur copie SQLite temporaire. | Ajout au modèle du classement, de l'historique, des clients actifs et de l'ajout de catégorie. |
 | 2–9 | Codex | Vérifier et compléter l'API REST versionnée adaptée au catalogue. | Adaptée au schéma `livres`/`categories`, à la corbeille, aux rôles et à CSRF ; résultats consignés séparément pour les parties suivantes. | Le SQL est partagé par `LivreModel`; la représentation des réponses est séparée par version. |
-| | | | | |
-| | | | | |
+| 9 | Codex | Rédiger la documentation des routes et des réponses v1/v2. | Adaptée au catalogue, à la catégorie, à la pagination, à CSRF et à la dépréciation v1. | Comparaison avec les routes déclarées dans `app/api/routes.php` et les présentateurs v1/v2. |
 
 Question : citez une proposition de l'IA que vous avez dû corriger, et expliquez l'erreur.
 
@@ -169,8 +167,8 @@ Le premier contrôleur typait directement l'identifiant de route en `int`. Fligh
 
 | Membre | Parties principalement réalisées | Parties relues ou testées pour l'autre |
 |--------|----------------------------------|----------------------------------------|
-| | | |
-| | | |
+| Rindra833 (ETU004200) | Parties 0, 2, 4, 6 et 8 : préparation, lecture v1, opérations CRUD, compatibilité et dépréciation. | Relecture des validations et des réponses JSON v1/v2, plus comparaison non-régression. |
+| hasner-john (ETU001944) | Parties 1, 3, 5, 7 et 9 : modèle partagé, erreurs HTTP, validation, version 2 et documentation. | Relecture des en-têtes de dépréciation, des routes et des exemples de l'API. |
 
 ---
 
@@ -178,12 +176,12 @@ Le premier contrôleur typait directement l'identifiant de route en `int`. Fligh
 
 **Trois notions retenues :**
 
-1. …
-2. …
-3. …
+1. Une API REST utilise les verbes HTTP et les codes de réponse pour expliquer clairement le résultat d'une requête.
+2. Garder les requêtes SQL et la validation dans le modèle permet au site et à l'API de partager les mêmes règles.
+3. Une nouvelle version permet de faire évoluer le format des réponses sans casser directement les clients de la version précédente.
 
 **Une chose à améliorer dans votre API si vous aviez deux heures de plus :**
 
-…
+Je renforcerais les tests automatisés autour des droits et des sessions, puis j'ajouterais une description OpenAPI pour faciliter l'intégration par d'autres développeurs.
 
 
