@@ -18,8 +18,8 @@
 | 2 | Première route API v1 | Fait | — | 57e692e |
 | 3 | Codes HTTP et erreurs JSON | Fait | — | 7c07a4f |
 | 4 | POST, PUT, DELETE | Fait | — | 39d018f |
-| 5 | Validation et format d'erreur v1 | Fait | — | |
-| 6 | Pourquoi versionner (exercice) | Fait | | |
+| 5 | Validation et format d'erreur v1 | Fait | — | e9a32ce |
+| 6 | Pourquoi versionner (exercice) | Fait | — | |
 | 7 | Version 2 | En cours | | |
 | 8 | Dépréciation de la v1 | Fait | | |
 | 9 | Documentation | En cours | | |
