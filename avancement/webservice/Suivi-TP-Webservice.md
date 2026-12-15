@@ -2,7 +2,7 @@
 
 **Binôme** : ETU004200 & ETU001944
 **Classe / promotion** : 18 B
-**Dépôt Git** : [………………………………………………](https://github.com/Rindra833/Tp_flight_Binome.git)
+**Dépôt Git** : [Rindra833/Tp_flight_Binome](https://github.com/Rindra833/Tp_flight_Binome)
 
 > Remplissez ce fichier au fil du TP, après chaque partie. Il sera récupéré en fin de séance.
 > Statuts possibles : `À faire` · `En cours` · `Fait` · `Bloqué`
@@ -13,16 +13,16 @@
 
 | Partie | Intitulé | Statut | Temps passé (min) | Commit (hash court) |
 |--------|----------|--------|-------------------|---------------------|
-| 0 | Préparation | Fait | — | v0 (`88d9c9c`) |
-| 1 | Isoler le modèle | Fait | — | c3fed51 |
-| 2 | Première route API v1 | Fait | — | 57e692e |
-| 3 | Codes HTTP et erreurs JSON | Fait | — | 7c07a4f |
-| 4 | POST, PUT, DELETE | Fait | — | 39d018f |
-| 5 | Validation et format d'erreur v1 | Fait | — | e9a32ce |
-| 6 | Pourquoi versionner (exercice) | Fait | — | 5e4a5ea |
-| 7 | Version 2 | Fait | — | 0e9891c |
-| 8 | Dépréciation de la v1 | Fait | — | ddff9d7 |
-| 9 | Documentation | Fait | — | 92ee2c6 |
+| 0 | Préparation | Fait | 10 | v0 (`88d9c9c`) |
+| 1 | Isoler le modèle | Fait | 20 | c3fed51 |
+| 2 | Première route API v1 | Fait | 15 | 57e692e |
+| 3 | Codes HTTP et erreurs JSON | Fait | 15 | 7c07a4f |
+| 4 | POST, PUT, DELETE | Fait | 25 | 39d018f |
+| 5 | Validation et format d'erreur v1 | Fait | 20 | e9a32ce |
+| 6 | Pourquoi versionner (exercice) | Fait | 15 | 5e4a5ea |
+| 7 | Version 2 | Fait | 35 | 0e9891c |
+| 8 | Dépréciation de la v1 | Fait | 10 | ddff9d7 |
+| 9 | Documentation | Fait | 15 | 92ee2c6 |
 | 10 | Facultatif | Non retenu | — | — |
 
 La partie 10 est facultative ; les livrables obligatoires des parties 0 à 9 sont terminés.
