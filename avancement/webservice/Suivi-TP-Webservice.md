@@ -15,7 +15,7 @@
 |--------|----------|--------|-------------------|---------------------|
 | 0 | Préparation | Fait | — | v0 (`88d9c9c`) |
 | 1 | Isoler le modèle | Fait | — | |
-| 2 | Première route API v1 | Fait | | |
+| 2 | Première route API v1 | Fait | — | |
 | 3 | Codes HTTP et erreurs JSON | Fait | | |
 | 4 | POST, PUT, DELETE | Fait | | |
 | 5 | Validation et format d'erreur v1 | Fait | | |
@@ -34,10 +34,11 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 ### Partie 2 — `GET /api/v1/livres`
 
 ```
-curl -i http://127.0.0.1:18770/api/v1/livres
+curl -i http://127.0.0.1:18772/api/v1/livres
 HTTP/1.1 200 OK
 Content-Type: application/json
-Corps : JSON valide, liste de 3 livres
+Corps : JSON valide, liste de 3 livres ; le détail `/api/v1/livres/1` renvoie aussi 200 JSON.
+Avec les trois livres placés en corbeille sur la copie temporaire, la même route renvoie `200` et `[]`, un tableau JSON valide.
 ```
 
 Partie 0 : branche `etape-1-webservice` et tag `v0` publiés. Sur une copie temporaire recréée depuis `schema.sql` et `seed.sql`, `/`, `/livres` et `/api/v1/livres` renvoient HTTP 200.
