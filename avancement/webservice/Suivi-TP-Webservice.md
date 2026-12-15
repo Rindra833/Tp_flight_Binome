@@ -17,8 +17,8 @@
 | 1 | Isoler le modèle | Fait | — | c3fed51 |
 | 2 | Première route API v1 | Fait | — | 57e692e |
 | 3 | Codes HTTP et erreurs JSON | Fait | — | 7c07a4f |
-| 4 | POST, PUT, DELETE | Fait | — | |
-| 5 | Validation et format d'erreur v1 | Fait | | |
+| 4 | POST, PUT, DELETE | Fait | — | 39d018f |
+| 5 | Validation et format d'erreur v1 | Fait | — | |
 | 6 | Pourquoi versionner (exercice) | Fait | | |
 | 7 | Version 2 | En cours | | |
 | 8 | Dépréciation de la v1 | Fait | | |
@@ -65,9 +65,7 @@ Base SQLite temporaire, session gestionnaire et jeton CSRF, serveur `127.0.0.1:1
 ### Partie 5 — Validation (400)
 
 ```
-POST v1 avec titre vide et stock -2 : 400
-{"erreur":"titre : Le titre est obligatoire. stock : Le stock doit être un entier entre 0 et 1000."}
-POST v2 avec les mêmes données : 400, champs `titre` et `stock` détaillés dans `erreur.champs`.
+Sur la copie temporaire (`127.0.0.1:18772`), POST v1 avec titre vide et stock -1 : 400, message simple contenant les champs `titre` et `stock`. Le même POST en v2 renvoie 400 avec les champs détaillés dans `erreur.champs`. Le formulaire web et les deux contrôleurs appellent `LivreModel::valider`.
 ```
 
 ### Partie 7 — Liste v2 avec pagination et filtre
